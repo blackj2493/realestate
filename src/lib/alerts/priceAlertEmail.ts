@@ -47,7 +47,7 @@ export function renderPriceAlertEmail(input: PriceAlertEmailInput): { subject: s
       <h1 style="font-size:18px;color:#0f172a;margin:0 0 4px;">New homes ${esc(under)} in ${esc(city)}</h1>
       <p style="color:#64748b;font-size:13px;margin:0;">${esc(plural(total, "home", "homes"))} for sale came on the market since the last email.</p>
       <table style="width:100%;border-collapse:collapse;margin-top:14px;">${matches.map(rowHtml).join("")}</table>
-      <div style="margin-top:18px;">${button(more ? `See all ${total.toLocaleString("en-CA")} &rarr;` : `See every home ${esc(under)} in ${esc(city)} &rarr;`, searchUrl)}</div>
+      <div style="margin-top:18px;">${button(more ? `See all ${total.toLocaleString("en-CA")}&nbsp;&rarr;` : `See every home ${esc(under)} in ${esc(city)}&nbsp;&rarr;`, searchUrl)}</div>
       ${footer({
         intro: `You're getting this because you asked PureProperty.ca to email you new homes ${esc(under)} in ${esc(city)}.`,
         unsubscribeUrl,
@@ -86,7 +86,7 @@ export function renderPriceAlertConfirmation(input: {
       <div style="color:#0f172a;font-weight:700;font-size:15px;margin-top:4px;">${esc(city)}</div>
       <div style="font-family:${MONO};color:#475569;font-size:13px;margin-top:6px;">New homes for sale · ${esc(under)}</div>
     </td></tr></table>
-    <div style="margin-top:18px;">${button(`See the homes ${esc(under)} for sale now &rarr;`, searchUrl)}</div>
+    <div style="margin-top:18px;">${button(`See the homes ${esc(under)} for sale now&nbsp;&rarr;`, searchUrl)}</div>
     ${footer({
       intro: "Machine-sent by PureProperty Alerts because you asked for this alert on PureProperty.ca.",
       unsubscribeUrl,
