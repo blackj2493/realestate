@@ -5,7 +5,7 @@
  * buyer, and (on the Ontario page) the city. The maths is maxAffordablePrice
  * (src/lib/finance/maxPrice.ts); the counts are the city's sales at or under each $25,000 step
  * (data/affordability.json), passed in by the page. The hand-off link opens the city's homes
- * for sale under the price.
+ * for sale under the price; the price alert below it sends the new ones by email.
  */
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import { ArrowRight } from "lucide-react";
 import { maxAffordablePrice } from "@/lib/finance/maxPrice";
 import { TYPE_GROUPS, type TypeGroup } from "@/lib/data/priceChangeModel";
 import { track } from "@/lib/analytics/posthog";
+import PriceAlertCapture from "./PriceAlertCapture";
 
 export interface CalcCity {
   city: string;
@@ -243,6 +244,7 @@ export default function AffordabilityCalculator({
                 <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </Link>
             )}
+            <PriceAlertCapture city={c.city} slug={c.slug} maxPrice={r.price} />
           </>
         )}
       </div>
