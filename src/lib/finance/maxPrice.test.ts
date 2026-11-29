@@ -67,4 +67,18 @@ describe("needsForPrice", () => {
     expect(Math.abs(r.price - 800_000)).toBeLessThanOrEqual(1_000);
     expect(n.savings).toBeGreaterThan(minimumDownPayment(800_000));
   });
+
+  it("more savings never turn a price that closes into one that does not", () => {
+    // $528,000 (the Burlington median condo, 2026-11): the tax on the CMHC premium used to
+    // flip 37,240–38,640 of savings to "cannot close" and broke the build.
+    const opts = { ...base, annualIncome: 0, monthlyDebts: 0 };
+    let closed = false;
+    for (let s = 30_000; s <= 60_000; s += 20) {
+      const ok = priceBreakdown(528_000, { ...opts, savings: s }) != null;
+      if (closed) expect(ok).toBe(true);
+      closed ||= ok;
+    }
+    expect(closed).toBe(true);
+    expect(() => needsForPrice(528_000, base)).not.toThrow();
+  });
 });

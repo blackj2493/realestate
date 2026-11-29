@@ -18,7 +18,7 @@
 import { incomeToQualify } from "./affordability";
 import { calculateCanadianMonthlyMortgage } from "./canadianMortgage";
 import { cmhcPremiumRate, minimumDownPayment } from "./closingCosts";
-import { CMHC_PREMIUM_PST_RATE, DEFAULT_OTHER_COSTS, MIN_DOWN } from "./closingCostRates";
+import { CMHC_PREMIUM_PST_RATE, CMHC_PREMIUM_TIERS, DEFAULT_OTHER_COSTS, MIN_DOWN } from "./closingCostRates";
 import { landTransferTax } from "@/lib/tax/landTransferTax";
 
 export interface MaxPriceInput {
@@ -72,18 +72,24 @@ export function priceBreakdown(price: number, input: MaxPriceInput): PriceBreakd
   if (p <= 0) return null;
   const ltt = landTransferTax(p, { toronto: input.toronto, firstTime: input.firstTime }).total;
   const fixed = DEFAULT_OTHER_COSTS.legalFees + DEFAULT_OTHER_COSTS.titleInsurance;
-  let down = Math.min(p, Math.max(0, input.savings) - ltt - fixed);
-  // The RST on the CMHC premium is cash at closing, so it comes out of the down payment;
-  // a smaller down payment can move the premium tier, so settle it twice.
-  let premium = 0;
-  let premiumTax = 0;
-  for (let i = 0; i < 2; i++) {
-    const ltv = (p - down) / p;
-    const insured = ltv > 0.8 && ltv <= 0.95 && p < MIN_DOWN.insuredCap;
-    premium = insured ? (p - down) * cmhcPremiumRate(ltv) : 0;
-    premiumTax = premium * CMHC_PREMIUM_PST_RATE;
-    down = Math.min(p, Math.max(0, input.savings) - ltt - fixed - premiumTax);
+  const cash = Math.max(0, input.savings) - ltt - fixed;
+  // The RST on the CMHC premium is cash at closing, so it comes out of the down payment, and
+  // the premium tier depends on the down payment. Solve each tier exactly and keep the largest
+  // down payment that lands inside its own tier: more savings never give a smaller one.
+  let down = Math.min(p, cash);
+  const insurable = p < MIN_DOWN.insuredCap;
+  if (insurable && (p - down) / p > 0.8) {
+    let best = -Infinity;
+    for (const t of CMHC_PREMIUM_TIERS) {
+      const k = CMHC_PREMIUM_PST_RATE * t.rate;
+      const d = (cash - k * p) / (1 - k);
+      if (cmhcPremiumRate((p - d) / p) === t.rate) best = Math.max(best, d);
+    }
+    if (!Number.isFinite(best)) return null;
+    down = best;
   }
+  const premium = insurable ? (p - down) * cmhcPremiumRate((p - down) / p) : 0;
+  const premiumTax = premium * CMHC_PREMIUM_PST_RATE;
   if (down + 1e-6 < minimumDownPayment(p)) return null;
   const loan = p - down;
   const insured = premium > 0;
