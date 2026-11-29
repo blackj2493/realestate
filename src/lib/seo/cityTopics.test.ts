@@ -15,6 +15,7 @@ import { rentVsBuyPath } from "@/lib/data/rentVsBuy";
 import { schoolPricesPath } from "@/lib/data/schoolPrices";
 import { soldPricesPath } from "@/lib/data/soldPrices";
 import { bestTimeToSellPath } from "@/lib/data/bestTimeToSell";
+import { affordabilityPath } from "@/lib/data/affordability";
 
 describe("cityTopics", () => {
   it("each topic path matches its family helper", () => {
@@ -48,6 +49,8 @@ describe("cityTopics", () => {
     expect(by["good-time-to-buy"].hub).toBe(goodTimeToBuyPath());
     expect(by["rent-vs-buy"].path("london")).toBe(rentVsBuyPath("london"));
     expect(by["rent-vs-buy"].hub).toBe(rentVsBuyPath());
+    expect(by.affordability.path("markham")).toBe(affordabilityPath("markham"));
+    expect(by.affordability.hub).toBe(affordabilityPath());
   });
 
   it("hub list covers every topic hub", () => {

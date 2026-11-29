@@ -197,6 +197,11 @@ export type AnalyticsEvents = {
   'save_offer_accepted': { listingKey: string; reason: 'repeat_view' | 'from_email' };
   'save_offer_dismissed': { listingKey: string; reason: 'repeat_view' | 'from_email' };
   'save_hint_shown': Record<string, never>;
+  // "How much house can I afford?" (/data/how-much-house-can-i-afford). `calculated` fires once
+  // per page view, on the first change to an input; `next_step` on the hand-off link.
+  'affordability_calculated': { city: string; limit: 'income' | 'cash' | 'none' };
+  'affordability_next_step': { city: string; target: 'search'; maxPrice: number };
+
   'save_hint_converted': Record<string, never>;
   'save_hint_dismissed': Record<string, never>;
 
