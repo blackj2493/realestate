@@ -5,9 +5,9 @@ import { verifyUnsubscribe } from "@/lib/alerts/unsubscribe";
 export const dynamic = "force-dynamic";
 
 /**
- * One-click unsubscribe for anonymous listing-alert AND address-watch emails. The link
+ * One-click unsubscribe for anonymous listing-alert, address-watch AND price-alert emails. The link
  * carries the email + an HMAC signature (see @/lib/alerts/unsubscribe) — no login, no
- * lookup token. Flips every `listing_alerts` AND `address_watches` row for that email to
+ * lookup token. Flips every `listing_alerts`, `address_watches` and `price_alerts` row for that email to
  * `unsubscribed` (both audiences share the sender + this URL — the address-watch
  * confirmation embeds it, so honoring it only for listing_alerts silently kept address
  * watches live). Supports:
@@ -46,7 +46,21 @@ async function unsubscribe(email: string, sig: string): Promise<{ ok: boolean; c
     } catch (awErr) {
       console.error("[listing-alerts/unsubscribe] address_watches:", awErr);
     }
-    return { ok: true, count: (data?.length ?? 0) + awCount };
+    // Price alerts (migration 179) share the sender and this link too. Best-effort, same rule.
+    let paCount = 0;
+    try {
+      const { data: pa, error: paError } = await supabase
+        .from("price_alerts")
+        .update({ status: "unsubscribed", updated_at: new Date().toISOString() })
+        .eq("email", e)
+        .eq("status", "active")
+        .select("id");
+      if (paError) console.error("[listing-alerts/unsubscribe] price_alerts:", paError.message);
+      else paCount = pa?.length ?? 0;
+    } catch (paErr) {
+      console.error("[listing-alerts/unsubscribe] price_alerts:", paErr);
+    }
+    return { ok: true, count: (data?.length ?? 0) + awCount + paCount };
   } catch (err) {
     console.error("[listing-alerts/unsubscribe]", err);
     return { ok: false, count: 0 };

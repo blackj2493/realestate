@@ -106,6 +106,7 @@ import {
   type EmailPrefsRow,
 } from '@/lib/email/sendPolicy';
 import { EMAIL_METRICS, recordEmailSendMetrics } from '@/lib/ops/emailSendMetrics';
+import { runPriceAlertsPhase } from './priceAlertPhase';
 
 const TYPESENSE_HOST = '9uyapwh6e5qmvl34p-1.a1.typesense.net';
 const TYPESENSE_PORT = 443;
@@ -1876,17 +1877,20 @@ async function main() {
   // ── Address-watch phase ("Track this address" leads) ───────────────────────
   const aw = await runAddressWatchPhase(ts, supabase, pacer, {});
 
+  // ── Price-alert phase ("new homes under $X in {city}", migration 179) ──────
+  const pa = await runPriceAlertsPhase(ts, supabase, pacer, {});
+
   // Durable counters so "did the digest actually go out?" is a query, not a log grep.
   await recordEmailSendMetrics(supabase, {
     [EMAIL_METRICS.digestDue]: due,
     [EMAIL_METRICS.digestSent]: emailed,
     [EMAIL_METRICS.digestSuppressed]: suppressed,
     [EMAIL_METRICS.digestDeferred]: deferred,
-    [EMAIL_METRICS.digestFailed]: failed + la.failed + aw.failed,
+    [EMAIL_METRICS.digestFailed]: failed + la.failed + aw.failed + pa.failed,
   });
 
   const p = pacer.stats();
-  const notSent = failed + la.failed + aw.failed;
+  const notSent = failed + la.failed + aw.failed + pa.failed;
   console.log(
     `[alerts] Done. ${watch.length} watched, ${userIds.size} users with events, ${due} owed a digest, ` +
       `${emailed} emails sent, ${notSent} NOT SENT, ${suppressed} suppressed on consent, ` +
@@ -1894,7 +1898,8 @@ async function main() {
       `(${derivedWeekly} on a derived cadence). ` +
       `Narrow ask: ${narrowAsks === null ? 'off (no table)' : `${narrowAsked} asked of ${wholeCityBubble.size} whole-city readers`}. ` +
       `Listing-alerts: ${la.emailed} emailed, ${la.failed} not sent, ${la.baselined} baselined, ${la.similarMatched} similar matches. ` +
-      `Address-watches: ${aw.emailed} emailed, ${aw.failed} not sent, ${aw.baselined} baselined.`
+      `Address-watches: ${aw.emailed} emailed, ${aw.failed} not sent, ${aw.baselined} baselined. ` +
+      `Price-alerts: ${pa.emailed} emailed, ${pa.failed} not sent, ${pa.matched} new homes matched.`
   );
   console.log(
     `[alerts] pacer: ${p.sent} accepted, ${p.failed} rejected, ${p.retries} retried, ` +
