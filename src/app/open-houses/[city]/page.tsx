@@ -5,7 +5,8 @@
  * sync fills every 6 hours. One stable URL per city: the page changes every day, the URL never.
  *
  * Any city hub slug works (citiesForHubSlug); the 34 study cities are built ahead and listed in
- * the sitemap. Thin pages (under 3 homes) are not indexed.
+ * the sitemap. Thin pages (under 3 homes) are not indexed. Study cities also offer the Thursday
+ * email (OpenHouseAlertCapture, migration 180).
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import { CalendarDays } from "lucide-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { toCardData } from "@/lib/listings/listingCardData";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
+import OpenHouseAlertCapture from "@/components/openHouses/OpenHouseAlertCapture";
 import HubFaq from "@/components/seo/HubFaq";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import { citiesForHubSlug } from "@/lib/listings/cityHubs";
@@ -114,6 +116,12 @@ export default async function OpenHousesCityPage({ params }: { params: Promise<{
             </p>
           )}
         </header>
+
+        {studyCityBySlug(slug) && (
+          <div className="mb-8 max-w-xl">
+            <OpenHouseAlertCapture city={d.name} slug={slug} />
+          </div>
+        )}
 
         {days.length === 0 ? (
           <div className="rounded-lg border border-border bg-card/40 p-8 text-center text-muted-foreground">
