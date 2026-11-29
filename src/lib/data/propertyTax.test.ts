@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTaxFacts, getTaxData, rankedTaxCities, taxAreaBySlug, taxHomeTypeOf, type PropertyTaxFile, type TaxArea, type TaxStats } from "./propertyTax";
+import { buildTaxFacts, estimateTax, getTaxData, rankedTaxCities, taxAreaBySlug, taxHomeTypeOf, type PropertyTaxFile, type TaxArea, type TaxStats } from "./propertyTax";
 
 const s = (medianTax: number, taxPer100k: number, sales = 100): TaxStats => ({ sales, medianTax, lowTax: medianTax - 1000, highTax: medianTax + 1000, medianPrice: 900000, taxPer100k });
 const area = (city: string, slug: string, tax: number, per100k: number): TaxArea => ({
@@ -44,5 +44,38 @@ describe("propertyTax", () => {
     expect(data.cities.length).toBeGreaterThanOrEqual(10);
     expect(taxAreaBySlug("toronto")).not.toBeNull();
     for (const c of data.cities) expect(buildTaxFacts(c, data, 2026)).not.toBeNull();
+  });
+});
+
+describe("estimateTax", () => {
+  const area = {
+    city: "Testville",
+    slug: "testville",
+    taxYear: 2025,
+    all: { sales: 1000, medianTax: 4000, lowTax: 3000, highTax: 5000, medianPrice: 800000, taxPer100k: 500 },
+    byType: {
+      detached: { sales: 400, medianTax: 6000, lowTax: 5000, highTax: 7000, medianPrice: 1200000, taxPer100k: 480 },
+      semi: null,
+      town: null,
+      condoTown: null,
+      condoApt: { sales: 300, medianTax: 2800, lowTax: 2400, highTax: 3200, medianPrice: 520000, taxPer100k: 540 },
+    },
+    communities: [{ name: "Old Town", sales: 60, medianTax: 5000, lowTax: 4000, highTax: 6000, medianPrice: 900000, taxPer100k: 610 }],
+  } as TaxArea;
+
+  it("uses all homes by default, rounded to $10", () => {
+    expect(estimateTax(area, 800000)).toEqual({ annual: 4000, monthly: 333, per100k: 500, basis: { label: "homes sold in Testville", sales: 1000 } });
+    expect(estimateTax(area, 812345)!.annual).toBe(4060);
+  });
+
+  it("uses the home type, and a community over the type", () => {
+    expect(estimateTax(area, 1000000, { type: "condoApt" })).toMatchObject({ annual: 5400, basis: { label: "condo apartments sold in Testville" } });
+    expect(estimateTax(area, 1000000, { type: "detached", community: "Old Town" })).toMatchObject({ annual: 6100, basis: { label: "homes sold in Old Town" } });
+  });
+
+  it("falls back to all homes for a type without a figure, and is null for no price", () => {
+    expect(estimateTax(area, 1000000, { type: "semi" })!.per100k).toBe(500);
+    expect(estimateTax(area, 0)).toBeNull();
+    expect(estimateTax(area, NaN)).toBeNull();
   });
 });

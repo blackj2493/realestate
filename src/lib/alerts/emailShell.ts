@@ -81,7 +81,7 @@ export function shell(opts: {
                    single character, which pinned every email built on this shell to a 336px
                    minimum width and wrapped the header label onto two lines even at 390px. -->
               <td style="padding:14px 16px;">${LOGO_DARK_BG}</td>
-              <td align="right" style="padding:14px 16px;"><span style="font-family:${MONO};color:#67e8f9;font-size:10px;letter-spacing:.14em;">${opts.headerLabel}</span></td>
+              <td align="right" style="padding:14px 16px;white-space:nowrap;"><span style="font-family:${MONO};color:#67e8f9;font-size:10px;letter-spacing:.14em;white-space:nowrap;">${opts.headerLabel}</span></td>
             </tr>
             <tr><td colspan="2" style="height:2px;background:#0891b2;line-height:2px;">&nbsp;</td></tr>
           </table>

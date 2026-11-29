@@ -48,7 +48,7 @@ export function renderOpenHouseAlertEmail(input: {
       <h1 style="font-size:18px;color:#0f172a;margin:0 0 4px;">Open houses in ${esc(city)}, Thursday to Sunday</h1>
       <p style="color:#64748b;font-size:13px;margin:0;">${esc(homes(total))} for sale have a public open house. No booking needed.${shown < total ? ` The first ${shown} are below.` : ""}</p>
       ${daysHtml}
-      <div style="margin-top:18px;">${button(shown < total ? `See all ${total.toLocaleString("en-CA")} with photos &rarr;` : "See them with photos &rarr;", pageUrl)}</div>
+      <div style="margin-top:18px;">${button(shown < total ? `See all ${total.toLocaleString("en-CA")} with photos&nbsp;&rarr;` : "See them with photos&nbsp;&rarr;", pageUrl)}</div>
       <p style="color:#64748b;font-size:12px;margin:12px 0 0;">Agents sometimes move or cancel an open house. Check the listing before you go.</p>
       ${footer({
         intro: `You're getting this because you asked PureProperty.ca to email you ${esc(city)} open houses every Thursday.`,
@@ -92,7 +92,7 @@ export function renderOpenHouseAlertConfirmation(input: { city: string; slug: st
       <div style="color:#0f172a;font-weight:700;font-size:15px;margin-top:4px;">${esc(city)}</div>
       <div style="font-family:${MONO};color:#475569;font-size:13px;margin-top:6px;">Open houses · every Thursday</div>
     </td></tr></table>
-    <div style="margin-top:18px;">${button("See this week's open houses &rarr;", pageUrl)}</div>
+    <div style="margin-top:18px;">${button("See this week's open houses&nbsp;&rarr;", pageUrl)}</div>
     ${footer({
       intro: "Machine-sent by PureProperty Alerts because you asked for this alert on PureProperty.ca.",
       unsubscribeUrl,

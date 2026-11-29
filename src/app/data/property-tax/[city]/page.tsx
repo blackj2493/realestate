@@ -9,11 +9,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Receipt } from "lucide-react";
+import { Receipt } from "lucide-react";
 import HubFaq from "@/components/seo/HubFaq";
 import { CiteBox, HeaderCard, RequestCards, StatCard } from "@/components/dataPage/parts";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
+import PropertyTaxCalculator from "@/components/data/PropertyTaxCalculator";
 import {
   TAX_HOME_LABEL,
   TAX_HOME_TYPES,
@@ -198,6 +199,8 @@ export default async function PropertyTaxCityPage({ params }: { params: Promise<
           )}
         </section>
 
+        <PropertyTaxCalculator area={c} affordHref={affordCityBySlug(c.slug) ? affordabilityPath(c.slug) : null} />
+
         <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6" aria-labelledby="shows">
           <h2 id="shows" className="text-lg font-semibold">What the data shows</h2>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed">
@@ -248,19 +251,6 @@ export default async function PropertyTaxCityPage({ params }: { params: Promise<
               </details>
             )}
           </section>
-        )}
-
-        {affordCityBySlug(c.slug) && (
-          <Link
-            href={affordabilityPath(c.slug)}
-            className="mt-8 flex items-center justify-between gap-3 rounded-2xl border border-teal-600/40 bg-teal-600/5 p-5 transition-colors hover:border-teal-600/70"
-          >
-            <span>
-              <span className="block font-semibold">How much home can I afford in {c.city}?</span>
-              <span className="mt-1 block text-sm text-muted-foreground">Includes this property tax</span>
-            </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden="true" />
-          </Link>
         )}
 
         <RequestCards city={c.city} citySlug={c.slug} />

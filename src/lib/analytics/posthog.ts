@@ -201,6 +201,8 @@ export type AnalyticsEvents = {
   // per page view, on the first change to an input; `next_step` on the hand-off link.
   'affordability_calculated': { city: string; limit: 'income' | 'cash' | 'none' };
   'affordability_next_step': { city: string; target: 'search'; maxPrice: number };
+  'property_tax_calculated': { city: string };
+  'property_tax_next_step': { city: string; target: 'affordability' };
   'alert_created': { city: string; kind: 'price' | 'open_houses'; maxPrice?: number; source: 'affordability' | 'open_houses' };
 
   'save_hint_converted': Record<string, never>;
