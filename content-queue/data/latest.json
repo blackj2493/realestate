@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-11-28",
-  "dataAsOf": "2026-11-28T04:22:17.483+00:00",
+  "generatedForDateUtc": "2026-11-29",
+  "dataAsOf": "2026-11-29T03:53:56.792+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -9,7 +9,7 @@
       "region": "Milton",
       "headline": "34% of active Milton listings have cut their asking price",
       "figure": "34%",
-      "sampleN": 477,
+      "sampleN": 478,
       "sourceUrl": "https://www.pureproperty.ca/data/price-cuts",
       "whySurprising": "Highest price-cut share of the 15 markets tracked today.",
       "context": "typical reduction 7.4%"
@@ -17,9 +17,9 @@
     {
       "kind": "days_on_market",
       "region": "Oakville",
-      "headline": "The typical active Oakville listing has now sat 64 days",
-      "figure": "64 days",
-      "sampleN": 1021,
+      "headline": "The typical active Oakville listing has now sat 74 days",
+      "figure": "74 days",
+      "sampleN": 1023,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
@@ -28,7 +28,7 @@
       "region": "Ajax",
       "headline": "Ajax is sitting at 3.5 months of supply",
       "figure": "3.5 months of supply",
-      "sampleN": 304,
+      "sampleN": 303,
       "sourceUrl": "https://www.pureproperty.ca/data/market-temperature",
       "whySurprising": "Least inventory of the 15 markets tracked today — ≈4–6 months is balanced, and below that tilts hard toward sellers."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 3719,
+      "sampleN": 3725,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
