@@ -8,20 +8,15 @@ import { cache } from "react";
 import { getServiceRoleClient } from "@/lib/supabase/client";
 import { searchListings, type ListingDocument } from "@/lib/typesense/client";
 
+import type { OpenHouseSlot } from "@/lib/openHouses/format";
+
 export { openHousesPath } from "@/lib/openHouses/paths";
+export { dayLabel, timeLabel, type OpenHouseSlot } from "@/lib/openHouses/format";
 
 /** Days ahead the pages cover, today included. */
 export const WINDOW_DAYS = 7;
 /** Typesense returns at most 100 documents per query. */
 const MAX_LISTINGS = 100;
-
-export interface OpenHouseSlot {
-  date: string;
-  startAt: string | null;
-  endAt: string | null;
-  virtual: boolean;
-  url: string | null;
-}
 
 export interface OpenHouseListing {
   doc: ListingDocument;
@@ -116,16 +111,3 @@ export const getOpenHouseCounts = cache(async (): Promise<Map<string, number>> =
   }
   return new Map([...counts].map(([c, s]) => [c, s.size]));
 });
-
-const DAY = new Intl.DateTimeFormat("en-CA", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
-const TIME = new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
-
-/** "Saturday, November 29". `date` is a local YYYY-MM-DD. */
-export const dayLabel = (date: string) => DAY.format(new Date(`${date}T12:00:00Z`));
-
-/** "2:30 p.m. to 4:00 p.m.", or "" without times. */
-export function timeLabel(s: OpenHouseSlot): string {
-  if (!s.startAt) return "";
-  const a = TIME.format(new Date(s.startAt));
-  return s.endAt ? `${a} to ${TIME.format(new Date(s.endAt))}` : a;
-}
