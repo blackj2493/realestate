@@ -1,7 +1,7 @@
 name: Refresh Sold Prices
 
 # Rebuilds data/sold-prices.json — median sold prices per city by home type, bedrooms and
-# community — and commits it to main. /data/sold-prices renders
+# community — and data/affordability.json (sales at or under each price step), and commits them to main. /data/sold-prices renders
 # that file statically, so the commit (and the
 # deploy it triggers) is what refreshes the pages. Read-only on the database.
 #
@@ -48,11 +48,20 @@ jobs:
           set -o pipefail
           npx tsx scripts/data/buildSoldPrices.ts --write 2>&1 | tee sold-prices-run.log
 
+      # The affordability pages count sales at or under each price step, from the same sales.
+      - name: Build affordability data
+        timeout-minutes: 20
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -o pipefail
+          npx tsx scripts/data/buildAffordability.ts --write 2>&1 | tee affordability-run.log
+
       - name: Commit data to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sold-prices.json
+          git add data/sold-prices.json data/affordability.json
           if git diff --cached --quiet; then
             echo "No change to the sold price data."
           else

@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Receipt } from "lucide-react";
+import { ArrowRight, Receipt } from "lucide-react";
 import HubFaq from "@/components/seo/HubFaq";
 import { CiteBox, HeaderCard, RequestCards, StatCard } from "@/components/dataPage/parts";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
@@ -27,6 +27,7 @@ import {
   type TaxStats,
 } from "@/lib/data/propertyTax";
 import { titleYear } from "@/lib/seo/titleYear";
+import { affordCityBySlug, affordabilityPath } from "@/lib/data/affordability";
 import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { metaDescription } from "@/lib/seo/metaDescription";
 import { DATA_PUBLISHER } from "@/lib/seo/publisher";
@@ -247,6 +248,19 @@ export default async function PropertyTaxCityPage({ params }: { params: Promise<
               </details>
             )}
           </section>
+        )}
+
+        {affordCityBySlug(c.slug) && (
+          <Link
+            href={affordabilityPath(c.slug)}
+            className="mt-8 flex items-center justify-between gap-3 rounded-2xl border border-teal-600/40 bg-teal-600/5 p-5 transition-colors hover:border-teal-600/70"
+          >
+            <span>
+              <span className="block font-semibold">How much home can I afford in {c.city}?</span>
+              <span className="mt-1 block text-sm text-muted-foreground">Includes this property tax</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden="true" />
+          </Link>
         )}
 
         <RequestCards city={c.city} citySlug={c.slug} />
