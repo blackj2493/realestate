@@ -60,7 +60,8 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const description = data?.summary ?? `Typical rent against the median sale price in ${city}, by bedroom count, from MLS® data.`;
   return {
     metadataBase: new URL(SITE_URL),
-    title: `${title} | PureProperty`,
+    // Bing flags a <title> over ~70 characters ("Title too long"); the heading and share title keep the full wording.
+    title: `Rent vs Buy ${city} (${titleYear()}): Which Is Cheaper? | PureProperty`,
     description: metaDescription(description),
     alternates: { canonical },
     openGraph: {
