@@ -35,6 +35,8 @@ export interface SimilarMatch {
   beds: number | null;
   baths: number | null;
   brokerage: string | null;
+  /** Listing photo (PropTx MediaURL) for card layouts; null or absent when the feed has none. */
+  thumb?: string | null;
 }
 
 /** New-inventory matches for one `similar` subscription, grouped under its anchor. */

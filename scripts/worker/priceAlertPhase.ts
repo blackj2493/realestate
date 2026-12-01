@@ -84,7 +84,7 @@ export async function runPriceAlertsPhase(
         sort_by: 'EntryTimestamp:desc',
         per_page: PRICE_ALERT_ROWS,
         include_fields:
-          'id,UnparsedAddress,City,ListPrice,BedroomsAboveGrade,BedroomsTotal,BathroomsTotalInteger,ListOfficeName',
+          'id,UnparsedAddress,City,ListPrice,BedroomsAboveGrade,BedroomsTotal,BathroomsTotalInteger,ListOfficeName,primaryImageUrl',
       });
       total = res.found ?? 0;
       matches = (res.hits ?? []).map((h) => {
@@ -97,6 +97,7 @@ export async function runPriceAlertsPhase(
           beds: num(d.BedroomsAboveGrade) ?? num(d.BedroomsTotal),
           baths: num(d.BathroomsTotalInteger),
           brokerage: (d.ListOfficeName as string) || null,
+          thumb: (d.primaryImageUrl as string) || null,
         };
       });
     } catch (e) {
