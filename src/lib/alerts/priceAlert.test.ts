@@ -58,6 +58,21 @@ describe("price alert emails", () => {
     expect(e.text).not.toMatch(/!/);
   });
 
+  it("renders each home as a card with its photo, and a grey box when there is no photo", () => {
+    const withPhoto = { ...match, thumb: "https://media.proptx.ca/w1234567.jpg" };
+    const e = renderPriceAlertEmail({ city: "Mississauga", maxPrice: 850000, matches: [withPhoto, { ...match, listing_key: "W2" }], total: 2, unsubscribeUrl: "u" });
+    expect(e.html).toContain('src="https://media.proptx.ca/w1234567.jpg"');
+    expect(e.html.match(/<img /g)).toHaveLength(1);
+    expect(e.html).toContain("$799,000");
+    expect(e.html).toContain("2 bd · 2 ba");
+  });
+
+  it("never emits a non-http photo URL", () => {
+    const e = renderPriceAlertEmail({ city: "Ajax", maxPrice: 700000, matches: [{ ...match, thumb: "javascript:alert(1)" }], total: 1, unsubscribeUrl: "u" });
+    expect(e.html).not.toContain("<img");
+    expect(e.html).not.toContain("javascript:");
+  });
+
   it("singular subject, and a confirmation that says when the email comes", () => {
     expect(renderPriceAlertEmail({ city: "Ajax", maxPrice: 700000, matches: [match], total: 1, unsubscribeUrl: "u" }).subject).toBe(
       "1 new home under $700,000 · Ajax",

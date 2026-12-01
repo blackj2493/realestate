@@ -24,15 +24,38 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en
 const brokerageLine = (b: string | null) =>
   `<div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(b || "Brokerage unavailable")}</div>`;
 
-function rowHtml(m: SimilarMatch): string {
+const isHttpUrl = (u: string | null | undefined): u is string => !!u && /^https?:\/\//i.test(u);
+
+// The listing photo is public MLS marketing media (PropTx MediaURL, watermarked with the
+// brokerage), so it can go in an email to a reader with no account. alt="" and a grey fill
+// mean a blocked or missing photo shows as a clean box, not a broken-image icon.
+function photoCell(m: SimilarMatch): string {
+  const box = "display:block;width:112px;height:84px;border-radius:6px;border:0;background:#eef2f6;object-fit:cover;";
+  const inner = isHttpUrl(m.thumb)
+    ? `<img src="${esc(m.thumb)}" width="112" height="84" alt="" style="${box}">`
+    : `<span style="${box}"></span>`;
+  return `<td width="112" valign="top" style="width:112px;padding:10px 0 10px 10px;">
+          <a href="${listingUrl(m.listing_key)}" style="text-decoration:none;">${inner}</a>
+        </td>`;
+}
+
+/** One property card: photo on the left; price, beds/baths, address, city and brokerage on the right. */
+function cardHtml(m: SimilarMatch): string {
+  const facts = [m.beds != null ? `${m.beds} bd` : "", m.baths != null ? `${m.baths} ba` : ""].filter(Boolean).join(" · ");
   return `
-    <tr><td style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
-      <a href="${listingUrl(m.listing_key)}" style="color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;">${esc(m.address || "New listing")}</a>
-      <div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(m.city || "")}</div>
-      ${brokerageLine(m.brokerage)}
-      <div style="margin-top:4px;font-size:13px;color:#0f172a;font-family:${MONO};">
-        ${m.price != null ? `<strong>${money(m.price)}</strong>` : ""}${m.beds != null ? ` · ${m.beds} bd` : ""}${m.baths != null ? ` · ${m.baths} ba` : ""}
-      </div>
+    <tr><td style="padding:0 0 10px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;">
+        <tr>
+          ${photoCell(m)}
+          <td valign="top" style="padding:10px 12px;">
+            ${m.price != null ? `<div style="font-family:${MONO};font-size:16px;font-weight:700;color:#0f172a;">${money(m.price)}</div>` : ""}
+            ${facts ? `<div style="font-family:${MONO};font-size:12px;color:#475569;margin-top:2px;">${facts}</div>` : ""}
+            <a href="${listingUrl(m.listing_key)}" style="display:block;color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;margin-top:6px;">${esc(m.address || "New listing")}</a>
+            <div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(m.city || "")}</div>
+            ${brokerageLine(m.brokerage)}
+          </td>
+        </tr>
+      </table>
     </td></tr>`;
 }
 
@@ -46,7 +69,7 @@ export function renderPriceAlertEmail(input: PriceAlertEmailInput): { subject: s
   const body = `
       <h1 style="font-size:18px;color:#0f172a;margin:0 0 4px;">New homes ${esc(under)} in ${esc(city)}</h1>
       <p style="color:#64748b;font-size:13px;margin:0;">${esc(plural(total, "home", "homes"))} for sale came on the market since the last email.</p>
-      <table style="width:100%;border-collapse:collapse;margin-top:14px;">${matches.map(rowHtml).join("")}</table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:14px;">${matches.map(cardHtml).join("")}</table>
       <div style="margin-top:18px;">${button(more ? `See all ${total.toLocaleString("en-CA")}&nbsp;&rarr;` : `See every home ${esc(under)} in ${esc(city)}&nbsp;&rarr;`, searchUrl)}</div>
       ${footer({
         intro: `You're getting this because you asked PureProperty.ca to email you new homes ${esc(under)} in ${esc(city)}.`,
