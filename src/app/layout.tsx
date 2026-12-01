@@ -86,7 +86,8 @@ const ORG_AND_SITE_JSONLD = {
       name: "PureProperty",
       url: SITE_URL,
       logo: `${SITE_URL}/logo.svg`,
-      description: "Ontario housing-market facts from MLS® sales: city and neighbourhood prices, sales, homes that did not sell, and power-of-sale trends.",
+      // Same wording as the Wikidata and Crunchbase entries: engines trust a brand whose sources agree.
+      description: "PureProperty is a Canadian real estate technology company that uses MLS® data and analytics to help Ontario buyers, sellers and investors make better decisions.",
       areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
       // The brand's own profiles, so engines tie mentions of "PureProperty" on these
       // networks to this site (one entity, not several).
