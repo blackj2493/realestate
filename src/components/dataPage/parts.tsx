@@ -5,7 +5,7 @@
  */
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ArrowDownRight, ArrowUpRight, Home, Quote, Search } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Home, Quote, Search, Wallet } from "lucide-react";
 import { METHODOLOGY_PATH } from "@/lib/seo/publisher";
 import CopyCitation from "./CopyCitation";
 
@@ -139,6 +139,22 @@ export function PriceOpinionCard({ citySlug }: { citySlug: string | null }) {
         <span className="mt-1 block text-sm text-muted-foreground">A licensed Ontario REALTOR® reads the recent sales near your home and writes one for you.</span>
       </span>
     </Link>
+  );
+}
+
+/**
+ * The buyer's next step on a market page: the affordability calculator, whose result offers the
+ * "Email me new homes under $X" alert (no account). The page passes the href, because only some
+ * cities have a calculator page; the rest get the Ontario one. city null = the Ontario page.
+ */
+export function AffordCard({ city, href }: { city: string | null; href: string }) {
+  return (
+    <LinkCard
+      href={href}
+      Icon={Wallet}
+      title={city ? `How much house can you afford in ${city}?` : "How much house can you afford?"}
+      text="Enter your income and down payment. See your price, what sold at or under it, and get new homes under it by email."
+    />
   );
 }
 

@@ -13,7 +13,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Scale } from "lucide-react";
 import HubFaq from "@/components/seo/HubFaq";
-import { CiteBox, HeaderCard, RequestCards } from "@/components/dataPage/parts";
+import { AffordCard, CiteBox, HeaderCard, RequestCards } from "@/components/dataPage/parts";
+import { affordabilityPath, affordCityBySlug } from "@/lib/data/affordability";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import { getMarketBoard } from "@/lib/data/marketBoard";
@@ -163,6 +164,12 @@ export default async function GoodTimeToBuyCityPage({ params }: { params: Promis
                 This page measures the market, not your situation. Whether to buy also depends on your income, savings, mortgage rate and how long
                 you plan to stay.
               </p>
+            </section>
+
+            {/* The page answers "is it a good time"; the calculator answers "what can I buy", and
+                its result is where a buyer signs up for new-home alerts. */}
+            <section className="mt-8">
+              <AffordCard city={city} href={affordabilityPath(affordCityBySlug(slug) ? slug : undefined)} />
             </section>
 
             <RequestCards city={city} citySlug={slug} />
