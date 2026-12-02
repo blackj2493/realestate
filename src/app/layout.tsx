@@ -99,6 +99,7 @@ const ORG_AND_SITE_JSONLD = {
         "https://www.tiktok.com/@pureproperty.ca",
         "https://www.facebook.com/pureproperty.ca",
         "https://www.wikidata.org/wiki/Q142349780",
+        "https://www.crunchbase.com/organization/pureproperty",
       ],
     },
     {
