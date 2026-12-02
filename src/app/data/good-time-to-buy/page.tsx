@@ -8,7 +8,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Scale } from "lucide-react";
 import HubFaq from "@/components/seo/HubFaq";
-import { CiteBox, HeaderCard, PriceOpinionCard } from "@/components/dataPage/parts";
+import { AffordCard, CiteBox, HeaderCard, PriceOpinionCard } from "@/components/dataPage/parts";
+import { affordabilityPath } from "@/lib/data/affordability";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import { getMarketBoard } from "@/lib/data/marketBoard";
 import { SOURCE_LINE, boardRowFor } from "@/lib/data/cityFacts";
@@ -142,6 +143,7 @@ export default async function GoodTimeToBuyIndexPage() {
         )}
 
         <section className="mt-8 grid gap-3 sm:grid-cols-2">
+          <AffordCard city={null} href={affordabilityPath()} />
           <PriceOpinionCard citySlug={null} />
         </section>
 
