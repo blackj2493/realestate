@@ -13,6 +13,9 @@ import {
   type LeadIntent,
 } from "./leadIntents";
 
+/** Open requests this soon after the form mounts are a carried-over tap, not a choice. */
+const GHOST_TAP_MS = 800;
+
 // Same strict email shape used by the API route (audit LOW-18).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -49,9 +52,15 @@ export default function ScheduleViewingForm({ listingKey, address, price, render
   const [openSignal, setOpenSignal] = useState(0);
 
   useEffect(() => {
+    // Ghost-tap guard (2026-12-03): a tap on a similar-home card navigates, and the same
+    // touch lands ~75 ms later on whatever button now sits under the finger — PostHog
+    // showed "Book a viewing" opening this form on arrival. A real tap cannot come that
+    // fast; only the URL-driven AskOpener (detail.auto) may open the form on load.
+    const mountedAt = performance.now();
     function onOpen(e: Event) {
-      const detail = (e as CustomEvent<{ listingKey?: string; intent?: string }>).detail;
+      const detail = (e as CustomEvent<{ listingKey?: string; intent?: string; auto?: boolean }>).detail;
       if (detail?.listingKey && detail.listingKey !== listingKey) return;
+      if (!detail?.auto && performance.now() - mountedAt < GHOST_TAP_MS) return;
       const nextIntent: LeadIntent = isLeadIntent(detail?.intent) ? detail.intent : "viewing";
       setIntent(nextIntent);
       const seed = seedMessageFor(nextIntent, {
