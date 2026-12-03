@@ -1169,9 +1169,13 @@ export default async function PropertyPage({
               </div>
 
               {/* The main action of an active sale listing: a free price second-opinion,
-                  right under the asking price (2026-11). Lease → not shown. */}
+                  right under the asking price (2026-11). Lease → not shown. Desktop only
+                  since 2026-12-03: on phones the card pushed the photos off the first
+                  screen, and the sticky MobileActionBar carries the same action. */}
               {isActiveListing && !isLease && price > 0 && (
-                <PriceOpinionCard listingKey={id} priceText={formatPrice(price)} />
+                <div className="hidden lg:block">
+                  <PriceOpinionCard listingKey={id} priceText={formatPrice(price)} />
+                </div>
               )}
 
               {/* One-tap save for a reader who signed up from this listing. Renders
@@ -1828,7 +1832,7 @@ export default async function PropertyPage({
               mind — and because a body link with descriptive anchor text is the only
               internal signal that moved /data at all (see MarketDataLinks' header). */}
           <MarketDataLinks city={marketName} isLease={isLease} />
-          <CityTopicLinks citySlug={studyCitySlugForFeedCity(typeof p.City === "string" ? p.City : null) ?? ""} className="mt-6" />
+          <CityTopicLinks citySlug={studyCitySlugForFeedCity(typeof p.City === "string" ? p.City : null) ?? ""} className="mt-6" foldOnPhone />
           </div>
 
         {/* ── Recently Sold (or Leased) comps — moved ABOVE the history (2026-10-27) so

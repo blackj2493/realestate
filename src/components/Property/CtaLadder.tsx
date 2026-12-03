@@ -30,13 +30,15 @@ export default function CtaLadder({ listingKey, isLease = false }: { listingKey:
   const lowerRungs: LeadIntent[] = isLease ? ["question"] : ["viewing", "question"];
   const PrimaryIcon = ICONS[primary];
 
+  // Phones (2026-12-03): the primary rung is the sticky MobileActionBar's button, so it is
+  // not repeated here, and the lower rungs share one row instead of a screen of buttons.
   return (
-    <div className="space-y-2">
+    <div className="grid grid-cols-2 gap-2 lg:block lg:space-y-2">
       {/* Primary rung */}
       <button
         type="button"
         onClick={() => open(primary)}
-        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 active:scale-95 [touch-action:manipulation]"
+        className="hidden min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-emerald-600 lg:flex px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 active:scale-95 [touch-action:manipulation]"
       >
         <PrimaryIcon className="h-4 w-4" />
         {primary === "price_opinion" ? "Get a free second opinion on the price" : LEAD_INTENTS[primary].rungLabel}
@@ -52,13 +54,13 @@ export default function CtaLadder({ listingKey, isLease = false }: { listingKey:
             key={id}
             type="button"
             onClick={() => open(id)}
-            className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border border-border px-4 py-2.5 text-left transition-colors hover:bg-muted active:bg-muted [touch-action:manipulation]"
+            className={`${lowerRungs.length === 1 ? "col-span-2 " : ""}flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border border-border px-4 py-2.5 text-left transition-colors hover:bg-muted active:bg-muted [touch-action:manipulation]`}
           >
             <span className="flex items-center gap-2 text-sm font-medium text-foreground">
               <Icon className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
               {def.rungLabel}
             </span>
-            <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">{def.rungHint}</span>
+            <span className="hidden font-mono text-[10px] text-muted-foreground lg:inline">{def.rungHint}</span>
           </button>
         );
       })}
