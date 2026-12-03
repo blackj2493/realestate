@@ -5,39 +5,23 @@
  *
  * Server page resolves the registry (buildDatasheet) and passes plain JSON;
  * this island owns ONLY collapse state and chip scroll-jumps. All group
- * content is server-rendered open (crawlers / no-JS see every field); we
- * collapse the long tail on mobile after mount (progressive enhancement).
+ * content is server-rendered open (crawlers / no-JS see every field), and it
+ * stays open on phones too: the post-mount mobile collapse made a reader tap
+ * group after group to find one fact (owner call 2026-12-03). A reader can
+ * still fold a group they have read.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { AlertTriangle, ChevronDown, ExternalLink, Table2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ResolvedGroup } from "@/lib/property/datasheet";
 
 export default function PropertyDataSheet({ groups }: { groups: ResolvedGroup[] }) {
-  // SSR + first paint: everything open. After mount, collapse all but the
-  // first group on small screens (matches spec: mobile = 9 tappable headers).
+  // Every group open, on every screen size.
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(groups.map((g) => [g.group.id, true])),
   );
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
-
-  useEffect(() => {
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      // SSR renders all groups open (SEO); the mobile collapse is a deliberate
-      // post-mount progressive enhancement, not derivable state.
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional post-mount collapse
-      setOpen((prev) => {
-        const next = { ...prev };
-        groups.forEach((g, i) => {
-          next[g.group.id] = i === 0;
-        });
-        return next;
-      });
-    }
-    // groups identity is stable per page load (server-resolved prop)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   if (groups.length === 0) return null;
 
