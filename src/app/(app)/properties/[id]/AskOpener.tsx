@@ -22,7 +22,8 @@ export default function AskOpener({ listingKey, isLease }: { listingKey: string;
     // Wait one frame: the form registers its listener in its own mount effect.
     const id = window.requestAnimationFrame(() => {
       track("listing_cta_clicked", { listingKey, intent: ask, placement: "email_link" });
-      window.dispatchEvent(new CustomEvent("pp:open-viewing", { detail: { listingKey, intent: ask } }));
+      // auto: passes the form's ghost-tap guard (it fires right after mount by design).
+      window.dispatchEvent(new CustomEvent("pp:open-viewing", { detail: { listingKey, intent: ask, auto: true } }));
     });
     return () => window.cancelAnimationFrame(id);
   }, [listingKey, isLease]);
