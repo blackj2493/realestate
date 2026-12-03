@@ -18,7 +18,7 @@ export default function KeyFacts({ facts, className }: { facts: KeyFact[]; class
         {facts.map((f, i) => (
           <div
             key={f.label}
-            className={`grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-4 py-2.5 ${i > 0 ? "border-t border-border" : ""} ${f.label === "Parking" ? "bg-cyan-500/5" : ""}`}
+            className={`grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-4 py-2.5 ${i > 0 ? "border-t border-border" : ""}`}
           >
             <dt className="text-muted-foreground">{f.label}</dt>
             <dd className="font-semibold text-foreground">
