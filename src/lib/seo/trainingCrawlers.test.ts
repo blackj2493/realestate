@@ -24,12 +24,18 @@ describe("trainingCrawlers", () => {
   });
 
   it("sheds them only on the Typesense-heavy pages", () => {
-    expect(shouldShedCrawler("/address/on/toronto/298-empress-avenue-C12393892", CLAUDEBOT)).toBe(true);
+    expect(shouldShedCrawler("/address/on/toronto/298-empress-avenue-C12393892", GPTBOT)).toBe(true);
     expect(shouldShedCrawler("/properties/C12393892", GPTBOT)).toBe(true);
     expect(shouldShedCrawler("/property/on/toronto/12-main-st-C12393892", META)).toBe(true);
     // Data pages, city hubs and the rest stay open to them (AI knowledge of our data).
     for (const p of ["/data/housing-market/london", "/property/on/london", "/properties", "/power-of-sale/barrie", "/home-value/london", "/"])
-      expect(shouldShedCrawler(p, CLAUDEBOT)).toBe(false);
+      expect(shouldShedCrawler(p, GPTBOT)).toBe(false);
+  });
+
+  it("no longer sheds ClaudeBot, which honours Crawl-delay", () => {
+    expect(isTrainingCrawler(CLAUDEBOT)).toBe(true);
+    expect(shouldShedCrawler("/address/on/toronto/298-empress-avenue-C12393892", CLAUDEBOT)).toBe(false);
+    expect(shouldShedCrawler("/properties/C12393892", CLAUDEBOT)).toBe(false);
   });
 
   it("never sheds a person or a search bot", () => {

@@ -39,6 +39,7 @@ export async function middleware(request: NextRequest) {
   // 503 + Retry-After, no render, no search. On 2026-11-24 their crawl pinned the
   // Typesense cluster for every real user; robots.txt Crawl-delay takes up to a day to
   // reach them. The AI search agents and every other visitor pass (trainingCrawlers.ts).
+  // ClaudeBot passes too since 2026-12-02: it honours Crawl-delay (SHED_CRAWLERS).
   if (shouldShedCrawler(request.nextUrl.pathname, request.headers.get('user-agent'))) {
     return stamp(
       new NextResponse('Crawling of this section is paused. Please retry later.', {
