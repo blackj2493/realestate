@@ -83,7 +83,9 @@ export async function generateMetadata({
   const canonical = `${SITE_URL}/commercial/${prov.toLowerCase()}/${city}`;
   const provLabel = prov.toUpperCase();
 
-  const title = `Commercial Properties for Sale in ${cityName}, ${provLabel} | PureProperty`;
+  // GSC 2026-12-03: these hubs sit at position 6-10 with CTR under 1%; searchers type
+  // "commercial real estate {city}" and "business for sale {city}", not "commercial properties".
+  const title = `Commercial Real Estate for Sale in ${cityName}, ${provLabel} | PureProperty`;
   const description =
     totalFound > 0
       ? `Browse ${totalFound} active commercial listings for sale in ${cityName} — retail, office, industrial and businesses — with prices, areas and brokerage details on PureProperty.`
@@ -158,7 +160,7 @@ export default async function CommercialCityHubPage({
 
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-slate-100 sm:text-3xl">
-            Commercial Properties for Sale in {cityName}, {provLabel}
+            Commercial Real Estate &amp; Businesses for Sale in {cityName}, {provLabel}
           </h1>
           <p className="mt-1 text-sm text-slate-400">
             {totalFound > 0

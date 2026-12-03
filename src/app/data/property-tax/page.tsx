@@ -33,7 +33,15 @@ function load() {
   const summary =
     `For every $100,000 of sale price, owners pay about ${money(low.all.taxPer100k!)} a year in property tax in ${low.city} and ${money(high.all.taxPer100k!)} in ${high.city} (${window}, ${ranked.length} cities).` +
     ` The highest median bill is in ${byTax[0].city} (${money(byTax[0].all.medianTax!)} a year), the lowest in ${byTax[byTax.length - 1].city} (${money(byTax[byTax.length - 1].all.medianTax!)}).`;
-  return { file, ranked, title, summary, window };
+  // GSC 2026-12-03: "property tax rate ontario" reaches this page at position ~12 with no direct
+  // answer on it. The rate is the median tax per $100,000 of sale price, stated as a percentage.
+  const rates = ranked.map((c) => c.all.taxPer100k!).sort((x, y) => x - y);
+  const midRate = rates[Math.floor(rates.length / 2)];
+  const pct = (per100k: number) => `${(per100k / 1000).toFixed(2)}%`;
+  const rateAnswer =
+    `Ontario homeowners pay about ${pct(midRate)} of their home's sale price a year in property tax, the median across ${ranked.length} cities (${window}).` +
+    ` The rate runs from ${pct(low.all.taxPer100k!)} in ${low.city} to ${pct(high.all.taxPer100k!)} in ${high.city}, so a $700,000 home pays about ${money(7 * low.all.taxPer100k!)} to ${money(7 * high.all.taxPer100k!)} a year.`;
+  return { file, ranked, title, summary, window, rateAnswer };
 }
 
 export function generateMetadata(): Metadata {
@@ -56,7 +64,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function PropertyTaxIndexPage() {
-  const { file, ranked, title, summary, window } = load();
+  const { file, ranked, title, summary, window, rateAnswer } = load();
   const canonical = `${SITE_URL}${propertyTaxPath()}`;
   const updatedIso = file.generatedAt.slice(0, 10);
   const updatedLabel = new Date(file.generatedAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Toronto" });
@@ -66,6 +74,7 @@ export default function PropertyTaxIndexPage() {
 
   const faqs = [
     { q: "How much is property tax in Ontario?", a: `${summary} See each city page for the tax by home type and community.` },
+    { q: "What is the property tax rate in Ontario?", a: rateAnswer },
     {
       q: "Which Ontario city has the lowest property tax?",
       a: `As a share of the sale price, the lowest are ${ranked
@@ -124,6 +133,14 @@ export default function PropertyTaxIndexPage() {
           hero={`${ranked.length} cities`}
           heroSub="what owners pay in property tax"
         />
+
+        <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6" aria-labelledby="rate-answer">
+          <h2 id="rate-answer" className="text-lg font-semibold">What is the property tax rate in Ontario?</h2>
+          <p className="mt-2 text-sm leading-relaxed">{rateAnswer}</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Each city sets its own rate on the MPAC assessed value, not the sale price. These figures divide the tax on each listing by its sale price.
+          </p>
+        </section>
 
         <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6" aria-labelledby="rate">
           <h2 id="rate" className="text-lg font-semibold">Property tax per $100,000 of sale price, by city</h2>
