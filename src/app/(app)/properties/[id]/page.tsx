@@ -699,18 +699,18 @@ export default async function PropertyPage({
   // Mobile section jumper — matches the zoned mobile scroll order; ids are shared with
   // the desktop layout's anchors. 2026-11-03 (owner call): sold comps follow the numbers;
   // the for-sale row comes after the area; the neighbourhood is last. 2026-12-03 (owner
-  // call, "HouseSigma is simpler"): key facts, the description and the history now come
-  // before the numbers.
+  // calls, "HouseSigma is simpler"): key facts and the description lead; then the numbers,
+  // the data sheet, the area, the history, for-sale, sold, and the market.
   const navSections = [
     { id: "overview", label: "Overview" },
     ...(keyFacts.length > 0 ? [{ id: "facts", label: "Facts" }] : []),
-    { id: "history", label: "History" },
     { id: "numbers", label: "Numbers" },
-    { id: "comps", label: "Comps" },
     { id: "details", label: "Details" },
     ...(rooms.length > 0 ? [{ id: "rooms", label: "Rooms" }] : []),
     { id: "area", label: "Area" },
-    { id: "similar", label: "Similar" },
+    { id: "history", label: "History" },
+    { id: "similar", label: "For sale" },
+    { id: "comps", label: "Sold" },
   ];
 
   // Shared by the three comps placements (mobile top, desktop top, market zone);
@@ -1019,9 +1019,10 @@ export default async function PropertyPage({
         {/* PHONE ORDER (owner calls 2026-11-03/04, 2026-12-03). Below lg this wrapper is a
             flex column and the grid, the home-detail column and the market section are
             `display: contents`, so each part takes an `order`: 1 overview + key facts,
-            2 description, 3 history, 4 numbers, 5 sold comps, 6 the home details + the area,
-            7 similar for sale, 8 market grids, 9 neighbourhood. Desktop (lg) keeps the grid
-            and the source order. `data-reach` tags feed SectionReachTracker. */}
+            2 description, 3 numbers (Intelligence), 4 data sheet, 5 the area, 6 history,
+            7 similar for sale, 8 sold comps, 9 market grids + links, 10 neighbourhood.
+            Desktop (lg) keeps the grid and the source order. `data-reach` tags feed
+            SectionReachTracker. */}
         <SectionReachTracker listingId={id} />
         <div className="flex flex-col gap-6 lg:block">
         <div className="contents lg:grid lg:grid-cols-[7fr_3fr] lg:gap-6">
@@ -1393,7 +1394,7 @@ export default async function PropertyPage({
           {/* ── RIGHT rail: THE NUMBERS zone — one Intelligence panel instead of six
                stacked analysis cards. Desktop col 2, sticky; renders SECOND on mobile,
                after the home itself. ── */}
-          <div id="numbers" data-reach="numbers" className="order-4 scroll-mt-28 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <div id="numbers" data-reach="numbers" className="order-3 scroll-mt-28 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2">
             <div className="sticky top-6 space-y-4">
               <div className="lg:hidden"><ZoneLabel>The Numbers</ZoneLabel></div>
               {/* Legacy deep-link anchor (The Read evidence fallback, old inbound links). */}
@@ -1710,8 +1711,8 @@ export default async function PropertyPage({
           </div>
 
           {/* ── LEFT / row 2: THE HOME detail. On phones this column is `contents`: the
-               description renders 2nd (right after the key facts), the rest 6th, after
-               the numbers and the sold comps (owner call 2026-12-03). ── */}
+               description renders 2nd (right after the key facts), the data sheet 4th
+               and the area 5th, after the numbers (owner calls 2026-12-03). ── */}
           <div className="contents lg:block lg:col-start-1 lg:row-start-2">
             <div className="order-2 lg:order-none">
             <div className="lg:hidden"><ZoneLabel>The Home</ZoneLabel></div>
@@ -1722,15 +1723,19 @@ export default async function PropertyPage({
                   description stands out from the grey ground. Uniform with the other content
                   sections (lifted by the .dt-lift rule in globals.css). Dark mode unchanged. */}
               <div className="rounded-lg border border-border bg-card p-4 dark:bg-card/30">
+                {/* 10 lines on phones (was 5, which read as a stub): most remarks show
+                    in full or nearly so before "Show more". */}
                 <ClampText
                   text={p.PublicRemarks || "No remarks available."}
                   className="text-sm leading-relaxed text-foreground/90 dark:text-muted-foreground"
+                  lines={10}
+                  threshold={600}
                 />
               </div>
             </Section>
             </div>
 
-            <div data-reach="details" className="order-6 lg:order-none">
+            <div data-reach="details" className="order-4 lg:order-none">
             {/* MOBILE, legacy card set (sold / lease / commercial): diligence flags
                 keep their own card here; panel-eligible mobile carries them in the
                 Verdict tab, and desktop's instance sits in the left column above. */}
@@ -1767,7 +1772,7 @@ export default async function PropertyPage({
             {/* THE AREA — schools and amenities as foldable rows on phones (each card
                 is long), unchanged on desktop. On phones the neighbourhood (Census 2021)
                 renders at the end of the market zone instead (owner call 2026-11-03). */}
-            <div id="area" data-reach="area" className="order-6 scroll-mt-28 lg:order-none">
+            <div id="area" data-reach="area" className="order-5 scroll-mt-28 lg:order-none">
               <div className="lg:hidden"><ZoneLabel>The Area</ZoneLabel></div>
 
               {/* Schools — "Schools near this home" is a dwelling lens; off for commercial. */}
@@ -1811,16 +1816,16 @@ export default async function PropertyPage({
         </div>
 
         {/* ── FULL-WIDTH: THE MARKET zone (label mobile-only) — rents + history + comps.
-             On phones its parts join the page order above (sold comps 3, history 6,
-             label + grids 7, neighbourhood 8). ── */}
+             On phones its parts join the page order above (history 6, sold comps 8,
+             label + grids 9, neighbourhood 10). ── */}
         <section id="market" className="contents scroll-mt-28 lg:mt-6 lg:block">
-          <div className="order-8 lg:hidden"><ZoneLabel>The Market</ZoneLabel></div>
+          <div className="order-9 lg:hidden"><ZoneLabel>The Market</ZoneLabel></div>
 
           {/* Sell + rent grids LEAD the market zone (owner call 2026-07-24: prominent
               placement) — actual close medians (+ middle-50% ranges on sale prices)
               for consumers, asking for anon. Sale listings show prices first, rentals
               rents first. Streamed; self-hides on thin samples or missing coords. */}
-          <div data-reach="market" className="order-8 lg:order-none">
+          <div data-reach="market" className="order-9 lg:order-none">
           {!isCommercial && (
             <Suspense fallback={null}>
               <TypicalRents listingId={id} salesFirst={!isLease} />
@@ -1840,11 +1845,11 @@ export default async function PropertyPage({
              higher up (mobile: after the numbers; desktop: below the first band).
              Commercial subjects use exact-subtype + area/price matching; commercial
              leases comp against For-Lease inventory (commercial-gap Phase 1). ── */}
-        <div id="comps" data-reach="comps" className="order-5 scroll-mt-28 [content-visibility:auto] [contain-intrinsic-size:0px_420px] lg:order-none">
+        <div id="comps" data-reach="comps" className="order-8 scroll-mt-28 [content-visibility:auto] [contain-intrinsic-size:0px_420px] lg:order-none">
           <SimilarProperties {...similarProps} part="sold" placement="market" />
         </div>
 
-        <section id="history" data-reach="history" className="order-3 scroll-mt-28 [content-visibility:auto] [contain-intrinsic-size:0px_560px] lg:order-none">
+        <section id="history" data-reach="history" className="order-6 scroll-mt-28 [content-visibility:auto] [contain-intrinsic-size:0px_560px] lg:order-none">
           {/* Mobile: OPEN by default again (2026-10-29 — closed-by-default hid too much;
               the comps now sit above it anyway), folded away by a tap. Pure CSS (a peer
               checkbox), so it stays server-rendered — no client boundary, no
@@ -1891,7 +1896,7 @@ export default async function PropertyPage({
         {/* MOBILE ONLY: the neighbourhood (Census 2021), last on phones. Desktop's copy is
             in the area column above. */}
         {areaCard && (
-          <div data-reach="neighbourhood" className="order-9 lg:hidden">
+          <div data-reach="neighbourhood" className="order-10 lg:hidden">
             <MobileCollapse id="area-neighbourhood" title="Neighbourhood" sub={censusLine ?? "Census 2021"}>
               {areaCard}
             </MobileCollapse>
