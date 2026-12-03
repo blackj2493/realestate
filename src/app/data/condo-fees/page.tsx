@@ -6,6 +6,8 @@ import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { CondoFeesBoard } from "./CondoFeesBoard";
 import { titleYear } from "@/lib/seo/titleYear";
 import { metaDescription } from "@/lib/seo/metaDescription";
+import Link from "next/link";
+import { condoAreaBySlug, condoPricesPath, fee2, getCondoData, money } from "@/lib/data/condoPrices";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
 export const revalidate = 3600;
@@ -13,14 +15,36 @@ export const revalidate = 3600;
 const SLUG = "condo-fees";
 const DEF = trackerBySlug(SLUG)!;
 
-const H1 = "Toronto & GTA Condo Fee Tracker";
+const H1 = "Average Condo Fees in Toronto & the GTA";
+// GSC 2026-12-03: ~150 impressions a year for "average condo fees toronto" and its variants, at
+// position ~30 and no clicks: searchers want the number, and the page led with the trend. The
+// <title> now carries Toronto's median fee (kept under 70 characters for Bing, as in #750); the
+// share title keeps the GTA wording.
+const GTA_SLUGS = ["toronto", "mississauga", "brampton", "vaughan", "markham", "richmond-hill", "oakville", "burlington"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function feeAnswer() {
+  const file = getCondoData();
+  const toronto = condoAreaBySlug("toronto");
+  if (!toronto?.all.medianFee) return null;
+  const toM = Number(file.to.slice(5, 7));
+  const from = `${MONTHS[Number(file.from.slice(5, 7)) - 1]} ${file.from.slice(0, 4)}`;
+  const to = toM === 1 ? `Dec ${Number(file.to.slice(0, 4)) - 1}` : `${MONTHS[toM - 2]} ${file.to.slice(0, 4)}`;
+  const cities = GTA_SLUGS.map((s) => condoAreaBySlug(s)).filter((c) => c?.all.medianFee) as NonNullable<ReturnType<typeof condoAreaBySlug>>[];
+  return { toronto, cities, window: `${from} to ${to}` };
+}
+
+const ANSWER = feeAnswer();
+const TITLE_SHORT = ANSWER
+  ? `Average Condo Fees in Toronto (${titleYear()}): ${money(ANSWER.toronto.all.medianFee!)} a Month`
+  : `Average Condo Fees in Toronto & the GTA (${titleYear()})`;
 const TITLE = `Average Condo Fees in Toronto & the GTA ${titleYear()}: Where Fees Are Rising Fastest`;
 const DESCRIPTION =
   "Where condo maintenance fees are climbing fastest across Toronto and the GTA — the annualized trend in fee per square foot, by neighbourhood, with the typical current fee. Built from MLS® sold data.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${TITLE} | PureProperty`,
+  title: `${TITLE_SHORT} | PureProperty`,
   description: metaDescription(DESCRIPTION),
   alternates: { canonical: `${SITE_URL}/data/${SLUG}` },
   openGraph: {
@@ -90,6 +114,48 @@ export default async function CondoFeesPage() {
         },
       ]}
     >
+      {ANSWER && (
+        <section aria-labelledby="average-fee" className="mb-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6">
+          <h2 id="average-fee" className="text-lg font-semibold">What is the average condo fee in Toronto?</h2>
+          <p className="mt-2 text-sm leading-relaxed">
+            The median condo fee in Toronto is <strong>{money(ANSWER.toronto.all.medianFee!)} a month</strong>
+            {ANSWER.toronto.all.feePsf ? <>, about {fee2(ANSWER.toronto.all.feePsf)} a square foot</> : null}, across{" "}
+            {ANSWER.toronto.all.feeSample.toLocaleString("en-CA")} condo apartment sales from {ANSWER.window}.
+            {ANSWER.toronto.byUnit.one?.medianFee && ANSWER.toronto.byUnit.two?.medianFee ? (
+              <>
+                {" "}A one-bedroom pays a median {money(ANSWER.toronto.byUnit.one.medianFee)} and a two-bedroom{" "}
+                {money(ANSWER.toronto.byUnit.two.medianFee)}.
+              </>
+            ) : null}
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="py-2 pr-3 font-medium">City</th>
+                  <th className="py-2 pr-3 text-right font-medium">Median fee / month</th>
+                  <th className="py-2 text-right font-medium">Fee / sq ft</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ANSWER.cities.map((c) => (
+                  <tr key={c.slug} className="border-b border-border/60">
+                    <td className="py-2 pr-3">
+                      <Link href={condoPricesPath(c.slug)} className="underline underline-offset-4 hover:text-foreground">{c.city}</Link>
+                    </td>
+                    <td className="py-2 pr-3 text-right tabular-nums">{money(c.all.medianFee!)}</td>
+                    <td className="py-2 text-right tabular-nums">{c.all.feePsf ? fee2(c.all.feePsf) : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Monthly maintenance fees on condo apartments sold {ANSWER.window}, from MLS® sold records. Medians only. Per-square-foot
+            figures use the middle of the listed size range and are approximate. The tracker below shows where fees are rising fastest.
+          </p>
+        </section>
+      )}
       {board.rows.length > 0 ? (
         <CondoFeesBoard rows={board.rows} />
       ) : (

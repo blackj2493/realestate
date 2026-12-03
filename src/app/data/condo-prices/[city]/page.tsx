@@ -33,6 +33,9 @@ import { metaDescription } from "@/lib/seo/metaDescription";
 import { DATA_PUBLISHER } from "@/lib/seo/publisher";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
+/** Cities the GTA condo fee tracker (/data/condo-fees) covers. */
+const FEE_TRACKER_CITIES = new Set(["toronto", "mississauga", "brampton", "vaughan", "markham", "richmond-hill", "oakville", "burlington"]);
+
 export const dynamicParams = false;
 /** Communities shown before the rest fold into "Show all". */
 const SHOWN = 25;
@@ -187,6 +190,13 @@ export default async function CondoPricesCityPage({ params }: { params: Promise<
           {a.medianFee && <StatCard label="Condo fee" value={`${money(a.medianFee)}/mo`} sub={a.feePsf ? `About ${fee2(a.feePsf)} a square foot a month.` : "Median monthly fee."} />}
           {a.saleToAsk != null && <StatCard label="Sale to asking" value={`${a.saleToAsk.toFixed(1)}%`} sub={`${a.overAskShare}% sold over asking; median ${a.medianDom ?? "–"} days on the market.`} />}
         </section>
+
+        {a.medianFee && FEE_TRACKER_CITIES.has(c.slug) && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {/* GSC 2026-12-03: fee searches landed here at position 70+; the fee page is the answer. */}
+            See <Link href="/data/condo-fees" className="underline underline-offset-4 hover:text-foreground">average condo fees in Toronto and the GTA</Link>, and where they are rising fastest.
+          </p>
+        )}
 
         <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6" aria-labelledby="shows">
           <h2 id="shows" className="text-lg font-semibold">What the data shows</h2>
