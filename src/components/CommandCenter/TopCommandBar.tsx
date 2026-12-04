@@ -137,18 +137,8 @@ export default function TopCommandBar({ className }: TopCommandBarProps) {
         </div>
       </div>
 
-      {/* Mobile-only persona row — phones have no room for a labeled lens in the
-          dense top bar without it overlapping the wordmark, so it gets its own
-          row with a clear "Lens" label and the full persona name. Residential-sale
-          only, mirroring the desktop center cell; hidden from sm up. */}
-      {investorLayer && (
-        <div className="flex items-center justify-center gap-2 border-t border-border/60 px-3 py-2 sm:hidden">
-          <span className="terminal-font text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            Lens
-          </span>
-          <PersonaLens persona={activePersona} onChange={setActivePersona} short />
-        </div>
-      )}
+      {/* Phones: no lens row here. The lens chip sits on the map, over the color legend
+          it drives (properties/page.tsx), which gives the map ~50px back (2026-12-04). */}
 
       {/* Mobile-only full-width search sheet. Reuses the SAME LocationSearch
           (inplace mode → drives the live terminal search). Backdrop tap or the

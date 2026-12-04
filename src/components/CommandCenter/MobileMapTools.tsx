@@ -3,7 +3,7 @@
  *
  * On desktop the rail (MapControlRail) + drawer (MapDrawer) live on the left edge
  * of the map. Those are md-only, so on phones this is how you reach Schools,
- * Child care, Compare, Commute, Groceries & rec, Color By, Draw Area and Saved Views: a "Tools"
+ * Child care, Compare, Commute, Groceries & rec, Color By, Draw Area and Saved Views: a "Schools & commute"
  * button on the map opens a bottom sheet — a grid of the same tools, each opening
  * its EXACT same panel (renderModulePanel) so the behaviour can't drift from
  * desktop. Zoning is the exception: like the desktop rail's ZONING tile it's an
@@ -14,7 +14,7 @@
 
 import React from "react";
 import {
-  SlidersHorizontal,
+  Layers,
   X,
   ChevronLeft,
   Navigation,
@@ -148,12 +148,14 @@ export default function MobileMapTools() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Map tools"
+        aria-label="Schools, commute and map tools"
         className="absolute left-3 z-40 flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/95 px-4 py-2 text-sm font-semibold text-slate-200 shadow-lg backdrop-blur active:bg-slate-800 md:hidden"
         style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
       >
-        <SlidersHorizontal className="h-4 w-4 text-cyan-400" />
-        Tools
+        {/* Named for the two tools buyers want most (2026-12-04): "Tools" said nothing, and
+            its sliders icon matched Filters, so it read as a second filter button. */}
+        <Layers className="h-4 w-4 text-cyan-400" />
+        Schools &amp; commute
         {activeCount > 0 && (
           <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-500 px-1 text-[10px] font-bold leading-none text-slate-950">
             {activeCount}
@@ -177,8 +179,8 @@ export default function MobileMapTools() {
                 </button>
               ) : (
                 <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-100">
-                  <SlidersHorizontal className="h-4 w-4 text-cyan-400" />
-                  Map Tools
+                  <Layers className="h-4 w-4 text-cyan-400" />
+                  Schools, commute &amp; more
                 </span>
               )}
               <button

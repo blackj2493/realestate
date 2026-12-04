@@ -19,6 +19,39 @@ export function toggleLayer(layers: Set<LayerKey>, key: LayerKey): Set<LayerKey>
   return next;
 }
 
+/** The phone bar's two sides (2026-12-04): a Buy | Rent switch plus a status menu
+ *  replace the five-chip row, which ran off a phone's edge ("DE-" cut off). Each side
+ *  lists its own layers; De-listed belongs to both. */
+export type LayerSide = "buy" | "rent";
+export const SIDE_LAYERS: Record<LayerSide, LayerKey[]> = {
+  buy: ["forSale", "sold", "delisted"],
+  rent: ["forRent", "leased", "delisted"],
+};
+const OTHER_SIDE: Record<LayerKey, LayerKey> = {
+  forSale: "forRent",
+  forRent: "forSale",
+  sold: "leased",
+  leased: "sold",
+  delisted: "delisted",
+};
+
+/** Which side the lit layers belong to: an active rent layer, else a lone Leased, means Rent. */
+export function layerSide(layers: Set<LayerKey>): LayerSide {
+  if (layers.has("forRent")) return "rent";
+  if (layers.has("forSale")) return "buy";
+  if (layers.has("leased") && !layers.has("sold")) return "rent";
+  return "buy";
+}
+
+/** Flip to the other side, keeping the same statuses: For Sale ↔ For Rent, Sold ↔ Leased. */
+export function switchSide(layers: Set<LayerKey>, side: LayerSide): Set<LayerKey> {
+  if (layerSide(layers) === side) return new Set(layers);
+  const keep = SIDE_LAYERS[side];
+  const next = new Set<LayerKey>();
+  for (const k of layers) next.add(keep.includes(k) ? k : OTHER_SIDE[k]);
+  return next;
+}
+
 /** Price-slider / class axis follow the active transaction: sale wins, else rent. */
 export function transactionModeForLayers(layers: Set<LayerKey>): TransactionMode {
   if (layers.has("forSale")) return "sale";

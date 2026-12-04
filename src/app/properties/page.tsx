@@ -6,10 +6,11 @@
 
 "use client";
 
+import PersonaLens from "@/components/dashboard/PersonaLens";
 import React, { useEffect, useCallback, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Loader2, List, Map as MapIcon } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 import {
   TopCommandBar,
@@ -365,6 +366,9 @@ function CommandCenterContent() {
   }, [searchParams, setUniversalFilter, addFilter]);
 
   const persona = PERSONA_CONFIG[activePersona];
+  // The persona lens is residential-sale only (same gate as TopCommandBar).
+  const phoneLens =
+    (activeLayers.has("forSale") || activeLayers.has("forRent")) && isInvestorLayerActive(transactionMode, propertyClass);
 
   // First-load scope detector (fix #4). A "bare cold start" has none of: a typed/
   // seeded place, a draw area, an active commute zone, a dropped pin, or a deep-link
@@ -792,12 +796,20 @@ function CommandCenterContent() {
               <MapDrawer />
               <MapModeDock />
               <MapTimeline />
+              {/* Phone (<sm) lens chip, over the color legend it drives. It used to be its
+                  own "Lens" row above the map; the header keeps it from sm up. */}
+              {phoneLens && (
+                <div className="absolute left-2 top-2.5 z-20 sm:hidden">
+                  <PersonaLens persona={activePersona} onChange={setActivePersona} short chip />
+                </div>
+              )}
               <MapStatusHUD
                 count={displayed.length}
                 total={totalCount}
                 colorConfig={mapColorConfig}
                 metricDef={activeMetric}
                 commuteActive={commute.enabled}
+                belowLens={phoneLens}
               />
               {/* Mobile-only entry point to the rail tools (Schools, Compare, etc.),
                   which are otherwise desktop-only via MapControlRail/MapDrawer. */}
@@ -842,13 +854,14 @@ function CommandCenterContent() {
       </div>
 
       {/* Mobile-only list/map toggle — one tap between the default map and the
-          full-width list ledger. Desktop shows both panes, so it's md:hidden. */}
+          full-width list ledger. Desktop shows both panes, so it's md:hidden.
+          Right-anchored and text-only (2026-12-04): the map tools launcher on the left
+          is now labelled "Schools & commute" and would collide with a centered toggle. */}
       <div
-        className="fixed left-1/2 z-40 flex -translate-x-1/2 overflow-hidden rounded-full border border-slate-700 bg-slate-900/95 shadow-lg backdrop-blur md:hidden"
+        className="fixed right-3 z-40 flex overflow-hidden rounded-full border border-slate-700 bg-slate-900/95 shadow-lg backdrop-blur md:hidden"
         style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
       >
         {(["list", "map"] as const).map((v) => {
-          const Icon = v === "list" ? List : MapIcon;
           return (
             <button
               key={v}
@@ -856,11 +869,10 @@ function CommandCenterContent() {
               onClick={() => setMobileView(v)}
               aria-pressed={mobileView === v}
               className={cn(
-                "flex items-center gap-1.5 px-5 py-2 text-sm font-semibold capitalize transition-colors",
+                "flex min-h-[40px] items-center px-4 py-2 text-sm font-semibold capitalize transition-colors",
                 mobileView === v ? "bg-cyan-500 text-slate-950" : "text-slate-300"
               )}
             >
-              <Icon className="h-4 w-4" />
               {v}
             </button>
           );

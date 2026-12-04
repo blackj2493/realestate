@@ -227,7 +227,11 @@ export default function DiscoveryRoot() {
             // `dark` for the same reason as the nudge above — a root-mounted floater that
             // stays one shade over every page.
             "dark fixed right-4 z-[130] inline-flex items-center gap-2 border border-slate-700 bg-slate-900/95 px-3 py-2.5 text-slate-200 shadow-xl backdrop-blur transition-colors hover:border-cyan-500/60 hover:text-cyan-200",
-            "[bottom:max(1.25rem,env(safe-area-inset-bottom))]"
+            // On the terminal's phone map the bottom strip (map tools · List/Map) owns the
+            // bottom row, so the launcher sits just above it.
+            surface === "terminal" && isMobile
+              ? "[bottom:calc(4.25rem+env(safe-area-inset-bottom))]"
+              : "[bottom:max(1.25rem,env(safe-area-inset-bottom))]"
           )}
         >
           <Sparkles className="h-4 w-4 text-cyan-300" />

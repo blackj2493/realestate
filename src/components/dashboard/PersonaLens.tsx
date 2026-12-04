@@ -30,6 +30,7 @@ export default function PersonaLens({
   caption,
   compact = false,
   short = false,
+  chip = false,
   dataTour,
 }: {
   persona: PersonaType;
@@ -40,6 +41,8 @@ export default function PersonaLens({
   /** Use the persona's short name (e.g. "Flipper") so the button stays one line in
    *  narrow rows like the mobile terminal lens. Falls back to the full label. */
   short?: boolean;
+  /** Small chip with the label always shown (the phone map, over the legend). */
+  chip?: boolean;
   /** Optional discovery spotlight anchor (e.g. "dashboard-persona"). */
   dataTour?: string;
 }) {
@@ -60,16 +63,16 @@ export default function PersonaLens({
         "border-[color:var(--dt-gold-line)] bg-[color:var(--dt-gold)] text-white shadow-[0_2px_12px_-2px_rgba(196,125,16,0.6)] hover:bg-[#b06e0c]",
         // DARK (main mode) — the original elevated glass-gold lens, unchanged.
         "dark:border-amber-400/60 dark:bg-amber-400/10 dark:text-amber-300 dark:shadow-[0_0_24px_-6px_rgba(251,191,36,0.55)] dark:hover:border-amber-300/80 dark:hover:bg-amber-400/20",
-        compact ? "gap-2 px-3 py-2" : "gap-2.5 px-4 py-2.5"
+        chip ? "min-h-[36px] gap-1.5 px-2.5 py-1.5" : compact ? "gap-2 px-3 py-2" : "gap-2.5 px-4 py-2.5"
       )}
     >
-      <ActiveIcon className={cn("shrink-0", compact ? "h-3.5 w-3.5" : "h-4 w-4")} />
+      <ActiveIcon className={cn("shrink-0", compact || chip ? "h-3.5 w-3.5" : "h-4 w-4")} />
       {/* Compact (terminal): label hides on phones so the chip can't overflow onto
           the search/bell in the crowded top row; sm+ shows it. */}
       <span
         className={cn(
           "font-semibold uppercase tracking-[0.15em]",
-          compact ? "hidden text-xs sm:inline" : "text-sm"
+          chip ? "text-[11px]" : compact ? "hidden text-xs sm:inline" : "text-sm"
         )}
       >
         {label}
@@ -77,7 +80,7 @@ export default function PersonaLens({
       <ChevronDown
         className={cn(
           "shrink-0 opacity-70 transition-transform group-hover:translate-y-0.5",
-          compact ? "h-3.5 w-3.5" : "h-4 w-4"
+          compact || chip ? "h-3.5 w-3.5" : "h-4 w-4"
         )}
       />
     </span>
