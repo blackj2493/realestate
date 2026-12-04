@@ -191,6 +191,8 @@ export interface CommandCenterState {
   // never empty). transactionMode/price bounds follow transactionModeForLayers().
   activeLayers: Set<LayerKey>;
   toggleLayer: (key: LayerKey) => void;
+  /** Replace the lit layers at once (the phone's Buy | Rent switch). Never empty. */
+  setActiveLayers: (layers: Set<LayerKey>) => void;
 
   // Sold-comp window (days) + the anonymous gate flag for the teaser overlay.
   soldWindowDays: number;
@@ -415,7 +417,7 @@ export interface CommandCenterState {
   togglePalette: () => void;
 }
 
-export const useCommandCenterStore = create<CommandCenterState>((set) => ({
+export const useCommandCenterStore = create<CommandCenterState>((set, get) => ({
   // Cold-start default (Homebuyer, via SCOPE_DEFAULT_PERSONA). On mount the terminal
   // page hydrates this from the shared config (hydrateTerminalPersona) under the
   // ?lens= > stored > default precedence; a stable default here avoids an SSR/client
@@ -461,9 +463,11 @@ export const useCommandCenterStore = create<CommandCenterState>((set) => ({
       return { transactionMode: mode, universalFilters: { ...state.universalFilters, price: [min, max] } };
     }),
   activeLayers: new Set<LayerKey>(["forSale"]),
-  toggleLayer: (key) =>
+  toggleLayer: (key) => get().setActiveLayers(applyLayerToggle(get().activeLayers, key)),
+  setActiveLayers: (layers) =>
     set((state) => {
-      const next = applyLayerToggle(state.activeLayers, key);
+      if (layers.size === 0) return {};
+      const next = new Set(layers);
       const tx = transactionModeForLayers(next);
       const { min, max } = priceConfig(tx);
       return {

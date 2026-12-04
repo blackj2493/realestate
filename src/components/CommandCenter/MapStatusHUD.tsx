@@ -47,13 +47,17 @@ export default function MapStatusHUD({
   colorConfig,
   metricDef,
   commuteActive,
+  belowLens = false,
 }: {
   count: number;
   total: number;
   colorConfig: MapColorConfig;
   metricDef: MapMetricDef | null;
   commuteActive: boolean;
+  /** Phones (<sm) with the lens chip on the map: start below it. */
+  belowLens?: boolean;
 }) {
+  const top = belowLens ? "top-14 sm:top-2.5" : "top-2.5";
   const mapMode = useCommandCenterStore((s) => s.mapMode);
   const colorBand = useCommandCenterStore((s) => s.colorBand);
   const setColorBand = useCommandCenterStore((s) => s.setColorBand);
@@ -72,7 +76,7 @@ export default function MapStatusHUD({
       // Phones: top-left corner (the mode pill moved to the collapsed top-right
       // button), tighter padding. Stays stacked — the band buttons are tappable
       // filters, so this variant earns its two rows.
-      <div className="absolute left-2 top-2.5 z-10 max-w-[calc(100vw-64px)] border border-border bg-card/90 px-2 py-1.5 backdrop-blur-md md:bottom-4 md:left-16 md:top-auto md:max-w-[calc(100vw-1rem)] md:px-3 md:py-2">
+      <div className={cn("absolute left-2 z-10 max-w-[calc(100vw-64px)] border border-border bg-card/90 px-2 py-1.5 backdrop-blur-md md:bottom-4 md:left-16 md:top-auto md:max-w-[calc(100vw-1rem)] md:px-3 md:py-2", top)}>
         <div className="flex items-center gap-2">
           <span className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">Color</span>
           <span className="text-[11px] font-medium text-foreground">{metricDef.label}</span>
@@ -129,7 +133,7 @@ export default function MapStatusHUD({
   // bottom-left panel unchanged.
   const range = mapMode === "heatmap" ? ALPHA_GLOW_RANGE : colorConfig.range;
   return (
-    <div className="pointer-events-none absolute left-2 top-2.5 z-10 flex max-w-[calc(100vw-64px)] items-center gap-2 border border-border bg-card/90 px-2 py-1 backdrop-blur-md md:bottom-4 md:left-16 md:top-auto md:block md:max-w-[calc(100vw-1rem)] md:px-3 md:py-2">
+    <div className={cn("pointer-events-none absolute left-2 z-10 flex max-w-[calc(100vw-64px)] items-center gap-2 border border-border bg-card/90 px-2 py-1 backdrop-blur-md md:bottom-4 md:left-16 md:top-auto md:block md:max-w-[calc(100vw-1rem)] md:px-3 md:py-2", top)}>
       <div className="flex items-center gap-2">
         <span className="hidden text-[9px] font-semibold uppercase tracking-wider text-muted-foreground md:inline">
           Color

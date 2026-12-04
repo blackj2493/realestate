@@ -22,6 +22,7 @@ import FilterChip from "./FilterChip";
 import FundamentalToggle from "./FundamentalToggle";
 import SoldWindowDropdown from "./SoldWindowDropdown";
 import LayerChips from "./LayerChips";
+import PhoneLayerBar from "./PhoneLayerBar";
 import MobileFilterSheet from "./MobileFilterSheet";
 import FilterDrawer from "./FilterDrawer";
 import ActiveFilterStrip from "./ActiveFilterStrip";
@@ -263,13 +264,11 @@ export default function FilterBar() {
 
   return (
     <>
-      {/* MOBILE (<md): layers stay inline (tab-like); all other filters move into
-          the sheet behind a prominent, count-badged Filters button. */}
+      {/* MOBILE (<md): Buy | Rent + one status menu (PhoneLayerBar; the five chips ran
+          off the screen edge); all other filters move into the sheet behind a
+          prominent, count-badged Filters button. */}
       <div className="flex items-center gap-2 border-t border-border bg-background px-3 py-2 md:hidden">
-        <div className="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto">
-          <LayerChips />
-          {soldWindowVisible && <SoldWindowDropdown />}
-        </div>
+        <PhoneLayerBar showWindow={soldWindowVisible} />
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
