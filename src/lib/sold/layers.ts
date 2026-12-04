@@ -52,6 +52,12 @@ export function switchSide(layers: Set<LayerKey>, side: LayerSide): Set<LayerKey
   return next;
 }
 
+/** The phone lens's "Show homes for sale": the Buy side with For Sale lit (keeps any
+ *  Sold / De-listed comps already on the map). */
+export function lensLayers(layers: Set<LayerKey>): Set<LayerKey> {
+  return switchSide(layers, "buy").add("forSale");
+}
+
 /** Price-slider / class axis follow the active transaction: sale wins, else rent. */
 export function transactionModeForLayers(layers: Set<LayerKey>): TransactionMode {
   if (layers.has("forSale")) return "sale";

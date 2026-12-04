@@ -6,7 +6,7 @@
 
 "use client";
 
-import PersonaLens from "@/components/dashboard/PersonaLens";
+import PhoneLensChip from "@/components/CommandCenter/PhoneLensChip";
 import React, { useEffect, useCallback, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -366,9 +366,6 @@ function CommandCenterContent() {
   }, [searchParams, setUniversalFilter, addFilter]);
 
   const persona = PERSONA_CONFIG[activePersona];
-  // The persona lens is residential-sale only (same gate as TopCommandBar).
-  const phoneLens =
-    (activeLayers.has("forSale") || activeLayers.has("forRent")) && isInvestorLayerActive(transactionMode, propertyClass);
 
   // First-load scope detector (fix #4). A "bare cold start" has none of: a typed/
   // seeded place, a draw area, an active commute zone, a dropped pin, or a deep-link
@@ -797,19 +794,18 @@ function CommandCenterContent() {
               <MapModeDock />
               <MapTimeline />
               {/* Phone (<sm) lens chip, over the color legend it drives. It used to be its
-                  own "Lens" row above the map; the header keeps it from sm up. */}
-              {phoneLens && (
-                <div className="absolute left-2 top-2.5 z-20 sm:hidden">
-                  <PersonaLens persona={activePersona} onChange={setActivePersona} short chip />
-                </div>
-              )}
+                  own "Lens" row above the map; the header keeps it from sm up. Always
+                  shown — greyed with a "why" off the for-sale layer, so it never vanishes. */}
+              <div className="absolute left-2 top-2.5 z-20 sm:hidden">
+                <PhoneLensChip />
+              </div>
               <MapStatusHUD
                 count={displayed.length}
                 total={totalCount}
                 colorConfig={mapColorConfig}
                 metricDef={activeMetric}
                 commuteActive={commute.enabled}
-                belowLens={phoneLens}
+                belowLens
               />
               {/* Mobile-only entry point to the rail tools (Schools, Compare, etc.),
                   which are otherwise desktop-only via MapControlRail/MapDrawer. */}
