@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-12-03",
-  "dataAsOf": "2026-12-03T04:31:13.724+00:00",
+  "generatedForDateUtc": "2026-12-04",
+  "dataAsOf": "2026-12-04T04:38:24.109+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -9,17 +9,17 @@
       "region": "Milton",
       "headline": "35% of active Milton listings have cut their asking price",
       "figure": "35%",
-      "sampleN": 440,
+      "sampleN": 443,
       "sourceUrl": "https://www.pureproperty.ca/data/price-cuts",
       "whySurprising": "Highest price-cut share of the 15 markets tracked today.",
       "context": "typical reduction 7.5%"
     },
     {
       "kind": "days_on_market",
-      "region": "Richmond Hill",
-      "headline": "The typical active Richmond Hill listing has now sat 71 days",
-      "figure": "71 days",
-      "sampleN": 985,
+      "region": "Oakville",
+      "headline": "The typical active Oakville listing has now sat 72 days",
+      "figure": "72 days",
+      "sampleN": 982,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
@@ -28,7 +28,7 @@
       "region": "Burlington",
       "headline": "Burlington is sitting at 3.4 months of supply",
       "figure": "3.4 months of supply",
-      "sampleN": 666,
+      "sampleN": 676,
       "sourceUrl": "https://www.pureproperty.ca/data/market-temperature",
       "whySurprising": "Least inventory of the 15 markets tracked today — ≈4–6 months is balanced, and below that tilts hard toward sellers."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 3567,
+      "sampleN": 3589,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
