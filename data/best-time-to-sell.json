@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-11-25T21:36:16.402Z",
- "from": "2024-11-01",
- "to": "2026-11-01",
+ "generatedAt": "2026-12-05T12:48:24.435Z",
+ "from": "2024-12-01",
+ "to": "2026-12-01",
  "cities": [
   {
    "city": "Toronto",
    "slug": "toronto",
-   "sales": 35782,
+   "sales": 35679,
    "months": [
     {
      "month": 1,
@@ -16,8 +16,8 @@
      "medianDom": 32,
      "price": {
       "pct": 0,
-      "lo": -0.6,
-      "hi": 0.7,
+      "lo": -0.7,
+      "hi": 0.6,
       "significant": false
      }
     },
@@ -29,7 +29,7 @@
      "medianDom": 19,
      "price": {
       "pct": 0.4,
-      "lo": -0.4,
+      "lo": -0.3,
       "hi": 1,
       "significant": false
      }
@@ -41,9 +41,9 @@
      "overAskShare": 25,
      "medianDom": 20,
      "price": {
-      "pct": 0.9,
+      "pct": 1,
       "lo": 0.4,
-      "hi": 1.5,
+      "hi": 1.6,
       "significant": true
      }
     },
@@ -67,9 +67,9 @@
      "overAskShare": 24,
      "medianDom": 18,
      "price": {
-      "pct": 1.2,
-      "lo": 0.7,
-      "hi": 1.7,
+      "pct": 1.3,
+      "lo": 0.8,
+      "hi": 1.9,
       "significant": true
      }
     },
@@ -80,7 +80,7 @@
      "overAskShare": 22,
      "medianDom": 20,
      "price": {
-      "pct": 0.2,
+      "pct": 0.3,
       "lo": -0.3,
       "hi": 0.8,
       "significant": false
@@ -93,22 +93,22 @@
      "overAskShare": 19,
      "medianDom": 24,
      "price": {
-      "pct": 0,
+      "pct": 0.1,
       "lo": -0.6,
-      "hi": 0.6,
+      "hi": 0.7,
       "significant": false
      }
     },
     {
      "month": 8,
-     "sales": 2871,
+     "sales": 2869,
      "saleToAsk": 96.8,
      "overAskShare": 16,
      "medianDom": 27,
      "price": {
-      "pct": -0.4,
+      "pct": -0.3,
       "lo": -1,
-      "hi": 0.1,
+      "hi": 0.2,
       "significant": false
      }
     },
@@ -119,35 +119,35 @@
      "overAskShare": 21,
      "medianDom": 20,
      "price": {
-      "pct": -0.3,
+      "pct": -0.2,
       "lo": -0.8,
-      "hi": 0.3,
+      "hi": 0.4,
       "significant": false
      }
     },
     {
      "month": 10,
-     "sales": 3469,
+     "sales": 3471,
      "saleToAsk": 97,
      "overAskShare": 18,
      "medianDom": 22,
      "price": {
-      "pct": -0.4,
-      "lo": -1,
+      "pct": -0.3,
+      "lo": -0.9,
       "hi": 0.2,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 2953,
-     "saleToAsk": 97.4,
-     "overAskShare": 21,
-     "medianDom": 26,
+     "sales": 2850,
+     "saleToAsk": 96.5,
+     "overAskShare": 17,
+     "medianDom": 27,
      "price": {
-      "pct": -1.2,
-      "lo": -1.9,
-      "hi": -0.6,
+      "pct": -1.7,
+      "lo": -2.4,
+      "hi": -1.1,
       "significant": true
      }
     },
@@ -168,52 +168,52 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 914,
-     "overAskShare": 19,
+     "sales": 928,
+     "overAskShare": 18,
      "medianDom": 27
     },
     {
      "day": 1,
-     "sales": 6488,
-     "overAskShare": 21,
+     "sales": 6494,
+     "overAskShare": 20,
      "medianDom": 22
     },
     {
      "day": 2,
-     "sales": 7493,
+     "sales": 7495,
      "overAskShare": 23,
      "medianDom": 21
     },
     {
      "day": 3,
-     "sales": 7108,
+     "sales": 7105,
      "overAskShare": 22,
      "medianDom": 21
     },
     {
      "day": 4,
-     "sales": 7225,
-     "overAskShare": 22,
+     "sales": 7181,
+     "overAskShare": 21,
      "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 5077,
-     "overAskShare": 18,
+     "sales": 5005,
+     "overAskShare": 17,
      "medianDom": 25
     },
     {
      "day": 6,
-     "sales": 1477,
+     "sales": 1471,
      "overAskShare": 18,
-     "medianDom": 27
+     "medianDom": 28
     }
    ]
   },
   {
    "city": "Mississauga",
    "slug": "mississauga",
-   "sales": 8001,
+   "sales": 8025,
    "months": [
     {
      "month": 1,
@@ -222,9 +222,9 @@
      "overAskShare": 11,
      "medianDom": 32,
      "price": {
-      "pct": -0.8,
-      "lo": -2.1,
-      "hi": 0.8,
+      "pct": -0.7,
+      "lo": -2.2,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -235,9 +235,9 @@
      "overAskShare": 15,
      "medianDom": 21,
      "price": {
-      "pct": 1.9,
-      "lo": 0.7,
-      "hi": 3,
+      "pct": 2,
+      "lo": 0.8,
+      "hi": 3.2,
       "significant": true
      }
     },
@@ -248,9 +248,9 @@
      "overAskShare": 16,
      "medianDom": 21,
      "price": {
-      "pct": 0.5,
-      "lo": -0.8,
-      "hi": 1.9,
+      "pct": 0.6,
+      "lo": -0.6,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -261,9 +261,9 @@
      "overAskShare": 15,
      "medianDom": 20,
      "price": {
-      "pct": 1.1,
-      "lo": 0.1,
-      "hi": 2,
+      "pct": 1.2,
+      "lo": 0.2,
+      "hi": 2.2,
       "significant": true
      }
     },
@@ -275,8 +275,8 @@
      "medianDom": 20,
      "price": {
       "pct": 2,
-      "lo": 1.1,
-      "hi": 3,
+      "lo": 1,
+      "hi": 3.1,
       "significant": true
      }
     },
@@ -287,9 +287,9 @@
      "overAskShare": 18,
      "medianDom": 22,
      "price": {
-      "pct": 1.6,
-      "lo": 0.6,
-      "hi": 2.5,
+      "pct": 1.5,
+      "lo": 0.7,
+      "hi": 2.4,
       "significant": true
      }
     },
@@ -301,8 +301,8 @@
      "medianDom": 27,
      "price": {
       "pct": -0.3,
-      "lo": -1.3,
-      "hi": 0.7,
+      "lo": -1.4,
+      "hi": 0.5,
       "significant": false
      }
     },
@@ -314,20 +314,20 @@
      "medianDom": 28,
      "price": {
       "pct": 0.1,
-      "lo": -1.1,
-      "hi": 1.5,
+      "lo": -1,
+      "hi": 1.4,
       "significant": false
      }
     },
     {
      "month": 9,
-     "sales": 746,
+     "sales": 745,
      "saleToAsk": 96.7,
      "overAskShare": 16,
      "medianDom": 25,
      "price": {
-      "pct": -1.1,
-      "lo": -2,
+      "pct": -1.2,
+      "lo": -2.2,
       "hi": -0.3,
       "significant": true
      }
@@ -339,22 +339,22 @@
      "overAskShare": 14,
      "medianDom": 24,
      "price": {
-      "pct": -1.1,
-      "lo": -1.9,
+      "pct": -1.2,
+      "lo": -2,
       "hi": -0.2,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 588,
-     "saleToAsk": 97.4,
-     "overAskShare": 15,
-     "medianDom": 24,
+     "sales": 613,
+     "saleToAsk": 96.5,
+     "overAskShare": 13,
+     "medianDom": 28,
      "price": {
-      "pct": -1.9,
-      "lo": -3.2,
-      "hi": -0.8,
+      "pct": -2.1,
+      "lo": -3.3,
+      "hi": -1,
       "significant": true
      }
     },
@@ -366,8 +366,8 @@
      "medianDom": 33,
      "price": {
       "pct": -1.8,
-      "lo": -3,
-      "hi": -0.4,
+      "lo": -3.3,
+      "hi": -0.5,
       "significant": true
      }
     }
@@ -375,19 +375,19 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 235,
+     "sales": 236,
      "overAskShare": 17,
-     "medianDom": 25
+     "medianDom": 26
     },
     {
      "day": 1,
-     "sales": 1172,
-     "overAskShare": 15,
-     "medianDom": 25
+     "sales": 1178,
+     "overAskShare": 14,
+     "medianDom": 26
     },
     {
      "day": 2,
-     "sales": 1445,
+     "sales": 1444,
      "overAskShare": 15,
      "medianDom": 22
     },
@@ -399,19 +399,19 @@
     },
     {
      "day": 4,
-     "sales": 1746,
+     "sales": 1748,
      "overAskShare": 15,
-     "medianDom": 22
+     "medianDom": 23
     },
     {
      "day": 5,
-     "sales": 1459,
+     "sales": 1469,
      "overAskShare": 15,
      "medianDom": 25
     },
     {
      "day": 6,
-     "sales": 405,
+     "sales": 411,
      "overAskShare": 11,
      "medianDom": 27
     }
@@ -420,7 +420,7 @@
   {
    "city": "Brampton",
    "slug": "brampton",
-   "sales": 6697,
+   "sales": 6672,
    "months": [
     {
      "month": 1,
@@ -429,8 +429,8 @@
      "overAskShare": 17,
      "medianDom": 26,
      "price": {
-      "pct": 0,
-      "lo": -1,
+      "pct": -0.1,
+      "lo": -1.1,
       "hi": 1.1,
       "significant": false
      }
@@ -442,9 +442,9 @@
      "overAskShare": 16,
      "medianDom": 21,
      "price": {
-      "pct": -1.7,
-      "lo": -2.6,
-      "hi": -0.8,
+      "pct": -1.8,
+      "lo": -2.7,
+      "hi": -0.9,
       "significant": true
      }
     },
@@ -455,8 +455,8 @@
      "overAskShare": 22,
      "medianDom": 20,
      "price": {
-      "pct": -0.5,
-      "lo": -1.4,
+      "pct": -0.4,
+      "lo": -1.2,
       "hi": 0.4,
       "significant": false
      }
@@ -482,7 +482,7 @@
      "medianDom": 19,
      "price": {
       "pct": 1.6,
-      "lo": 0.6,
+      "lo": 0.8,
       "hi": 2.5,
       "significant": true
      }
@@ -496,7 +496,7 @@
      "price": {
       "pct": 1.1,
       "lo": 0.4,
-      "hi": 1.9,
+      "hi": 2,
       "significant": true
      }
     },
@@ -507,8 +507,8 @@
      "overAskShare": 23,
      "medianDom": 22,
      "price": {
-      "pct": 0.2,
-      "lo": -0.6,
+      "pct": 0.3,
+      "lo": -0.5,
       "hi": 1.1,
       "significant": false
      }
@@ -521,19 +521,19 @@
      "medianDom": 24,
      "price": {
       "pct": -0.2,
-      "lo": -0.9,
+      "lo": -0.8,
       "hi": 0.5,
       "significant": false
      }
     },
     {
      "month": 9,
-     "sales": 667,
+     "sales": 666,
      "saleToAsk": 97.1,
      "overAskShare": 17,
      "medianDom": 22,
      "price": {
-      "pct": -0.3,
+      "pct": -0.2,
       "lo": -1,
       "hi": 0.5,
       "significant": false
@@ -541,27 +541,27 @@
     },
     {
      "month": 10,
-     "sales": 626,
+     "sales": 624,
      "saleToAsk": 96.7,
      "overAskShare": 15,
      "medianDom": 23,
      "price": {
-      "pct": -0.6,
+      "pct": -0.5,
       "lo": -1.4,
-      "hi": 0.4,
+      "hi": 0.3,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 543,
-     "saleToAsk": 97.4,
-     "overAskShare": 19,
-     "medianDom": 22,
+     "sales": 521,
+     "saleToAsk": 96.7,
+     "overAskShare": 16,
+     "medianDom": 23,
      "price": {
       "pct": -0.6,
-      "lo": -1.4,
-      "hi": 0.3,
+      "lo": -1.6,
+      "hi": 0.2,
       "significant": false
      }
     },
@@ -573,7 +573,7 @@
      "medianDom": 24,
      "price": {
       "pct": -0.4,
-      "lo": -1.4,
+      "lo": -1.5,
       "hi": 0.6,
       "significant": false
      }
@@ -582,38 +582,38 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 191,
+     "sales": 194,
+     "overAskShare": 16,
+     "medianDom": 23
+    },
+    {
+     "day": 1,
+     "sales": 854,
      "overAskShare": 18,
      "medianDom": 22
     },
     {
-     "day": 1,
-     "sales": 867,
-     "overAskShare": 18,
-     "medianDom": 23
-    },
-    {
      "day": 2,
-     "sales": 1112,
+     "sales": 1119,
      "overAskShare": 18,
      "medianDom": 22
     },
     {
      "day": 3,
-     "sales": 1280,
+     "sales": 1249,
      "overAskShare": 19,
-     "medianDom": 22
+     "medianDom": 23
     },
     {
      "day": 4,
      "sales": 1482,
-     "overAskShare": 21,
+     "overAskShare": 20,
      "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 1338,
-     "overAskShare": 20,
+     "sales": 1347,
+     "overAskShare": 19,
      "medianDom": 21
     },
     {
@@ -627,7 +627,7 @@
   {
    "city": "Markham",
    "slug": "markham",
-   "sales": 4715,
+   "sales": 4711,
    "months": [
     {
      "month": 1,
@@ -636,9 +636,9 @@
      "overAskShare": 26,
      "medianDom": 28,
      "price": {
-      "pct": -0.5,
-      "lo": -1.6,
-      "hi": 0.5,
+      "pct": -0.4,
+      "lo": -1.5,
+      "hi": 0.6,
       "significant": false
      }
     },
@@ -649,9 +649,9 @@
      "overAskShare": 29,
      "medianDom": 20,
      "price": {
-      "pct": 0.1,
-      "lo": -1.3,
-      "hi": 1.4,
+      "pct": 0.2,
+      "lo": -1.5,
+      "hi": 1.5,
       "significant": false
      }
     },
@@ -662,9 +662,9 @@
      "overAskShare": 33,
      "medianDom": 18,
      "price": {
-      "pct": 0.6,
-      "lo": -0.5,
-      "hi": 1.8,
+      "pct": 1,
+      "lo": -0.3,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -675,9 +675,9 @@
      "overAskShare": 31,
      "medianDom": 17,
      "price": {
-      "pct": 0.4,
-      "lo": -0.4,
-      "hi": 1.3,
+      "pct": 0.6,
+      "lo": -0.5,
+      "hi": 1.5,
       "significant": false
      }
     },
@@ -688,22 +688,22 @@
      "overAskShare": 28,
      "medianDom": 19,
      "price": {
-      "pct": 1.2,
-      "lo": 0.2,
-      "hi": 2.3,
+      "pct": 1.3,
+      "lo": 0.4,
+      "hi": 2.5,
       "significant": true
      }
     },
     {
      "month": 6,
-     "sales": 495,
+     "sales": 496,
      "saleToAsk": 97.4,
      "overAskShare": 30,
      "medianDom": 20,
      "price": {
-      "pct": 0.5,
-      "lo": -0.7,
-      "hi": 1.5,
+      "pct": 0.7,
+      "lo": -0.3,
+      "hi": 1.7,
       "significant": false
      }
     },
@@ -714,9 +714,9 @@
      "overAskShare": 29,
      "medianDom": 23,
      "price": {
-      "pct": -0.7,
-      "lo": -2.1,
-      "hi": 0.5,
+      "pct": -0.6,
+      "lo": -1.7,
+      "hi": 0.6,
       "significant": false
      }
     },
@@ -727,9 +727,9 @@
      "overAskShare": 26,
      "medianDom": 25,
      "price": {
-      "pct": 0.7,
-      "lo": -0.7,
-      "hi": 2,
+      "pct": 0.8,
+      "lo": -0.4,
+      "hi": 2.3,
       "significant": false
      }
     },
@@ -740,35 +740,35 @@
      "overAskShare": 26,
      "medianDom": 25,
      "price": {
-      "pct": -0.4,
-      "lo": -1.3,
+      "pct": -0.3,
+      "lo": -1.2,
       "hi": 0.7,
       "significant": false
      }
     },
     {
      "month": 10,
-     "sales": 443,
+     "sales": 442,
      "saleToAsk": 97.2,
      "overAskShare": 30,
      "medianDom": 22,
      "price": {
-      "pct": -0.3,
-      "lo": -1.3,
-      "hi": 0.6,
+      "pct": 0.1,
+      "lo": -1.1,
+      "hi": 1.2,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 350,
-     "saleToAsk": 97.8,
-     "overAskShare": 27,
-     "medianDom": 23,
+     "sales": 346,
+     "saleToAsk": 96.8,
+     "overAskShare": 20,
+     "medianDom": 24,
      "price": {
-      "pct": -1.4,
-      "lo": -2.4,
-      "hi": -0.1,
+      "pct": -2.8,
+      "lo": -3.8,
+      "hi": -1.7,
       "significant": true
      }
     },
@@ -779,9 +779,9 @@
      "overAskShare": 22,
      "medianDom": 28,
      "price": {
-      "pct": -0.2,
-      "lo": -1.5,
-      "hi": 1.3,
+      "pct": -0.6,
+      "lo": -1.8,
+      "hi": 0.8,
       "significant": false
      }
     }
@@ -789,44 +789,44 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 159,
-     "overAskShare": 30,
+     "sales": 167,
+     "overAskShare": 31,
      "medianDom": 24
     },
     {
      "day": 1,
-     "sales": 712,
-     "overAskShare": 26,
-     "medianDom": 22
+     "sales": 716,
+     "overAskShare": 25,
+     "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 806,
+     "sales": 810,
      "overAskShare": 29,
      "medianDom": 20
     },
     {
      "day": 3,
-     "sales": 811,
+     "sales": 809,
      "overAskShare": 27,
-     "medianDom": 21
+     "medianDom": 22
     },
     {
      "day": 4,
-     "sales": 1060,
-     "overAskShare": 30,
-     "medianDom": 21
-    },
-    {
-     "day": 5,
-     "sales": 894,
+     "sales": 1055,
      "overAskShare": 29,
      "medianDom": 21
     },
     {
+     "day": 5,
+     "sales": 872,
+     "overAskShare": 28,
+     "medianDom": 21
+    },
+    {
      "day": 6,
-     "sales": 273,
-     "overAskShare": 24,
+     "sales": 282,
+     "overAskShare": 23,
      "medianDom": 26
     }
    ]
@@ -834,7 +834,7 @@
   {
    "city": "Vaughan",
    "slug": "vaughan",
-   "sales": 4774,
+   "sales": 4719,
    "months": [
     {
      "month": 1,
@@ -843,9 +843,9 @@
      "overAskShare": 16,
      "medianDom": 32,
      "price": {
-      "pct": -2,
-      "lo": -3.4,
-      "hi": -0.4,
+      "pct": -2.1,
+      "lo": -3.9,
+      "hi": -0.6,
       "significant": true
      }
     },
@@ -856,9 +856,9 @@
      "overAskShare": 24,
      "medianDom": 20,
      "price": {
-      "pct": -0.1,
+      "pct": 0,
       "lo": -1.6,
-      "hi": 1.6,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -869,9 +869,9 @@
      "overAskShare": 20,
      "medianDom": 18,
      "price": {
-      "pct": -0.1,
-      "lo": -1.2,
-      "hi": 1.1,
+      "pct": -0.2,
+      "lo": -1.4,
+      "hi": 1,
       "significant": false
      }
     },
@@ -884,7 +884,7 @@
      "price": {
       "pct": 1.7,
       "lo": 0.6,
-      "hi": 3,
+      "hi": 2.8,
       "significant": true
      }
     },
@@ -895,10 +895,10 @@
      "overAskShare": 19,
      "medianDom": 19,
      "price": {
-      "pct": 1,
-      "lo": 0.1,
+      "pct": 0.9,
+      "lo": -0.2,
       "hi": 2,
-      "significant": true
+      "significant": false
      }
     },
     {
@@ -909,7 +909,7 @@
      "medianDom": 22,
      "price": {
       "pct": 1.6,
-      "lo": 0.9,
+      "lo": 0.8,
       "hi": 2.6,
       "significant": true
      }
@@ -921,9 +921,9 @@
      "overAskShare": 19,
      "medianDom": 26,
      "price": {
-      "pct": 0.1,
-      "lo": -1,
-      "hi": 1.4,
+      "pct": 0,
+      "lo": -1.2,
+      "hi": 1.1,
       "significant": false
      }
     },
@@ -934,8 +934,8 @@
      "overAskShare": 15,
      "medianDom": 22,
      "price": {
-      "pct": 0.4,
-      "lo": -1,
+      "pct": 0.5,
+      "lo": -0.6,
       "hi": 1.9,
       "significant": false
      }
@@ -947,9 +947,9 @@
      "overAskShare": 16,
      "medianDom": 27,
      "price": {
-      "pct": -0.8,
-      "lo": -2.2,
-      "hi": 0.5,
+      "pct": -0.7,
+      "lo": -1.9,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -960,23 +960,23 @@
      "overAskShare": 15,
      "medianDom": 25,
      "price": {
-      "pct": 0.1,
-      "lo": -1.2,
+      "pct": 0.2,
+      "lo": -1.3,
       "hi": 1.8,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 402,
-     "saleToAsk": 97.2,
-     "overAskShare": 18,
+     "sales": 347,
+     "saleToAsk": 96.6,
+     "overAskShare": 15,
      "medianDom": 26,
      "price": {
-      "pct": -1.5,
-      "lo": -3.3,
-      "hi": -0.2,
-      "significant": true
+      "pct": -0.9,
+      "lo": -2.4,
+      "hi": 0.4,
+      "significant": false
      }
     },
     {
@@ -986,9 +986,9 @@
      "overAskShare": 19,
      "medianDom": 29,
      "price": {
-      "pct": -0.5,
-      "lo": -2.4,
-      "hi": 1.4,
+      "pct": -1,
+      "lo": -2.9,
+      "hi": 1,
       "significant": false
      }
     }
@@ -996,52 +996,52 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 132,
-     "overAskShare": 13,
-     "medianDom": 25
+     "sales": 126,
+     "overAskShare": 11,
+     "medianDom": 26
     },
     {
      "day": 1,
-     "sales": 828,
+     "sales": 811,
      "overAskShare": 17,
      "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 939,
-     "overAskShare": 19,
+     "sales": 940,
+     "overAskShare": 18,
      "medianDom": 21
     },
     {
      "day": 3,
-     "sales": 873,
+     "sales": 869,
      "overAskShare": 20,
      "medianDom": 22
     },
     {
      "day": 4,
-     "sales": 973,
+     "sales": 964,
      "overAskShare": 18,
      "medianDom": 23
     },
     {
      "day": 5,
-     "sales": 811,
+     "sales": 798,
      "overAskShare": 16,
      "medianDom": 25
     },
     {
      "day": 6,
-     "sales": 218,
-     "overAskShare": 17,
-     "medianDom": 22
+     "sales": 211,
+     "overAskShare": 16,
+     "medianDom": 21
     }
    ]
   },
   {
    "city": "Richmond Hill",
    "slug": "richmond-hill",
-   "sales": 3282,
+   "sales": 3265,
    "months": [
     {
      "month": 1,
@@ -1050,9 +1050,9 @@
      "overAskShare": 22,
      "medianDom": 34,
      "price": {
-      "pct": 1.3,
-      "lo": -0.1,
-      "hi": 2.6,
+      "pct": 0.9,
+      "lo": -0.7,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -1063,9 +1063,9 @@
      "overAskShare": 21,
      "medianDom": 21,
      "price": {
-      "pct": -0.4,
-      "lo": -1.8,
-      "hi": 0.9,
+      "pct": -0.5,
+      "lo": -2.1,
+      "hi": 1.2,
       "significant": false
      }
     },
@@ -1076,9 +1076,9 @@
      "overAskShare": 30,
      "medianDom": 19,
      "price": {
-      "pct": 0.3,
-      "lo": -1.3,
-      "hi": 2.1,
+      "pct": 0,
+      "lo": -1.8,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -1090,7 +1090,7 @@
      "medianDom": 21,
      "price": {
       "pct": 0.4,
-      "lo": -1.2,
+      "lo": -1,
       "hi": 1.6,
       "significant": false
      }
@@ -1103,8 +1103,8 @@
      "medianDom": 22,
      "price": {
       "pct": -0.4,
-      "lo": -1.8,
-      "hi": 1,
+      "lo": -1.7,
+      "hi": 1.2,
       "significant": false
      }
     },
@@ -1115,9 +1115,9 @@
      "overAskShare": 25,
      "medianDom": 22,
      "price": {
-      "pct": 1.8,
-      "lo": 0.1,
-      "hi": 3.7,
+      "pct": 1.9,
+      "lo": 0.2,
+      "hi": 3.6,
       "significant": true
      }
     },
@@ -1128,9 +1128,9 @@
      "overAskShare": 24,
      "medianDom": 27,
      "price": {
-      "pct": 1.1,
-      "lo": -0.4,
-      "hi": 2.6,
+      "pct": 0.9,
+      "lo": -0.5,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -1142,8 +1142,8 @@
      "medianDom": 29,
      "price": {
       "pct": -0.3,
-      "lo": -1.8,
-      "hi": 0.9,
+      "lo": -1.6,
+      "hi": 1.1,
       "significant": false
      }
     },
@@ -1154,9 +1154,9 @@
      "overAskShare": 28,
      "medianDom": 24,
      "price": {
-      "pct": -0.1,
-      "lo": -1.4,
-      "hi": 1.5,
+      "pct": -0.3,
+      "lo": -1.5,
+      "hi": 1.2,
       "significant": false
      }
     },
@@ -1167,22 +1167,22 @@
      "overAskShare": 21,
      "medianDom": 25,
      "price": {
-      "pct": 0.2,
-      "lo": -1.3,
-      "hi": 1.9,
+      "pct": 0.1,
+      "lo": -1.4,
+      "hi": 1.7,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 274,
-     "saleToAsk": 97.4,
-     "overAskShare": 25,
-     "medianDom": 21,
+     "sales": 257,
+     "saleToAsk": 96.9,
+     "overAskShare": 24,
+     "medianDom": 25,
      "price": {
-      "pct": -2,
-      "lo": -3.7,
-      "hi": 0,
+      "pct": -0.6,
+      "lo": -2.4,
+      "hi": 1.6,
       "significant": false
      }
     },
@@ -1193,8 +1193,8 @@
      "overAskShare": 22,
      "medianDom": 32,
      "price": {
-      "pct": -1.7,
-      "lo": -3.3,
+      "pct": -2.1,
+      "lo": -4.3,
       "hi": 0,
       "significant": false
      }
@@ -1209,40 +1209,40 @@
     },
     {
      "day": 2,
-     "sales": 564,
+     "sales": 562,
      "overAskShare": 21,
      "medianDom": 23
     },
     {
      "day": 3,
-     "sales": 596,
-     "overAskShare": 25,
+     "sales": 600,
+     "overAskShare": 26,
      "medianDom": 22
     },
     {
      "day": 4,
-     "sales": 739,
+     "sales": 743,
      "overAskShare": 27,
      "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 611,
-     "overAskShare": 26,
-     "medianDom": 24
+     "sales": 592,
+     "overAskShare": 25,
+     "medianDom": 25
     },
     {
      "day": 6,
-     "sales": 166,
-     "overAskShare": 25,
-     "medianDom": 27
+     "sales": 162,
+     "overAskShare": 23,
+     "medianDom": 30
     }
    ]
   },
   {
    "city": "Oshawa",
    "slug": "oshawa",
-   "sales": 3056,
+   "sales": 3029,
    "months": [
     {
      "month": 1,
@@ -1251,9 +1251,9 @@
      "overAskShare": 33,
      "medianDom": 19,
      "price": {
-      "pct": 1.6,
-      "lo": -0.3,
-      "hi": 3.1,
+      "pct": 1.8,
+      "lo": -0.1,
+      "hi": 3.7,
       "significant": false
      }
     },
@@ -1264,9 +1264,9 @@
      "overAskShare": 38,
      "medianDom": 15,
      "price": {
-      "pct": 1.4,
-      "lo": 0,
-      "hi": 3,
+      "pct": 1.2,
+      "lo": -0.4,
+      "hi": 2.7,
       "significant": false
      }
     },
@@ -1277,9 +1277,9 @@
      "overAskShare": 43,
      "medianDom": 13,
      "price": {
-      "pct": 1.4,
-      "lo": -0.8,
-      "hi": 3.3,
+      "pct": 1.6,
+      "lo": -0.7,
+      "hi": 3.7,
       "significant": false
      }
     },
@@ -1290,10 +1290,10 @@
      "overAskShare": 34,
      "medianDom": 14,
      "price": {
-      "pct": 1.7,
-      "lo": 0,
-      "hi": 3.2,
-      "significant": false
+      "pct": 1.6,
+      "lo": 0.3,
+      "hi": 3.3,
+      "significant": true
      }
     },
     {
@@ -1303,9 +1303,9 @@
      "overAskShare": 28,
      "medianDom": 15,
      "price": {
-      "pct": 0.3,
-      "lo": -1,
-      "hi": 1.7,
+      "pct": 0.2,
+      "lo": -1.1,
+      "hi": 1.6,
       "significant": false
      }
     },
@@ -1316,9 +1316,9 @@
      "overAskShare": 31,
      "medianDom": 16,
      "price": {
-      "pct": 0.2,
-      "lo": -1.2,
-      "hi": 1.6,
+      "pct": 0.5,
+      "lo": -0.8,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -1330,8 +1330,8 @@
      "medianDom": 17,
      "price": {
       "pct": -0.6,
-      "lo": -2.1,
-      "hi": 0.7,
+      "lo": -2.2,
+      "hi": 0.9,
       "significant": false
      }
     },
@@ -1342,9 +1342,9 @@
      "overAskShare": 25,
      "medianDom": 22,
      "price": {
-      "pct": -2,
-      "lo": -3.5,
-      "hi": -0.3,
+      "pct": -2.1,
+      "lo": -3.6,
+      "hi": -0.5,
       "significant": true
      }
     },
@@ -1355,9 +1355,9 @@
      "overAskShare": 22,
      "medianDom": 22,
      "price": {
-      "pct": -0.1,
-      "lo": -1.8,
-      "hi": 1.7,
+      "pct": -0.2,
+      "lo": -2.1,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -1369,20 +1369,20 @@
      "medianDom": 20,
      "price": {
       "pct": -0.7,
-      "lo": -2.3,
-      "hi": 1.2,
+      "lo": -2.6,
+      "hi": 1,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 266,
-     "saleToAsk": 98.7,
-     "overAskShare": 27,
-     "medianDom": 20,
+     "sales": 239,
+     "saleToAsk": 98.1,
+     "overAskShare": 21,
+     "medianDom": 22,
      "price": {
       "pct": -2.4,
-      "lo": -3.5,
+      "lo": -3.8,
       "hi": -1,
       "significant": true
      }
@@ -1395,8 +1395,8 @@
      "medianDom": 24,
      "price": {
       "pct": -0.7,
-      "lo": -2.4,
-      "hi": 1.3,
+      "lo": -2.6,
+      "hi": 1.1,
       "significant": false
      }
     }
@@ -1404,38 +1404,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 425,
+     "sales": 434,
      "overAskShare": 28,
      "medianDom": 20
     },
     {
      "day": 2,
-     "sales": 519,
-     "overAskShare": 29,
+     "sales": 516,
+     "overAskShare": 27,
      "medianDom": 17
     },
     {
      "day": 3,
-     "sales": 691,
+     "sales": 684,
      "overAskShare": 32,
      "medianDom": 15
     },
     {
      "day": 4,
-     "sales": 739,
+     "sales": 734,
      "overAskShare": 33,
      "medianDom": 15
     },
     {
      "day": 5,
-     "sales": 535,
+     "sales": 516,
      "overAskShare": 24,
-     "medianDom": 20
+     "medianDom": 21
     },
     {
      "day": 6,
-     "sales": 113,
-     "overAskShare": 28,
+     "sales": 110,
+     "overAskShare": 26,
      "medianDom": 20
     }
    ]
@@ -1443,7 +1443,7 @@
   {
    "city": "Whitby",
    "slug": "whitby",
-   "sales": 2544,
+   "sales": 2543,
    "months": [
     {
      "month": 1,
@@ -1452,9 +1452,9 @@
      "overAskShare": 25,
      "medianDom": 19,
      "price": {
-      "pct": 0,
-      "lo": -2.4,
-      "hi": 2.2,
+      "pct": -0.3,
+      "lo": -2.5,
+      "hi": 2,
       "significant": false
      }
     },
@@ -1465,9 +1465,9 @@
      "overAskShare": 33,
      "medianDom": 12,
      "price": {
-      "pct": 1.6,
-      "lo": -0.5,
-      "hi": 3.8,
+      "pct": 1.5,
+      "lo": -0.6,
+      "hi": 4,
       "significant": false
      }
     },
@@ -1478,9 +1478,9 @@
      "overAskShare": 39,
      "medianDom": 12,
      "price": {
-      "pct": 0,
-      "lo": -1.5,
-      "hi": 1.5,
+      "pct": 0.1,
+      "lo": -1.4,
+      "hi": 1.9,
       "significant": false
      }
     },
@@ -1491,9 +1491,9 @@
      "overAskShare": 36,
      "medianDom": 13,
      "price": {
-      "pct": 1.9,
-      "lo": 0.4,
-      "hi": 4.1,
+      "pct": 2.1,
+      "lo": 0.6,
+      "hi": 3.7,
       "significant": true
      }
     },
@@ -1504,9 +1504,9 @@
      "overAskShare": 32,
      "medianDom": 13,
      "price": {
-      "pct": 1.9,
-      "lo": 0.4,
-      "hi": 3.4,
+      "pct": 2,
+      "lo": 0.5,
+      "hi": 3.6,
       "significant": true
      }
     },
@@ -1517,9 +1517,9 @@
      "overAskShare": 30,
      "medianDom": 16,
      "price": {
-      "pct": 0.7,
-      "lo": -0.4,
-      "hi": 1.9,
+      "pct": 0.9,
+      "lo": -0.3,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -1530,9 +1530,9 @@
      "overAskShare": 20,
      "medianDom": 20,
      "price": {
-      "pct": 0,
-      "lo": -1.5,
-      "hi": 1.5,
+      "pct": 0.2,
+      "lo": -1.3,
+      "hi": 1.9,
       "significant": false
      }
     },
@@ -1543,9 +1543,9 @@
      "overAskShare": 24,
      "medianDom": 19,
      "price": {
-      "pct": -0.5,
-      "lo": -2.1,
-      "hi": 1.2,
+      "pct": -0.4,
+      "lo": -2.2,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -1557,8 +1557,8 @@
      "medianDom": 16,
      "price": {
       "pct": 0.4,
-      "lo": -1,
-      "hi": 1.8,
+      "lo": -0.9,
+      "hi": 2,
       "significant": false
      }
     },
@@ -1570,20 +1570,20 @@
      "medianDom": 17,
      "price": {
       "pct": -2.5,
-      "lo": -4,
-      "hi": -0.5,
+      "lo": -4.1,
+      "hi": -0.9,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 190,
-     "saleToAsk": 98.4,
-     "overAskShare": 27,
-     "medianDom": 17,
+     "sales": 189,
+     "saleToAsk": 97.4,
+     "overAskShare": 19,
+     "medianDom": 21,
      "price": {
-      "pct": -2,
-      "lo": -3.6,
+      "pct": -2.4,
+      "lo": -4.2,
       "hi": -0.3,
       "significant": true
      }
@@ -1595,9 +1595,9 @@
      "overAskShare": 26,
      "medianDom": 17,
      "price": {
-      "pct": -1.5,
-      "lo": -3.3,
-      "hi": 0.4,
+      "pct": -1.6,
+      "lo": -3.9,
+      "hi": 0.6,
       "significant": false
      }
     }
@@ -1605,40 +1605,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 327,
-     "overAskShare": 27,
+     "sales": 324,
+     "overAskShare": 26,
      "medianDom": 17
     },
     {
      "day": 2,
-     "sales": 465,
+     "sales": 461,
      "overAskShare": 27,
      "medianDom": 16
     },
     {
      "day": 3,
-     "sales": 556,
+     "sales": 564,
      "overAskShare": 29,
-     "medianDom": 14
+     "medianDom": 15
     },
     {
      "day": 4,
-     "sales": 680,
-     "overAskShare": 30,
-     "medianDom": 14
+     "sales": 682,
+     "overAskShare": 29,
+     "medianDom": 15
     },
     {
      "day": 5,
-     "sales": 408,
-     "overAskShare": 24,
-     "medianDom": 16
+     "sales": 404,
+     "overAskShare": 22,
+     "medianDom": 17
     }
    ]
   },
   {
    "city": "Ajax",
    "slug": "ajax",
-   "sales": 1731,
+   "sales": 1728,
    "months": [
     {
      "month": 1,
@@ -1647,9 +1647,9 @@
      "overAskShare": 31,
      "medianDom": 18,
      "price": {
-      "pct": -0.8,
-      "lo": -2.9,
-      "hi": 1.5,
+      "pct": -1.4,
+      "lo": -3.8,
+      "hi": 0.5,
       "significant": false
      }
     },
@@ -1660,9 +1660,9 @@
      "overAskShare": 50,
      "medianDom": 12,
      "price": {
-      "pct": 0.3,
-      "lo": -1.5,
-      "hi": 2.1,
+      "pct": 0.1,
+      "lo": -1.8,
+      "hi": 2,
       "significant": false
      }
     },
@@ -1674,8 +1674,8 @@
      "medianDom": 13,
      "price": {
       "pct": 1.4,
-      "lo": -0.1,
-      "hi": 3.5,
+      "lo": -0.4,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -1687,8 +1687,8 @@
      "medianDom": 14,
      "price": {
       "pct": -0.2,
-      "lo": -2,
-      "hi": 1.5,
+      "lo": -2.1,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -1701,7 +1701,7 @@
      "price": {
       "pct": 1.6,
       "lo": 0.2,
-      "hi": 3,
+      "hi": 2.9,
       "significant": true
      }
     },
@@ -1712,9 +1712,9 @@
      "overAskShare": 32,
      "medianDom": 15,
      "price": {
-      "pct": 1.5,
-      "lo": -0.2,
-      "hi": 3.1,
+      "pct": 1.6,
+      "lo": -0.3,
+      "hi": 3.3,
       "significant": false
      }
     },
@@ -1725,9 +1725,9 @@
      "overAskShare": 28,
      "medianDom": 18,
      "price": {
-      "pct": 0.2,
-      "lo": -1.9,
-      "hi": 2,
+      "pct": 0.3,
+      "lo": -1.8,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -1739,7 +1739,7 @@
      "medianDom": 19,
      "price": {
       "pct": -0.3,
-      "lo": -1.8,
+      "lo": -1.7,
       "hi": 1.1,
       "significant": false
      }
@@ -1751,9 +1751,9 @@
      "overAskShare": 24,
      "medianDom": 20,
      "price": {
-      "pct": 0,
+      "pct": 0.1,
       "lo": -1.7,
-      "hi": 1.8,
+      "hi": 1.7,
       "significant": false
      }
     },
@@ -1764,22 +1764,22 @@
      "overAskShare": 22,
      "medianDom": 20,
      "price": {
-      "pct": -1,
-      "lo": -2.5,
-      "hi": 0.5,
+      "pct": -0.9,
+      "lo": -2.3,
+      "hi": 1.1,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 115,
-     "saleToAsk": 98.4,
-     "overAskShare": 30,
-     "medianDom": 21,
+     "sales": 112,
+     "saleToAsk": 97.6,
+     "overAskShare": 18,
+     "medianDom": 20,
      "price": {
-      "pct": -1.3,
-      "lo": -3.7,
-      "hi": 1.8,
+      "pct": -0.6,
+      "lo": -3.2,
+      "hi": 1.7,
       "significant": false
      }
     },
@@ -1790,9 +1790,9 @@
      "overAskShare": 20,
      "medianDom": 27,
      "price": {
-      "pct": -1.2,
-      "lo": -3.1,
-      "hi": 0.9,
+      "pct": -1.5,
+      "lo": -3.6,
+      "hi": 0.7,
       "significant": false
      }
     }
@@ -1800,40 +1800,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 231,
-     "overAskShare": 35,
-     "medianDom": 17
+     "sales": 232,
+     "overAskShare": 34,
+     "medianDom": 16
     },
     {
      "day": 2,
-     "sales": 301,
+     "sales": 300,
      "overAskShare": 33,
      "medianDom": 15
     },
     {
      "day": 3,
-     "sales": 362,
-     "overAskShare": 32,
+     "sales": 359,
+     "overAskShare": 30,
      "medianDom": 15
     },
     {
      "day": 4,
-     "sales": 430,
+     "sales": 428,
      "overAskShare": 34,
      "medianDom": 15
     },
     {
      "day": 5,
-     "sales": 294,
-     "overAskShare": 31,
-     "medianDom": 17
+     "sales": 295,
+     "overAskShare": 30,
+     "medianDom": 18
     }
    ]
   },
   {
    "city": "Pickering",
    "slug": "pickering",
-   "sales": 2024,
+   "sales": 2014,
    "months": [
     {
      "month": 1,
@@ -1842,9 +1842,9 @@
      "overAskShare": 20,
      "medianDom": 22,
      "price": {
-      "pct": 0.2,
-      "lo": -2.3,
-      "hi": 2.4,
+      "pct": 0,
+      "lo": -2.6,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -1855,8 +1855,8 @@
      "overAskShare": 40,
      "medianDom": 13,
      "price": {
-      "pct": 1.1,
-      "lo": -1,
+      "pct": 1.2,
+      "lo": -0.9,
       "hi": 2.7,
       "significant": false
      }
@@ -1868,8 +1868,8 @@
      "overAskShare": 34,
      "medianDom": 14,
      "price": {
-      "pct": -0.7,
-      "lo": -2.1,
+      "pct": -0.6,
+      "lo": -2.4,
       "hi": 1,
       "significant": false
      }
@@ -1882,8 +1882,8 @@
      "medianDom": 15,
      "price": {
       "pct": 1.3,
-      "lo": -0.1,
-      "hi": 2.9,
+      "lo": -0.3,
+      "hi": 3,
       "significant": false
      }
     },
@@ -1894,9 +1894,9 @@
      "overAskShare": 33,
      "medianDom": 16,
      "price": {
-      "pct": 3.7,
-      "lo": 1.4,
-      "hi": 6,
+      "pct": 3.8,
+      "lo": 1.8,
+      "hi": 6.1,
       "significant": true
      }
     },
@@ -1907,9 +1907,9 @@
      "overAskShare": 26,
      "medianDom": 17,
      "price": {
-      "pct": 1.3,
-      "lo": -0.4,
-      "hi": 3.1,
+      "pct": 1.7,
+      "lo": 0,
+      "hi": 3.5,
       "significant": false
      }
     },
@@ -1920,9 +1920,9 @@
      "overAskShare": 21,
      "medianDom": 21,
      "price": {
-      "pct": 1.2,
-      "lo": -0.8,
-      "hi": 3.1,
+      "pct": 1.4,
+      "lo": -0.6,
+      "hi": 3.5,
       "significant": false
      }
     },
@@ -1933,9 +1933,9 @@
      "overAskShare": 16,
      "medianDom": 24,
      "price": {
-      "pct": -2.3,
+      "pct": -2,
       "lo": -3.8,
-      "hi": -0.6,
+      "hi": -0.4,
       "significant": true
      }
     },
@@ -1946,8 +1946,8 @@
      "overAskShare": 21,
      "medianDom": 22,
      "price": {
-      "pct": -0.2,
-      "lo": -2.2,
+      "pct": 0.1,
+      "lo": -1.9,
       "hi": 1.9,
       "significant": false
      }
@@ -1959,22 +1959,22 @@
      "overAskShare": 21,
      "medianDom": 23,
      "price": {
-      "pct": -2.1,
-      "lo": -3.6,
-      "hi": -0.5,
+      "pct": -2,
+      "lo": -3.4,
+      "hi": -0.3,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 163,
-     "saleToAsk": 98.5,
-     "overAskShare": 30,
-     "medianDom": 19,
+     "sales": 153,
+     "saleToAsk": 97.4,
+     "overAskShare": 20,
+     "medianDom": 25,
      "price": {
-      "pct": -0.7,
-      "lo": -2.5,
-      "hi": 1.1,
+      "pct": -1.7,
+      "lo": -3.8,
+      "hi": 0.3,
       "significant": false
      }
     },
@@ -1985,41 +1985,41 @@
      "overAskShare": 20,
      "medianDom": 28,
      "price": {
-      "pct": -2.6,
-      "lo": -5.1,
-      "hi": -0.5,
-      "significant": true
+      "pct": -2.7,
+      "lo": -5.3,
+      "hi": 0.1,
+      "significant": false
      }
     }
    ],
    "weekdays": [
     {
      "day": 1,
-     "sales": 289,
+     "sales": 291,
      "overAskShare": 24,
      "medianDom": 17
     },
     {
      "day": 2,
-     "sales": 384,
-     "overAskShare": 30,
-     "medianDom": 19
-    },
-    {
-     "day": 3,
-     "sales": 409,
+     "sales": 379,
      "overAskShare": 29,
      "medianDom": 19
     },
     {
+     "day": 3,
+     "sales": 412,
+     "overAskShare": 27,
+     "medianDom": 20
+    },
+    {
      "day": 4,
-     "sales": 455,
+     "sales": 449,
      "overAskShare": 25,
      "medianDom": 18
     },
     {
      "day": 5,
-     "sales": 350,
+     "sales": 347,
      "overAskShare": 23,
      "medianDom": 19
     }
@@ -2028,7 +2028,7 @@
   {
    "city": "Oakville",
    "slug": "oakville",
-   "sales": 4208,
+   "sales": 4164,
    "months": [
     {
      "month": 1,
@@ -2037,8 +2037,8 @@
      "overAskShare": 10,
      "medianDom": 25,
      "price": {
-      "pct": -1,
-      "lo": -3.2,
+      "pct": -1.1,
+      "lo": -3.7,
       "hi": 1,
       "significant": false
      }
@@ -2050,9 +2050,9 @@
      "overAskShare": 13,
      "medianDom": 19,
      "price": {
-      "pct": 0.9,
-      "lo": -0.9,
-      "hi": 2.8,
+      "pct": 1.2,
+      "lo": -1,
+      "hi": 3.4,
       "significant": false
      }
     },
@@ -2063,9 +2063,9 @@
      "overAskShare": 13,
      "medianDom": 24,
      "price": {
-      "pct": 0.2,
+      "pct": -0.1,
       "lo": -1.7,
-      "hi": 2,
+      "hi": 1.6,
       "significant": false
      }
     },
@@ -2077,8 +2077,8 @@
      "medianDom": 21,
      "price": {
       "pct": 2.1,
-      "lo": 0.9,
-      "hi": 3.8,
+      "lo": 0.8,
+      "hi": 3.9,
       "significant": true
      }
     },
@@ -2090,8 +2090,8 @@
      "medianDom": 20,
      "price": {
       "pct": 3.5,
-      "lo": 1.8,
-      "hi": 5.6,
+      "lo": 1.9,
+      "hi": 5.4,
       "significant": true
      }
     },
@@ -2102,9 +2102,9 @@
      "overAskShare": 14,
      "medianDom": 21,
      "price": {
-      "pct": 1.3,
-      "lo": -0.1,
-      "hi": 2.7,
+      "pct": 1.2,
+      "lo": -0.3,
+      "hi": 2.6,
       "significant": false
      }
     },
@@ -2115,7 +2115,7 @@
      "overAskShare": 10,
      "medianDom": 27,
      "price": {
-      "pct": -0.9,
+      "pct": -0.8,
       "lo": -2,
       "hi": 0.3,
       "significant": false
@@ -2128,9 +2128,9 @@
      "overAskShare": 11,
      "medianDom": 29,
      "price": {
-      "pct": -1.3,
-      "lo": -2.9,
-      "hi": 0.4,
+      "pct": -1.2,
+      "lo": -2.8,
+      "hi": 0.1,
       "significant": false
      }
     },
@@ -2141,9 +2141,9 @@
      "overAskShare": 9,
      "medianDom": 22,
      "price": {
-      "pct": -0.6,
-      "lo": -2.3,
-      "hi": 1.6,
+      "pct": -0.4,
+      "lo": -2.1,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -2154,22 +2154,22 @@
      "overAskShare": 9,
      "medianDom": 26,
      "price": {
-      "pct": -0.2,
-      "lo": -2,
-      "hi": 1.6,
+      "pct": 0.1,
+      "lo": -1.5,
+      "hi": 2,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 363,
-     "saleToAsk": 96.5,
-     "overAskShare": 10,
-     "medianDom": 28,
+     "sales": 319,
+     "saleToAsk": 95.7,
+     "overAskShare": 9,
+     "medianDom": 30,
      "price": {
-      "pct": -2.4,
-      "lo": -4,
-      "hi": -0.9,
+      "pct": -3,
+      "lo": -4.6,
+      "hi": -1.3,
       "significant": true
      }
     },
@@ -2182,7 +2182,7 @@
      "price": {
       "pct": -1.4,
       "lo": -3.7,
-      "hi": 0.6,
+      "hi": 1.1,
       "significant": false
      }
     }
@@ -2190,38 +2190,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 668,
+     "sales": 660,
      "overAskShare": 10,
      "medianDom": 24
     },
     {
      "day": 2,
-     "sales": 723,
-     "overAskShare": 12,
+     "sales": 707,
+     "overAskShare": 13,
      "medianDom": 24
     },
     {
      "day": 3,
-     "sales": 813,
+     "sales": 795,
      "overAskShare": 12,
      "medianDom": 23
     },
     {
      "day": 4,
-     "sales": 961,
+     "sales": 955,
      "overAskShare": 12,
      "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 815,
-     "overAskShare": 11,
+     "sales": 824,
+     "overAskShare": 10,
      "medianDom": 24
     },
     {
      "day": 6,
-     "sales": 153,
-     "overAskShare": 8,
+     "sales": 150,
+     "overAskShare": 9,
      "medianDom": 27
     }
    ]
@@ -2229,7 +2229,7 @@
   {
    "city": "Burlington",
    "slug": "burlington",
-   "sales": 3957,
+   "sales": 3935,
    "months": [
     {
      "month": 1,
@@ -2238,9 +2238,9 @@
      "overAskShare": 10,
      "medianDom": 34,
      "price": {
-      "pct": 0.5,
-      "lo": -1.8,
-      "hi": 3.2,
+      "pct": 0.1,
+      "lo": -2.4,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -2251,9 +2251,9 @@
      "overAskShare": 18,
      "medianDom": 20,
      "price": {
-      "pct": 0.6,
-      "lo": -1.7,
-      "hi": 3.1,
+      "pct": 1.2,
+      "lo": -1.2,
+      "hi": 3.6,
       "significant": false
      }
     },
@@ -2265,7 +2265,7 @@
      "medianDom": 21,
      "price": {
       "pct": 1.8,
-      "lo": -0.3,
+      "lo": -0.4,
       "hi": 3.7,
       "significant": false
      }
@@ -2277,9 +2277,9 @@
      "overAskShare": 15,
      "medianDom": 17,
      "price": {
-      "pct": 1.7,
-      "lo": -0.3,
-      "hi": 4,
+      "pct": 1.8,
+      "lo": -0.2,
+      "hi": 3.7,
       "significant": false
      }
     },
@@ -2290,9 +2290,9 @@
      "overAskShare": 19,
      "medianDom": 18,
      "price": {
-      "pct": 2.5,
+      "pct": 2.4,
       "lo": 0.9,
-      "hi": 4.1,
+      "hi": 3.9,
       "significant": true
      }
     },
@@ -2303,9 +2303,9 @@
      "overAskShare": 15,
      "medianDom": 20,
      "price": {
-      "pct": 2.6,
-      "lo": 1.1,
-      "hi": 4.3,
+      "pct": 2.8,
+      "lo": 1.2,
+      "hi": 4.1,
       "significant": true
      }
     },
@@ -2316,9 +2316,9 @@
      "overAskShare": 9,
      "medianDom": 26,
      "price": {
-      "pct": 0.9,
+      "pct": 1.1,
       "lo": -0.8,
-      "hi": 3,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -2329,9 +2329,9 @@
      "overAskShare": 12,
      "medianDom": 27,
      "price": {
-      "pct": 0,
-      "lo": -1.7,
-      "hi": 1.7,
+      "pct": 0.1,
+      "lo": -1.6,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -2342,9 +2342,9 @@
      "overAskShare": 11,
      "medianDom": 21,
      "price": {
-      "pct": -1,
-      "lo": -2.7,
-      "hi": 0.7,
+      "pct": -0.9,
+      "lo": -2.4,
+      "hi": 0.8,
       "significant": false
      }
     },
@@ -2356,21 +2356,21 @@
      "medianDom": 22,
      "price": {
       "pct": -3.3,
-      "lo": -5.1,
-      "hi": -1.5,
+      "lo": -5.3,
+      "hi": -1.7,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 274,
-     "saleToAsk": 97.4,
-     "overAskShare": 15,
-     "medianDom": 29,
+     "sales": 252,
+     "saleToAsk": 96.8,
+     "overAskShare": 12,
+     "medianDom": 28,
      "price": {
-      "pct": -2.4,
-      "lo": -4.8,
-      "hi": -0.2,
+      "pct": -3.2,
+      "lo": -5.6,
+      "hi": -0.9,
       "significant": true
      }
     },
@@ -2381,9 +2381,9 @@
      "overAskShare": 11,
      "medianDom": 32,
      "price": {
-      "pct": -3.7,
-      "lo": -6,
-      "hi": -1.7,
+      "pct": -3.6,
+      "lo": -5.5,
+      "hi": -0.8,
       "significant": true
      }
     }
@@ -2391,38 +2391,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 529,
+     "sales": 521,
      "overAskShare": 11,
-     "medianDom": 24
+     "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 647,
-     "overAskShare": 13,
+     "sales": 658,
+     "overAskShare": 12,
      "medianDom": 22
     },
     {
      "day": 3,
-     "sales": 755,
+     "sales": 757,
      "overAskShare": 13,
-     "medianDom": 22
+     "medianDom": 23
     },
     {
      "day": 4,
-     "sales": 1001,
+     "sales": 1004,
      "overAskShare": 15,
      "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 834,
+     "sales": 807,
      "overAskShare": 16,
      "medianDom": 20
     },
     {
      "day": 6,
-     "sales": 130,
-     "overAskShare": 10,
+     "sales": 128,
+     "overAskShare": 9,
      "medianDom": 25
     }
    ]
@@ -2430,7 +2430,7 @@
   {
    "city": "Milton",
    "slug": "milton",
-   "sales": 2422,
+   "sales": 2388,
    "months": [
     {
      "month": 1,
@@ -2439,9 +2439,9 @@
      "overAskShare": 18,
      "medianDom": 15,
      "price": {
-      "pct": -0.1,
-      "lo": -1.6,
-      "hi": 2,
+      "pct": 0,
+      "lo": -2.1,
+      "hi": 1.6,
       "significant": false
      }
     },
@@ -2452,9 +2452,9 @@
      "overAskShare": 22,
      "medianDom": 17,
      "price": {
-      "pct": -0.6,
-      "lo": -2.2,
-      "hi": 0.5,
+      "pct": -0.7,
+      "lo": -2.3,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -2465,9 +2465,9 @@
      "overAskShare": 28,
      "medianDom": 19,
      "price": {
-      "pct": 0.5,
-      "lo": -0.7,
-      "hi": 1.9,
+      "pct": 0.6,
+      "lo": -0.9,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -2479,7 +2479,7 @@
      "medianDom": 16,
      "price": {
       "pct": 1.3,
-      "lo": 0.1,
+      "lo": 0.2,
       "hi": 2.5,
       "significant": true
      }
@@ -2492,7 +2492,7 @@
      "medianDom": 19,
      "price": {
       "pct": 0.6,
-      "lo": -0.5,
+      "lo": -0.4,
       "hi": 1.7,
       "significant": false
      }
@@ -2505,8 +2505,8 @@
      "medianDom": 21,
      "price": {
       "pct": 0.7,
-      "lo": -0.8,
-      "hi": 2.4,
+      "lo": -0.7,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -2518,8 +2518,8 @@
      "medianDom": 21,
      "price": {
       "pct": 0.8,
-      "lo": -0.2,
-      "hi": 2,
+      "lo": -0.1,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -2530,9 +2530,9 @@
      "overAskShare": 20,
      "medianDom": 21,
      "price": {
-      "pct": 0.3,
-      "lo": -1,
-      "hi": 1.6,
+      "pct": 0.4,
+      "lo": -0.6,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -2543,9 +2543,9 @@
      "overAskShare": 15,
      "medianDom": 23,
      "price": {
-      "pct": -0.3,
-      "lo": -1.4,
-      "hi": 0.7,
+      "pct": 0.1,
+      "lo": -1.2,
+      "hi": 1.2,
       "significant": false
      }
     },
@@ -2556,22 +2556,22 @@
      "overAskShare": 15,
      "medianDom": 20,
      "price": {
-      "pct": -1.6,
-      "lo": -3.1,
+      "pct": -1.4,
+      "lo": -3.3,
       "hi": 0,
-      "significant": true
+      "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 207,
-     "saleToAsk": 98.3,
-     "overAskShare": 19,
-     "medianDom": 22,
+     "sales": 173,
+     "saleToAsk": 97.3,
+     "overAskShare": 16,
+     "medianDom": 26,
      "price": {
-      "pct": -2.4,
-      "lo": -3.6,
-      "hi": -1.2,
+      "pct": -3.4,
+      "lo": -4.7,
+      "hi": -2,
       "significant": true
      }
     },
@@ -2582,9 +2582,9 @@
      "overAskShare": 21,
      "medianDom": 25,
      "price": {
-      "pct": 0.7,
+      "pct": 1.1,
       "lo": -0.6,
-      "hi": 2.2,
+      "hi": 2.9,
       "significant": false
      }
     }
@@ -2592,38 +2592,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 342,
-     "overAskShare": 17,
+     "sales": 341,
+     "overAskShare": 16,
      "medianDom": 21
     },
     {
      "day": 2,
-     "sales": 400,
-     "overAskShare": 20,
+     "sales": 394,
+     "overAskShare": 19,
      "medianDom": 20
     },
     {
      "day": 3,
-     "sales": 491,
-     "overAskShare": 18,
+     "sales": 479,
+     "overAskShare": 19,
      "medianDom": 20
     },
     {
      "day": 4,
-     "sales": 559,
+     "sales": 555,
      "overAskShare": 19,
      "medianDom": 19
     },
     {
      "day": 5,
-     "sales": 485,
-     "overAskShare": 18,
+     "sales": 473,
+     "overAskShare": 17,
      "medianDom": 20
     },
     {
      "day": 6,
-     "sales": 103,
-     "overAskShare": 14,
+     "sales": 101,
+     "overAskShare": 13,
      "medianDom": 24
     }
    ]
@@ -2631,7 +2631,7 @@
   {
    "city": "Hamilton",
    "slug": "hamilton",
-   "sales": 8039,
+   "sales": 8031,
    "months": [
     {
      "month": 1,
@@ -2640,9 +2640,9 @@
      "overAskShare": 12,
      "medianDom": 44,
      "price": {
-      "pct": -1.1,
-      "lo": -2.6,
-      "hi": 0.7,
+      "pct": -1.2,
+      "lo": -2.8,
+      "hi": 0.1,
       "significant": false
      }
     },
@@ -2653,9 +2653,9 @@
      "overAskShare": 17,
      "medianDom": 23,
      "price": {
-      "pct": -2.1,
-      "lo": -3.9,
-      "hi": -0.3,
+      "pct": -2.4,
+      "lo": -4.1,
+      "hi": -0.5,
       "significant": true
      }
     },
@@ -2666,9 +2666,9 @@
      "overAskShare": 17,
      "medianDom": 22,
      "price": {
-      "pct": 0.4,
-      "lo": -1.1,
-      "hi": 1.8,
+      "pct": 0.5,
+      "lo": -0.7,
+      "hi": 2,
       "significant": false
      }
     },
@@ -2680,8 +2680,8 @@
      "medianDom": 21,
      "price": {
       "pct": 2.4,
-      "lo": 0.6,
-      "hi": 3.9,
+      "lo": 0.9,
+      "hi": 3.7,
       "significant": true
      }
     },
@@ -2692,9 +2692,9 @@
      "overAskShare": 20,
      "medianDom": 20,
      "price": {
-      "pct": 1.5,
+      "pct": 1.4,
       "lo": 0.3,
-      "hi": 2.7,
+      "hi": 2.3,
       "significant": true
      }
     },
@@ -2705,9 +2705,9 @@
      "overAskShare": 13,
      "medianDom": 24,
      "price": {
-      "pct": 2.3,
+      "pct": 2.1,
       "lo": 0.8,
-      "hi": 3.7,
+      "hi": 3.5,
       "significant": true
      }
     },
@@ -2719,8 +2719,8 @@
      "medianDom": 28,
      "price": {
       "pct": -0.1,
-      "lo": -1.4,
-      "hi": 1.3,
+      "lo": -1.3,
+      "hi": 1.1,
       "significant": false
      }
     },
@@ -2731,9 +2731,9 @@
      "overAskShare": 13,
      "medianDom": 29,
      "price": {
-      "pct": 0.9,
-      "lo": -0.6,
-      "hi": 2.4,
+      "pct": 0.7,
+      "lo": -0.7,
+      "hi": 1.9,
       "significant": false
      }
     },
@@ -2744,9 +2744,9 @@
      "overAskShare": 10,
      "medianDom": 26,
      "price": {
-      "pct": 0.4,
-      "lo": -1,
-      "hi": 1.7,
+      "pct": 0.2,
+      "lo": -1.1,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -2765,14 +2765,14 @@
     },
     {
      "month": 11,
-     "sales": 629,
-     "saleToAsk": 97.4,
-     "overAskShare": 13,
-     "medianDom": 29,
+     "sales": 621,
+     "saleToAsk": 96.9,
+     "overAskShare": 11,
+     "medianDom": 30,
      "price": {
-      "pct": -1.2,
-      "lo": -2.8,
-      "hi": 0.5,
+      "pct": -0.3,
+      "lo": -1.7,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -2784,8 +2784,8 @@
      "medianDom": 37,
      "price": {
       "pct": -3.5,
-      "lo": -5.2,
-      "hi": -1.9,
+      "lo": -5.4,
+      "hi": -1.8,
       "significant": true
      }
     }
@@ -2793,13 +2793,13 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 1193,
+     "sales": 1187,
      "overAskShare": 11,
      "medianDom": 28
     },
     {
      "day": 2,
-     "sales": 1473,
+     "sales": 1461,
      "overAskShare": 14,
      "medianDom": 28
     },
@@ -2811,19 +2811,19 @@
     },
     {
      "day": 4,
-     "sales": 1926,
+     "sales": 1912,
      "overAskShare": 15,
      "medianDom": 25
     },
     {
      "day": 5,
-     "sales": 1415,
+     "sales": 1440,
      "overAskShare": 14,
      "medianDom": 25
     },
     {
      "day": 6,
-     "sales": 252,
+     "sales": 253,
      "overAskShare": 10,
      "medianDom": 32
     }
@@ -2832,7 +2832,7 @@
   {
    "city": "Ottawa",
    "slug": "ottawa",
-   "sales": 18541,
+   "sales": 18530,
    "months": [
     {
      "month": 1,
@@ -2841,9 +2841,9 @@
      "overAskShare": 11,
      "medianDom": 43,
      "price": {
-      "pct": -1.4,
-      "lo": -2.5,
-      "hi": -0.4,
+      "pct": -1.6,
+      "lo": -2.7,
+      "hi": -0.7,
       "significant": true
      }
     },
@@ -2854,9 +2854,9 @@
      "overAskShare": 18,
      "medianDom": 20,
      "price": {
-      "pct": -0.2,
-      "lo": -1,
-      "hi": 0.7,
+      "pct": -0.3,
+      "lo": -1.2,
+      "hi": 0.8,
       "significant": false
      }
     },
@@ -2867,9 +2867,9 @@
      "overAskShare": 18,
      "medianDom": 19,
      "price": {
-      "pct": 1.5,
-      "lo": 0.6,
-      "hi": 2.1,
+      "pct": 1.4,
+      "lo": 0.5,
+      "hi": 2.3,
       "significant": true
      }
     },
@@ -2880,9 +2880,9 @@
      "overAskShare": 19,
      "medianDom": 19,
      "price": {
-      "pct": 1.7,
+      "pct": 1.8,
       "lo": 1.1,
-      "hi": 2.4,
+      "hi": 2.5,
       "significant": true
      }
     },
@@ -2894,8 +2894,8 @@
      "medianDom": 17,
      "price": {
       "pct": 2,
-      "lo": 1.3,
-      "hi": 2.6,
+      "lo": 1.4,
+      "hi": 2.7,
       "significant": true
      }
     },
@@ -2906,9 +2906,9 @@
      "overAskShare": 17,
      "medianDom": 20,
      "price": {
-      "pct": 1,
+      "pct": 1.1,
       "lo": 0.4,
-      "hi": 1.7,
+      "hi": 1.8,
       "significant": true
      }
     },
@@ -2919,8 +2919,8 @@
      "overAskShare": 12,
      "medianDom": 25,
      "price": {
-      "pct": 0.2,
-      "lo": -0.4,
+      "pct": 0.3,
+      "lo": -0.3,
       "hi": 0.9,
       "significant": false
      }
@@ -2934,7 +2934,7 @@
      "price": {
       "pct": -0.1,
       "lo": -0.7,
-      "hi": 0.6,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -2945,7 +2945,7 @@
      "overAskShare": 14,
      "medianDom": 23,
      "price": {
-      "pct": 0.5,
+      "pct": 0.4,
       "lo": -0.3,
       "hi": 1.2,
       "significant": false
@@ -2959,21 +2959,21 @@
      "medianDom": 24,
      "price": {
       "pct": -0.6,
-      "lo": -1.5,
-      "hi": 0.2,
+      "lo": -1.4,
+      "hi": 0.1,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 1273,
-     "saleToAsk": 98,
-     "overAskShare": 13,
-     "medianDom": 25,
+     "sales": 1262,
+     "saleToAsk": 97.7,
+     "overAskShare": 9,
+     "medianDom": 28,
      "price": {
       "pct": -1.9,
-      "lo": -3,
-      "hi": -0.7,
+      "lo": -2.7,
+      "hi": -1.1,
       "significant": true
      }
     },
@@ -2984,9 +2984,9 @@
      "overAskShare": 9,
      "medianDom": 34,
      "price": {
-      "pct": -2.6,
-      "lo": -3.8,
-      "hi": -1.5,
+      "pct": -2.3,
+      "lo": -3.4,
+      "hi": -1.3,
       "significant": true
      }
     }
@@ -3000,37 +3000,37 @@
     },
     {
      "day": 1,
-     "sales": 2497,
+     "sales": 2485,
      "overAskShare": 12,
      "medianDom": 25
     },
     {
      "day": 2,
-     "sales": 3218,
-     "overAskShare": 14,
-     "medianDom": 22
+     "sales": 3222,
+     "overAskShare": 13,
+     "medianDom": 23
     },
     {
      "day": 3,
-     "sales": 3915,
-     "overAskShare": 17,
+     "sales": 3903,
+     "overAskShare": 16,
      "medianDom": 21
     },
     {
      "day": 4,
-     "sales": 4523,
+     "sales": 4517,
      "overAskShare": 18,
      "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 3290,
+     "sales": 3307,
      "overAskShare": 14,
-     "medianDom": 21
+     "medianDom": 22
     },
     {
      "day": 6,
-     "sales": 724,
+     "sales": 722,
      "overAskShare": 12,
      "medianDom": 25
     }
@@ -3039,7 +3039,7 @@
   {
    "city": "London",
    "slug": "london",
-   "sales": 7259,
+   "sales": 7243,
    "months": [
     {
      "month": 1,
@@ -3048,8 +3048,8 @@
      "overAskShare": 14,
      "medianDom": 32,
      "price": {
-      "pct": -1.6,
-      "lo": -3.2,
+      "pct": -1.7,
+      "lo": -3.4,
       "hi": 0.2,
       "significant": false
      }
@@ -3061,9 +3061,9 @@
      "overAskShare": 16,
      "medianDom": 21,
      "price": {
-      "pct": 0.7,
-      "lo": -0.8,
-      "hi": 2.3,
+      "pct": 0.6,
+      "lo": -0.7,
+      "hi": 2,
       "significant": false
      }
     },
@@ -3076,7 +3076,7 @@
      "price": {
       "pct": 0.8,
       "lo": -0.3,
-      "hi": 2,
+      "hi": 1.9,
       "significant": false
      }
     },
@@ -3088,8 +3088,8 @@
      "medianDom": 19,
      "price": {
       "pct": 2.5,
-      "lo": 1.2,
-      "hi": 3.4,
+      "lo": 1.3,
+      "hi": 3.7,
       "significant": true
      }
     },
@@ -3101,9 +3101,9 @@
      "medianDom": 20,
      "price": {
       "pct": 1.3,
-      "lo": -0.1,
-      "hi": 2.5,
-      "significant": false
+      "lo": 0,
+      "hi": 2.7,
+      "significant": true
      }
     },
     {
@@ -3113,22 +3113,22 @@
      "overAskShare": 16,
      "medianDom": 22,
      "price": {
-      "pct": 3.7,
-      "lo": 2.4,
-      "hi": 4.9,
+      "pct": 3.6,
+      "lo": 2.2,
+      "hi": 4.7,
       "significant": true
      }
     },
     {
      "month": 7,
-     "sales": 759,
+     "sales": 760,
      "saleToAsk": 97.5,
      "overAskShare": 13,
      "medianDom": 27,
      "price": {
-      "pct": 0.2,
+      "pct": 0,
       "lo": -0.9,
-      "hi": 1.3,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -3139,9 +3139,9 @@
      "overAskShare": 13,
      "medianDom": 25,
      "price": {
-      "pct": 0.5,
-      "lo": -1.1,
-      "hi": 1.7,
+      "pct": 0.6,
+      "lo": -0.8,
+      "hi": 1.9,
       "significant": false
      }
     },
@@ -3152,35 +3152,35 @@
      "overAskShare": 12,
      "medianDom": 27,
      "price": {
-      "pct": -2.3,
-      "lo": -3.6,
-      "hi": -0.9,
+      "pct": -2.5,
+      "lo": -3.8,
+      "hi": -1.3,
       "significant": true
      }
     },
     {
      "month": 10,
-     "sales": 620,
+     "sales": 621,
      "saleToAsk": 97,
      "overAskShare": 12,
-     "medianDom": 27,
+     "medianDom": 26,
      "price": {
-      "pct": -0.1,
-      "lo": -1.4,
-      "hi": 1.6,
+      "pct": -0.4,
+      "lo": -1.9,
+      "hi": 1.1,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 570,
-     "saleToAsk": 97.4,
-     "overAskShare": 15,
-     "medianDom": 25,
+     "sales": 552,
+     "saleToAsk": 96.9,
+     "overAskShare": 11,
+     "medianDom": 28,
      "price": {
-      "pct": -2.6,
-      "lo": -3.8,
-      "hi": -1.2,
+      "pct": -1.4,
+      "lo": -2.6,
+      "hi": -0.1,
       "significant": true
      }
     },
@@ -3191,9 +3191,9 @@
      "overAskShare": 12,
      "medianDom": 35,
      "price": {
-      "pct": -2.8,
-      "lo": -4.6,
-      "hi": -0.9,
+      "pct": -3.1,
+      "lo": -5.1,
+      "hi": -1.4,
       "significant": true
      }
     }
@@ -3201,52 +3201,52 @@
    "weekdays": [
     {
      "day": 0,
-     "sales": 106,
+     "sales": 102,
      "overAskShare": 15,
-     "medianDom": 25
+     "medianDom": 29
     },
     {
      "day": 1,
-     "sales": 1395,
+     "sales": 1381,
      "overAskShare": 13,
      "medianDom": 24
     },
     {
      "day": 2,
-     "sales": 1363,
+     "sales": 1357,
      "overAskShare": 15,
      "medianDom": 23
     },
     {
      "day": 3,
-     "sales": 1418,
-     "overAskShare": 16,
+     "sales": 1427,
+     "overAskShare": 15,
      "medianDom": 23
     },
     {
      "day": 4,
-     "sales": 1530,
+     "sales": 1527,
      "overAskShare": 16,
      "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 1260,
+     "sales": 1259,
      "overAskShare": 15,
      "medianDom": 26
     },
     {
      "day": 6,
-     "sales": 187,
-     "overAskShare": 12,
-     "medianDom": 26
+     "sales": 190,
+     "overAskShare": 11,
+     "medianDom": 27
     }
    ]
   },
   {
    "city": "Kitchener",
    "slug": "kitchener",
-   "sales": 3119,
+   "sales": 3111,
    "months": [
     {
      "month": 1,
@@ -3255,9 +3255,9 @@
      "overAskShare": 34,
      "medianDom": 20,
      "price": {
-      "pct": 1.5,
-      "lo": -0.7,
-      "hi": 3.9,
+      "pct": 1.6,
+      "lo": -1,
+      "hi": 4.8,
       "significant": false
      }
     },
@@ -3268,8 +3268,8 @@
      "overAskShare": 36,
      "medianDom": 15,
      "price": {
-      "pct": 1.8,
-      "lo": -0.2,
+      "pct": 1.9,
+      "lo": -0.4,
       "hi": 4.3,
       "significant": false
      }
@@ -3281,9 +3281,9 @@
      "overAskShare": 41,
      "medianDom": 16,
      "price": {
-      "pct": 1,
-      "lo": -0.6,
-      "hi": 2.7,
+      "pct": 0.9,
+      "lo": -0.8,
+      "hi": 2.6,
       "significant": false
      }
     },
@@ -3294,9 +3294,9 @@
      "overAskShare": 46,
      "medianDom": 15,
      "price": {
-      "pct": 1.8,
+      "pct": 1.9,
       "lo": 0.2,
-      "hi": 3.6,
+      "hi": 3.5,
       "significant": true
      }
     },
@@ -3308,8 +3308,8 @@
      "medianDom": 16,
      "price": {
       "pct": 1.2,
-      "lo": -0.6,
-      "hi": 2.8,
+      "lo": -0.2,
+      "hi": 2.7,
       "significant": false
      }
     },
@@ -3321,8 +3321,8 @@
      "medianDom": 19,
      "price": {
       "pct": 2.1,
-      "lo": 0.5,
-      "hi": 3.6,
+      "lo": 0.6,
+      "hi": 3.4,
       "significant": true
      }
     },
@@ -3333,9 +3333,9 @@
      "overAskShare": 37,
      "medianDom": 21,
      "price": {
-      "pct": -0.2,
+      "pct": 0,
       "lo": -1.4,
-      "hi": 1.1,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -3346,9 +3346,9 @@
      "overAskShare": 33,
      "medianDom": 21,
      "price": {
-      "pct": -0.2,
-      "lo": -2.3,
-      "hi": 2.5,
+      "pct": 0,
+      "lo": -2.1,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -3360,9 +3360,9 @@
      "medianDom": 21,
      "price": {
       "pct": -2.3,
-      "lo": -4.9,
-      "hi": 0,
-      "significant": true
+      "lo": -4.8,
+      "hi": 0.1,
+      "significant": false
      }
     },
     {
@@ -3372,22 +3372,22 @@
      "overAskShare": 35,
      "medianDom": 21,
      "price": {
-      "pct": -1.7,
-      "lo": -3.7,
-      "hi": 0.2,
+      "pct": -1.6,
+      "lo": -3.2,
+      "hi": 0.4,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 243,
-     "saleToAsk": 98.6,
-     "overAskShare": 36,
-     "medianDom": 21,
+     "sales": 235,
+     "saleToAsk": 98.4,
+     "overAskShare": 33,
+     "medianDom": 23,
      "price": {
-      "pct": -1.5,
-      "lo": -3.6,
-      "hi": 1.2,
+      "pct": -2.2,
+      "lo": -4.4,
+      "hi": 0.2,
       "significant": false
      }
     },
@@ -3398,9 +3398,9 @@
      "overAskShare": 32,
      "medianDom": 31,
      "price": {
-      "pct": -3.3,
-      "lo": -6.3,
-      "hi": -0.7,
+      "pct": -3.4,
+      "lo": -6.2,
+      "hi": -0.8,
       "significant": true
      }
     }
@@ -3408,38 +3408,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 542,
+     "sales": 535,
      "overAskShare": 41,
      "medianDom": 18
     },
     {
      "day": 2,
-     "sales": 662,
-     "overAskShare": 40,
+     "sales": 665,
+     "overAskShare": 39,
      "medianDom": 18
     },
     {
      "day": 3,
-     "sales": 654,
+     "sales": 662,
      "overAskShare": 38,
      "medianDom": 19
     },
     {
      "day": 4,
-     "sales": 665,
+     "sales": 653,
      "overAskShare": 39,
      "medianDom": 19
     },
     {
      "day": 5,
-     "sales": 434,
+     "sales": 432,
      "overAskShare": 29,
      "medianDom": 21
     },
     {
      "day": 6,
-     "sales": 100,
-     "overAskShare": 25,
+     "sales": 101,
+     "overAskShare": 26,
      "medianDom": 27
     }
    ]
@@ -3447,7 +3447,7 @@
   {
    "city": "Barrie",
    "slug": "barrie",
-   "sales": 3164,
+   "sales": 3136,
    "months": [
     {
      "month": 1,
@@ -3456,9 +3456,9 @@
      "overAskShare": 8,
      "medianDom": 42,
      "price": {
-      "pct": 1.3,
-      "lo": -0.9,
-      "hi": 3.7,
+      "pct": 0.8,
+      "lo": -1.6,
+      "hi": 3,
       "significant": false
      }
     },
@@ -3469,9 +3469,9 @@
      "overAskShare": 14,
      "medianDom": 20,
      "price": {
-      "pct": -0.4,
-      "lo": -2.4,
-      "hi": 1.3,
+      "pct": -0.5,
+      "lo": -2.1,
+      "hi": 1.4,
       "significant": false
      }
     },
@@ -3482,9 +3482,9 @@
      "overAskShare": 14,
      "medianDom": 21,
      "price": {
-      "pct": 0,
-      "lo": -1.9,
-      "hi": 1.7,
+      "pct": -0.5,
+      "lo": -2.1,
+      "hi": 1.2,
       "significant": false
      }
     },
@@ -3496,8 +3496,8 @@
      "medianDom": 24,
      "price": {
       "pct": 1.6,
-      "lo": 0.3,
-      "hi": 2.9,
+      "lo": 0.6,
+      "hi": 2.7,
       "significant": true
      }
     },
@@ -3508,7 +3508,7 @@
      "overAskShare": 10,
      "medianDom": 22,
      "price": {
-      "pct": 1.8,
+      "pct": 1.9,
       "lo": 0.6,
       "hi": 3.1,
       "significant": true
@@ -3522,8 +3522,8 @@
      "medianDom": 22,
      "price": {
       "pct": 2.6,
-      "lo": 0.9,
-      "hi": 4.1,
+      "lo": 1,
+      "hi": 4.3,
       "significant": true
      }
     },
@@ -3534,9 +3534,9 @@
      "overAskShare": 8,
      "medianDom": 26,
      "price": {
-      "pct": 1.1,
-      "lo": -0.1,
-      "hi": 2.4,
+      "pct": 1,
+      "lo": -0.2,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -3548,8 +3548,8 @@
      "medianDom": 27,
      "price": {
       "pct": -1,
-      "lo": -2.6,
-      "hi": 0.5,
+      "lo": -2.5,
+      "hi": 0.9,
       "significant": false
      }
     },
@@ -3560,9 +3560,9 @@
      "overAskShare": 10,
      "medianDom": 27,
      "price": {
-      "pct": -0.5,
-      "lo": -2,
-      "hi": 1.6,
+      "pct": -1.2,
+      "lo": -2.6,
+      "hi": 0.6,
       "significant": false
      }
     },
@@ -3573,23 +3573,23 @@
      "overAskShare": 9,
      "medianDom": 24,
      "price": {
-      "pct": 0.1,
-      "lo": -1.8,
-      "hi": 1.8,
+      "pct": -0.5,
+      "lo": -2.1,
+      "hi": 1.4,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 259,
-     "saleToAsk": 97.7,
-     "overAskShare": 9,
-     "medianDom": 22,
+     "sales": 231,
+     "saleToAsk": 97.1,
+     "overAskShare": 7,
+     "medianDom": 30,
      "price": {
-      "pct": -3.3,
-      "lo": -5.6,
-      "hi": -1.4,
-      "significant": true
+      "pct": -0.5,
+      "lo": -3.1,
+      "hi": 1.9,
+      "significant": false
      }
     },
     {
@@ -3599,9 +3599,9 @@
      "overAskShare": 10,
      "medianDom": 34,
      "price": {
-      "pct": -3,
-      "lo": -5,
-      "hi": -0.5,
+      "pct": -3.6,
+      "lo": -6.1,
+      "hi": -1.1,
       "significant": true
      }
     }
@@ -3609,38 +3609,38 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 521,
-     "overAskShare": 10,
+     "sales": 510,
+     "overAskShare": 11,
      "medianDom": 25
     },
     {
      "day": 2,
-     "sales": 566,
+     "sales": 570,
      "overAskShare": 8,
      "medianDom": 28
     },
     {
      "day": 3,
-     "sales": 603,
+     "sales": 594,
      "overAskShare": 10,
      "medianDom": 26
     },
     {
      "day": 4,
      "sales": 702,
-     "overAskShare": 11,
+     "overAskShare": 10,
      "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 592,
-     "overAskShare": 10,
-     "medianDom": 26
+     "sales": 584,
+     "overAskShare": 9,
+     "medianDom": 27
     },
     {
      "day": 6,
-     "sales": 116,
-     "overAskShare": 11,
+     "sales": 115,
+     "overAskShare": 10,
      "medianDom": 20
     }
    ]
@@ -3648,7 +3648,7 @@
   {
    "city": "Guelph",
    "slug": "guelph",
-   "sales": 2622,
+   "sales": 2552,
    "months": [
     {
      "month": 1,
@@ -3657,9 +3657,9 @@
      "overAskShare": 18,
      "medianDom": 31,
      "price": {
-      "pct": 0,
-      "lo": -1.8,
-      "hi": 1.7,
+      "pct": -0.2,
+      "lo": -2,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -3670,9 +3670,9 @@
      "overAskShare": 26,
      "medianDom": 18,
      "price": {
-      "pct": 0.1,
-      "lo": -1.9,
-      "hi": 2.4,
+      "pct": 0.2,
+      "lo": -1.8,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -3683,9 +3683,9 @@
      "overAskShare": 17,
      "medianDom": 22,
      "price": {
-      "pct": 2,
-      "lo": 0.2,
-      "hi": 3.8,
+      "pct": 2.3,
+      "lo": 0.7,
+      "hi": 4.2,
       "significant": true
      }
     },
@@ -3696,9 +3696,9 @@
      "overAskShare": 25,
      "medianDom": 19,
      "price": {
-      "pct": 0.6,
-      "lo": -1,
-      "hi": 2.3,
+      "pct": 0.4,
+      "lo": -1.5,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -3709,9 +3709,9 @@
      "overAskShare": 21,
      "medianDom": 18,
      "price": {
-      "pct": 2.2,
-      "lo": 0.1,
-      "hi": 4,
+      "pct": 2.3,
+      "lo": 0.7,
+      "hi": 4.2,
       "significant": true
      }
     },
@@ -3722,9 +3722,9 @@
      "overAskShare": 19,
      "medianDom": 21,
      "price": {
-      "pct": 2.7,
+      "pct": 2.6,
       "lo": 1,
-      "hi": 4.4,
+      "hi": 4.1,
       "significant": true
      }
     },
@@ -3735,9 +3735,9 @@
      "overAskShare": 14,
      "medianDom": 28,
      "price": {
-      "pct": 1,
+      "pct": 1.1,
       "lo": -0.6,
-      "hi": 3,
+      "hi": 2.9,
       "significant": false
      }
     },
@@ -3748,9 +3748,9 @@
      "overAskShare": 9,
      "medianDom": 29,
      "price": {
-      "pct": 0,
-      "lo": -1.6,
-      "hi": 1.6,
+      "pct": 0.5,
+      "lo": -0.8,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -3761,9 +3761,9 @@
      "overAskShare": 10,
      "medianDom": 22,
      "price": {
-      "pct": 0.2,
-      "lo": -1.7,
-      "hi": 1.9,
+      "pct": 0.1,
+      "lo": -1.4,
+      "hi": 1.7,
       "significant": false
      }
     },
@@ -3775,21 +3775,21 @@
      "medianDom": 24,
      "price": {
       "pct": -1.9,
-      "lo": -4,
+      "lo": -3.7,
       "hi": -0.1,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 273,
-     "saleToAsk": 98.1,
-     "overAskShare": 16,
-     "medianDom": 21,
+     "sales": 203,
+     "saleToAsk": 97.4,
+     "overAskShare": 8,
+     "medianDom": 28,
      "price": {
-      "pct": -3.9,
-      "lo": -5.6,
-      "hi": -1.9,
+      "pct": -3.6,
+      "lo": -5.4,
+      "hi": -2,
       "significant": true
      }
     },
@@ -3800,9 +3800,9 @@
      "overAskShare": 13,
      "medianDom": 32,
      "price": {
-      "pct": -2.9,
-      "lo": -4.9,
-      "hi": -0.5,
+      "pct": -3.6,
+      "lo": -5.8,
+      "hi": -1.7,
       "significant": true
      }
     }
@@ -3810,32 +3810,32 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 463,
+     "sales": 456,
      "overAskShare": 15,
-     "medianDom": 26
+     "medianDom": 25
     },
     {
      "day": 2,
-     "sales": 440,
-     "overAskShare": 16,
-     "medianDom": 22
+     "sales": 434,
+     "overAskShare": 14,
+     "medianDom": 23
     },
     {
      "day": 3,
-     "sales": 480,
-     "overAskShare": 19,
+     "sales": 457,
+     "overAskShare": 18,
      "medianDom": 23
     },
     {
      "day": 4,
-     "sales": 633,
+     "sales": 621,
      "overAskShare": 18,
-     "medianDom": 21
+     "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 505,
-     "overAskShare": 16,
+     "sales": 481,
+     "overAskShare": 17,
      "medianDom": 21
     }
    ]
@@ -3843,7 +3843,7 @@
   {
    "city": "Kingston",
    "slug": "kingston",
-   "sales": 2383,
+   "sales": 2390,
    "months": [
     {
      "month": 1,
@@ -3852,9 +3852,9 @@
      "overAskShare": 10,
      "medianDom": 42,
      "price": {
-      "pct": -1.5,
-      "lo": -3.9,
-      "hi": 0.6,
+      "pct": -1.4,
+      "lo": -4.1,
+      "hi": 0.9,
       "significant": false
      }
     },
@@ -3865,9 +3865,9 @@
      "overAskShare": 19,
      "medianDom": 23,
      "price": {
-      "pct": -3,
-      "lo": -6.3,
-      "hi": 0,
+      "pct": -2.8,
+      "lo": -6,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -3879,7 +3879,7 @@
      "medianDom": 23,
      "price": {
       "pct": -2.5,
-      "lo": -5.3,
+      "lo": -6.2,
       "hi": 0.8,
       "significant": false
      }
@@ -3891,9 +3891,9 @@
      "overAskShare": 16,
      "medianDom": 20,
      "price": {
-      "pct": 2.8,
-      "lo": 0.4,
-      "hi": 5.3,
+      "pct": 2.9,
+      "lo": 0.9,
+      "hi": 5.5,
       "significant": true
      }
     },
@@ -3904,9 +3904,9 @@
      "overAskShare": 16,
      "medianDom": 20,
      "price": {
-      "pct": 1.7,
-      "lo": -0.4,
-      "hi": 4,
+      "pct": 1.9,
+      "lo": -0.1,
+      "hi": 4.3,
       "significant": false
      }
     },
@@ -3918,7 +3918,7 @@
      "medianDom": 19,
      "price": {
       "pct": 3.6,
-      "lo": 1.5,
+      "lo": 1.4,
       "hi": 6.1,
       "significant": true
      }
@@ -3930,9 +3930,9 @@
      "overAskShare": 12,
      "medianDom": 25,
      "price": {
-      "pct": 3.2,
-      "lo": 1,
-      "hi": 5.7,
+      "pct": 3.3,
+      "lo": 0.8,
+      "hi": 5.9,
       "significant": true
      }
     },
@@ -3943,9 +3943,9 @@
      "overAskShare": 10,
      "medianDom": 27,
      "price": {
-      "pct": -0.2,
-      "lo": -3.1,
-      "hi": 2.2,
+      "pct": 0,
+      "lo": -2.7,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -3956,9 +3956,9 @@
      "overAskShare": 9,
      "medianDom": 28,
      "price": {
-      "pct": -0.1,
-      "lo": -2.1,
-      "hi": 2.1,
+      "pct": -0.3,
+      "lo": -2.7,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -3969,22 +3969,22 @@
      "overAskShare": 10,
      "medianDom": 25,
      "price": {
-      "pct": -1.3,
-      "lo": -4,
+      "pct": -1.6,
+      "lo": -4.4,
       "hi": 0.9,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 159,
-     "saleToAsk": 97.7,
-     "overAskShare": 13,
-     "medianDom": 28,
+     "sales": 166,
+     "saleToAsk": 97.1,
+     "overAskShare": 9,
+     "medianDom": 30,
      "price": {
       "pct": -0.3,
-      "lo": -4,
-      "hi": 3.5,
+      "lo": -3.9,
+      "hi": 2.8,
       "significant": false
      }
     },
@@ -3995,9 +3995,9 @@
      "overAskShare": 7,
      "medianDom": 30,
      "price": {
-      "pct": -2.1,
-      "lo": -5.3,
-      "hi": 2.1,
+      "pct": -2.4,
+      "lo": -5.8,
+      "hi": 1.4,
       "significant": false
      }
     }
@@ -4005,32 +4005,32 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 444,
-     "overAskShare": 13,
+     "sales": 443,
+     "overAskShare": 12,
      "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 415,
+     "sales": 423,
      "overAskShare": 13,
      "medianDom": 24
     },
     {
      "day": 3,
-     "sales": 452,
+     "sales": 441,
      "overAskShare": 13,
-     "medianDom": 25
+     "medianDom": 24
     },
     {
      "day": 4,
-     "sales": 576,
-     "overAskShare": 15,
+     "sales": 582,
+     "overAskShare": 14,
      "medianDom": 22
     },
     {
      "day": 5,
-     "sales": 452,
-     "overAskShare": 12,
+     "sales": 454,
+     "overAskShare": 11,
      "medianDom": 24
     }
    ]
@@ -4048,8 +4048,8 @@
      "medianDom": 51,
      "price": {
       "pct": -2.2,
-      "lo": -5.7,
-      "hi": 1,
+      "lo": -5.9,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -4060,9 +4060,9 @@
      "overAskShare": 7,
      "medianDom": 23,
      "price": {
-      "pct": 0.7,
-      "lo": -2,
-      "hi": 3.6,
+      "pct": 0.3,
+      "lo": -2.6,
+      "hi": 3,
       "significant": false
      }
     },
@@ -4073,9 +4073,9 @@
      "overAskShare": 10,
      "medianDom": 26,
      "price": {
-      "pct": 1,
-      "lo": -1.5,
-      "hi": 3.6,
+      "pct": 0.7,
+      "lo": -2.2,
+      "hi": 2.8,
       "significant": false
      }
     },
@@ -4087,8 +4087,8 @@
      "medianDom": 23,
      "price": {
       "pct": -0.7,
-      "lo": -2.5,
-      "hi": 1.1,
+      "lo": -3,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -4099,10 +4099,10 @@
      "overAskShare": 17,
      "medianDom": 22,
      "price": {
-      "pct": 3.2,
-      "lo": 0.1,
+      "pct": 3.3,
+      "lo": -0.5,
       "hi": 6.4,
-      "significant": true
+      "significant": false
      }
     },
     {
@@ -4112,9 +4112,9 @@
      "overAskShare": 14,
      "medianDom": 21,
      "price": {
-      "pct": 1.8,
-      "lo": 0,
-      "hi": 4.2,
+      "pct": 1.9,
+      "lo": -0.1,
+      "hi": 4.3,
       "significant": false
      }
     },
@@ -4125,9 +4125,9 @@
      "overAskShare": 11,
      "medianDom": 28,
      "price": {
-      "pct": 2,
-      "lo": -1.1,
-      "hi": 5.1,
+      "pct": 1.7,
+      "lo": -1.4,
+      "hi": 4.6,
       "significant": false
      }
     },
@@ -4139,8 +4139,8 @@
      "medianDom": 29,
      "price": {
       "pct": 1.6,
-      "lo": -1,
-      "hi": 4.4,
+      "lo": -1.1,
+      "hi": 4.5,
       "significant": false
      }
     },
@@ -4152,7 +4152,7 @@
      "medianDom": 27,
      "price": {
       "pct": 0.7,
-      "lo": -2.3,
+      "lo": -1.8,
       "hi": 3.5,
       "significant": false
      }
@@ -4164,23 +4164,23 @@
      "overAskShare": 5,
      "medianDom": 30,
      "price": {
-      "pct": -1.3,
-      "lo": -4.5,
-      "hi": 1.8,
+      "pct": -1.5,
+      "lo": -4.7,
+      "hi": 1.6,
       "significant": false
      }
     },
     {
      "month": 11,
      "sales": 199,
-     "saleToAsk": 97,
-     "overAskShare": 9,
-     "medianDom": 26,
+     "saleToAsk": 96.1,
+     "overAskShare": 7,
+     "medianDom": 31,
      "price": {
-      "pct": -3.8,
-      "lo": -6.8,
-      "hi": -0.8,
-      "significant": true
+      "pct": -2.8,
+      "lo": -5.7,
+      "hi": 0.2,
+      "significant": false
      }
     },
     {
@@ -4191,8 +4191,8 @@
      "medianDom": 35,
      "price": {
       "pct": -2.7,
-      "lo": -6.1,
-      "hi": 0.5,
+      "lo": -5.5,
+      "hi": 1,
       "significant": false
      }
     }
@@ -4200,40 +4200,46 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 400,
+     "sales": 402,
      "overAskShare": 10,
      "medianDom": 28
     },
     {
      "day": 2,
-     "sales": 444,
+     "sales": 436,
      "overAskShare": 7,
      "medianDom": 28
     },
     {
      "day": 3,
-     "sales": 492,
+     "sales": 491,
      "overAskShare": 9,
      "medianDom": 26
     },
     {
      "day": 4,
-     "sales": 541,
-     "overAskShare": 12,
+     "sales": 548,
+     "overAskShare": 11,
      "medianDom": 27
     },
     {
      "day": 5,
-     "sales": 454,
+     "sales": 451,
      "overAskShare": 10,
      "medianDom": 26
+    },
+    {
+     "day": 6,
+     "sales": 100,
+     "overAskShare": 7,
+     "medianDom": 25
     }
    ]
   },
   {
    "city": "Cambridge",
    "slug": "cambridge",
-   "sales": 1937,
+   "sales": 1936,
    "months": [
     {
      "month": 1,
@@ -4242,9 +4248,9 @@
      "overAskShare": 36,
      "medianDom": 21,
      "price": {
-      "pct": 1.7,
-      "lo": -1.5,
-      "hi": 5.3,
+      "pct": 2.3,
+      "lo": -0.5,
+      "hi": 6.4,
       "significant": false
      }
     },
@@ -4255,9 +4261,9 @@
      "overAskShare": 31,
      "medianDom": 16,
      "price": {
-      "pct": -0.2,
-      "lo": -3.1,
-      "hi": 2.7,
+      "pct": 0.1,
+      "lo": -3,
+      "hi": 2.6,
       "significant": false
      }
     },
@@ -4268,9 +4274,9 @@
      "overAskShare": 42,
      "medianDom": 17,
      "price": {
-      "pct": 0.5,
-      "lo": -1.7,
-      "hi": 3.1,
+      "pct": 0.9,
+      "lo": -2.4,
+      "hi": 3.8,
       "significant": false
      }
     },
@@ -4281,9 +4287,9 @@
      "overAskShare": 39,
      "medianDom": 15,
      "price": {
-      "pct": 0.3,
+      "pct": 0.4,
       "lo": -1.5,
-      "hi": 2.3,
+      "hi": 2.7,
       "significant": false
      }
     },
@@ -4295,7 +4301,7 @@
      "medianDom": 17,
      "price": {
       "pct": -0.1,
-      "lo": -2.5,
+      "lo": -1.9,
       "hi": 1.9,
       "significant": false
      }
@@ -4307,9 +4313,9 @@
      "overAskShare": 34,
      "medianDom": 18,
      "price": {
-      "pct": 0.8,
+      "pct": 0.7,
       "lo": -1.3,
-      "hi": 3.4,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -4320,9 +4326,9 @@
      "overAskShare": 39,
      "medianDom": 19,
      "price": {
-      "pct": -0.8,
-      "lo": -2.7,
-      "hi": 1,
+      "pct": -0.7,
+      "lo": -2.5,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -4334,8 +4340,8 @@
      "medianDom": 23,
      "price": {
       "pct": 0.2,
-      "lo": -2.5,
-      "hi": 3,
+      "lo": -2.1,
+      "hi": 2.7,
       "significant": false
      }
     },
@@ -4346,9 +4352,9 @@
      "overAskShare": 33,
      "medianDom": 21,
      "price": {
-      "pct": 0.7,
-      "lo": -2.5,
-      "hi": 4.2,
+      "pct": 0.8,
+      "lo": -2.7,
+      "hi": 4.7,
       "significant": false
      }
     },
@@ -4359,22 +4365,22 @@
      "overAskShare": 30,
      "medianDom": 21,
      "price": {
-      "pct": -0.4,
-      "lo": -3.1,
+      "pct": -0.3,
+      "lo": -2.7,
       "hi": 2.8,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 142,
-     "saleToAsk": 99.3,
-     "overAskShare": 38,
-     "medianDom": 18,
+     "sales": 141,
+     "saleToAsk": 98.6,
+     "overAskShare": 30,
+     "medianDom": 22,
      "price": {
-      "pct": -0.5,
-      "lo": -3.6,
-      "hi": 3,
+      "pct": -2.5,
+      "lo": -5,
+      "hi": 0.1,
       "significant": false
      }
     },
@@ -4385,9 +4391,9 @@
      "overAskShare": 26,
      "medianDom": 21,
      "price": {
-      "pct": -2.2,
-      "lo": -5.3,
-      "hi": 0.5,
+      "pct": -1.7,
+      "lo": -4.7,
+      "hi": 1.3,
       "significant": false
      }
     }
@@ -4395,40 +4401,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 323,
+     "sales": 330,
      "overAskShare": 36,
      "medianDom": 18
     },
     {
      "day": 2,
-     "sales": 411,
-     "overAskShare": 39,
+     "sales": 405,
+     "overAskShare": 40,
      "medianDom": 17
     },
     {
      "day": 3,
-     "sales": 378,
-     "overAskShare": 39,
+     "sales": 371,
+     "overAskShare": 37,
      "medianDom": 19
     },
     {
      "day": 4,
-     "sales": 443,
-     "overAskShare": 34,
+     "sales": 442,
+     "overAskShare": 33,
      "medianDom": 20
     },
     {
      "day": 5,
-     "sales": 294,
+     "sales": 297,
      "overAskShare": 31,
-     "medianDom": 20
+     "medianDom": 19
     }
    ]
   },
   {
    "city": "Waterloo",
    "slug": "waterloo",
-   "sales": 1538,
+   "sales": 1539,
    "months": [
     {
      "month": 1,
@@ -4437,8 +4443,8 @@
      "overAskShare": 28,
      "medianDom": 39,
      "price": {
-      "pct": -0.8,
-      "lo": -4.1,
+      "pct": -0.5,
+      "lo": -4.5,
       "hi": 3.3,
       "significant": false
      }
@@ -4450,9 +4456,9 @@
      "overAskShare": 33,
      "medianDom": 22,
      "price": {
-      "pct": -0.2,
-      "lo": -3.5,
-      "hi": 3.5,
+      "pct": -0.3,
+      "lo": -4.4,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -4464,8 +4470,8 @@
      "medianDom": 17,
      "price": {
       "pct": 0.8,
-      "lo": -2.8,
-      "hi": 5,
+      "lo": -3,
+      "hi": 4.8,
       "significant": false
      }
     },
@@ -4478,7 +4484,7 @@
      "price": {
       "pct": 0.9,
       "lo": -2.5,
-      "hi": 4.4,
+      "hi": 4.2,
       "significant": false
      }
     },
@@ -4490,8 +4496,8 @@
      "medianDom": 14,
      "price": {
       "pct": 3,
-      "lo": 0.1,
-      "hi": 6.7,
+      "lo": 0.3,
+      "hi": 6.4,
       "significant": true
      }
     },
@@ -4502,9 +4508,9 @@
      "overAskShare": 37,
      "medianDom": 22,
      "price": {
-      "pct": -1.5,
-      "lo": -3.5,
-      "hi": 0.7,
+      "pct": -1.4,
+      "lo": -3.3,
+      "hi": 0.9,
       "significant": false
      }
     },
@@ -4515,9 +4521,9 @@
      "overAskShare": 32,
      "medianDom": 24,
      "price": {
-      "pct": -1.5,
-      "lo": -3.7,
-      "hi": 0.3,
+      "pct": -1.4,
+      "lo": -3.4,
+      "hi": 0.4,
       "significant": false
      }
     },
@@ -4528,8 +4534,8 @@
      "overAskShare": 29,
      "medianDom": 23,
      "price": {
-      "pct": 0.2,
-      "lo": -2.5,
+      "pct": 0.3,
+      "lo": -2.7,
       "hi": 3.3,
       "significant": false
      }
@@ -4541,21 +4547,21 @@
      "overAskShare": 34,
      "medianDom": 20,
      "price": {
-      "pct": 1.8,
-      "lo": -1,
-      "hi": 4.6,
+      "pct": 1.6,
+      "lo": -1.2,
+      "hi": 3.9,
       "significant": false
      }
     },
     {
      "month": 10,
-     "sales": 136,
+     "sales": 137,
      "saleToAsk": 98.7,
-     "overAskShare": 37,
+     "overAskShare": 36,
      "medianDom": 21,
      "price": {
       "pct": 0.5,
-      "lo": -2.4,
+      "lo": -2.9,
       "hi": 4.3,
       "significant": false
      }
@@ -4563,13 +4569,13 @@
     {
      "month": 11,
      "sales": 109,
-     "saleToAsk": 98.5,
-     "overAskShare": 29,
-     "medianDom": 30,
+     "saleToAsk": 98.1,
+     "overAskShare": 24,
+     "medianDom": 32,
      "price": {
-      "pct": -3.5,
-      "lo": -6.6,
-      "hi": -0.8,
+      "pct": -3.9,
+      "lo": -6.2,
+      "hi": -1.3,
       "significant": true
      }
     },
@@ -4580,9 +4586,9 @@
      "overAskShare": 26,
      "medianDom": 34,
      "price": {
-      "pct": 0.4,
-      "lo": -4.4,
-      "hi": 4,
+      "pct": 0.7,
+      "lo": -3.2,
+      "hi": 4.4,
       "significant": false
      }
     }
@@ -4590,40 +4596,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 270,
+     "sales": 273,
      "overAskShare": 28,
      "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 326,
+     "sales": 325,
      "overAskShare": 35,
      "medianDom": 19
     },
     {
      "day": 3,
-     "sales": 282,
-     "overAskShare": 45,
+     "sales": 288,
+     "overAskShare": 44,
      "medianDom": 19
     },
     {
      "day": 4,
-     "sales": 335,
+     "sales": 323,
      "overAskShare": 37,
-     "medianDom": 20
+     "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 241,
-     "overAskShare": 29,
-     "medianDom": 25
+     "sales": 244,
+     "overAskShare": 28,
+     "medianDom": 26
     }
    ]
   },
   {
    "city": "Peterborough",
    "slug": "peterborough",
-   "sales": 1745,
+   "sales": 1755,
    "months": [
     {
      "month": 1,
@@ -4632,9 +4638,9 @@
      "overAskShare": 5,
      "medianDom": 42,
      "price": {
-      "pct": -1.7,
-      "lo": -4.8,
-      "hi": 1.2,
+      "pct": -2.1,
+      "lo": -6.2,
+      "hi": 1.1,
       "significant": false
      }
     },
@@ -4645,9 +4651,9 @@
      "overAskShare": 24,
      "medianDom": 15,
      "price": {
-      "pct": 2.4,
-      "lo": -0.8,
-      "hi": 5.7,
+      "pct": 2.3,
+      "lo": -0.6,
+      "hi": 5.2,
       "significant": false
      }
     },
@@ -4658,9 +4664,9 @@
      "overAskShare": 20,
      "medianDom": 22,
      "price": {
-      "pct": 2.9,
-      "lo": 0.7,
-      "hi": 5.5,
+      "pct": 3,
+      "lo": 0.9,
+      "hi": 5.3,
       "significant": true
      }
     },
@@ -4671,9 +4677,9 @@
      "overAskShare": 18,
      "medianDom": 16,
      "price": {
-      "pct": 1.6,
-      "lo": -0.8,
-      "hi": 4,
+      "pct": 1.5,
+      "lo": -0.6,
+      "hi": 4.1,
       "significant": false
      }
     },
@@ -4684,10 +4690,10 @@
      "overAskShare": 21,
      "medianDom": 17,
      "price": {
-      "pct": 3,
-      "lo": 0.3,
-      "hi": 5.4,
-      "significant": true
+      "pct": 2.7,
+      "lo": -0.1,
+      "hi": 5.3,
+      "significant": false
      }
     },
     {
@@ -4698,8 +4704,8 @@
      "medianDom": 21,
      "price": {
       "pct": 3.9,
-      "lo": 1,
-      "hi": 7.1,
+      "lo": 0.9,
+      "hi": 7.2,
       "significant": true
      }
     },
@@ -4710,9 +4716,9 @@
      "overAskShare": 14,
      "medianDom": 20,
      "price": {
-      "pct": 3.3,
-      "lo": 0.3,
-      "hi": 6.3,
+      "pct": 3.2,
+      "lo": 0.2,
+      "hi": 6.1,
       "significant": true
      }
     },
@@ -4724,8 +4730,8 @@
      "medianDom": 21,
      "price": {
       "pct": 1.5,
-      "lo": -1.8,
-      "hi": 4.8,
+      "lo": -1.5,
+      "hi": 4.7,
       "significant": false
      }
     },
@@ -4736,9 +4742,9 @@
      "overAskShare": 9,
      "medianDom": 26,
      "price": {
-      "pct": -2,
-      "lo": -6,
-      "hi": 2,
+      "pct": -1.8,
+      "lo": -5.5,
+      "hi": 1.1,
       "significant": false
      }
     },
@@ -4749,22 +4755,22 @@
      "overAskShare": 8,
      "medianDom": 25,
      "price": {
-      "pct": -3.3,
-      "lo": -6.3,
-      "hi": -0.2,
+      "pct": -3.2,
+      "lo": -5.9,
+      "hi": 0,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 125,
-     "saleToAsk": 96.8,
-     "overAskShare": 13,
-     "medianDom": 23,
+     "sales": 135,
+     "saleToAsk": 96.4,
+     "overAskShare": 8,
+     "medianDom": 28,
      "price": {
-      "pct": -5.6,
-      "lo": -9.9,
-      "hi": -2.1,
+      "pct": -4.9,
+      "lo": -9,
+      "hi": -1.6,
       "significant": true
      }
     },
@@ -4775,9 +4781,9 @@
      "overAskShare": 6,
      "medianDom": 29,
      "price": {
-      "pct": -5.2,
-      "lo": -8.6,
-      "hi": -1.3,
+      "pct": -5.4,
+      "lo": -8.8,
+      "hi": -1.8,
       "significant": true
      }
     }
@@ -4785,31 +4791,31 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 313,
+     "sales": 319,
      "overAskShare": 12,
      "medianDom": 23
     },
     {
      "day": 2,
-     "sales": 321,
+     "sales": 320,
      "overAskShare": 15,
      "medianDom": 20
     },
     {
      "day": 3,
-     "sales": 337,
-     "overAskShare": 14,
-     "medianDom": 21
+     "sales": 339,
+     "overAskShare": 13,
+     "medianDom": 22
     },
     {
      "day": 4,
-     "sales": 411,
+     "sales": 408,
      "overAskShare": 18,
      "medianDom": 21
     },
     {
      "day": 5,
-     "sales": 294,
+     "sales": 301,
      "overAskShare": 12,
      "medianDom": 21
     }
@@ -4818,7 +4824,7 @@
   {
    "city": "Niagara Falls",
    "slug": "niagara-falls",
-   "sales": 1680,
+   "sales": 1691,
    "months": [
     {
      "month": 1,
@@ -4827,9 +4833,9 @@
      "overAskShare": 6,
      "medianDom": 43,
      "price": {
-      "pct": 0.6,
-      "lo": -2.5,
-      "hi": 4.3,
+      "pct": 0.9,
+      "lo": -2.7,
+      "hi": 4.2,
       "significant": false
      }
     },
@@ -4840,9 +4846,9 @@
      "overAskShare": 11,
      "medianDom": 29,
      "price": {
-      "pct": 1.1,
-      "lo": -3.2,
-      "hi": 5.7,
+      "pct": 1.3,
+      "lo": -2.6,
+      "hi": 5.5,
       "significant": false
      }
     },
@@ -4853,9 +4859,9 @@
      "overAskShare": 9,
      "medianDom": 25,
      "price": {
-      "pct": -2.3,
-      "lo": -5.1,
-      "hi": 0.2,
+      "pct": -1.8,
+      "lo": -4.7,
+      "hi": 0.8,
       "significant": false
      }
     },
@@ -4866,9 +4872,9 @@
      "overAskShare": 7,
      "medianDom": 30,
      "price": {
-      "pct": -0.6,
-      "lo": -3.7,
-      "hi": 2.1,
+      "pct": -0.4,
+      "lo": -3.3,
+      "hi": 2.6,
       "significant": false
      }
     },
@@ -4880,8 +4886,8 @@
      "medianDom": 26,
      "price": {
       "pct": 3.3,
-      "lo": -1,
-      "hi": 7.9,
+      "lo": -0.6,
+      "hi": 7.2,
       "significant": false
      }
     },
@@ -4894,7 +4900,7 @@
      "price": {
       "pct": 1.3,
       "lo": -1.6,
-      "hi": 4,
+      "hi": 4.1,
       "significant": false
      }
     },
@@ -4905,9 +4911,9 @@
      "overAskShare": 12,
      "medianDom": 25,
      "price": {
-      "pct": -0.2,
-      "lo": -3.1,
-      "hi": 2.5,
+      "pct": 0.1,
+      "lo": -2.8,
+      "hi": 2.8,
       "significant": false
      }
     },
@@ -4918,8 +4924,8 @@
      "overAskShare": 15,
      "medianDom": 35,
      "price": {
-      "pct": 1.1,
-      "lo": -2,
+      "pct": 1.5,
+      "lo": -1,
       "hi": 4.3,
       "significant": false
      }
@@ -4931,9 +4937,9 @@
      "overAskShare": 7,
      "medianDom": 29,
      "price": {
-      "pct": 1.6,
-      "lo": -1.2,
-      "hi": 4.3,
+      "pct": 2,
+      "lo": -0.5,
+      "hi": 4.6,
       "significant": false
      }
     },
@@ -4944,23 +4950,23 @@
      "overAskShare": 4,
      "medianDom": 31,
      "price": {
-      "pct": 0.8,
-      "lo": -2.5,
-      "hi": 4.1,
+      "pct": 1.5,
+      "lo": -1.6,
+      "hi": 4.3,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 124,
-     "saleToAsk": 96.6,
-     "overAskShare": 6,
-     "medianDom": 34,
+     "sales": 135,
+     "saleToAsk": 96.2,
+     "overAskShare": 5,
+     "medianDom": 32,
      "price": {
-      "pct": -3.9,
-      "lo": -6.7,
-      "hi": 0,
-      "significant": false
+      "pct": -7.4,
+      "lo": -11.6,
+      "hi": -3.5,
+      "significant": true
      }
     },
     {
@@ -4970,9 +4976,9 @@
      "overAskShare": 4,
      "medianDom": 39,
      "price": {
-      "pct": -2.6,
-      "lo": -7.3,
-      "hi": 1.5,
+      "pct": -2.2,
+      "lo": -7.4,
+      "hi": 2.6,
       "significant": false
      }
     }
@@ -4980,40 +4986,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 326,
+     "sales": 324,
      "overAskShare": 9,
      "medianDom": 31
     },
     {
      "day": 2,
      "sales": 317,
-     "overAskShare": 8,
-     "medianDom": 30
+     "overAskShare": 9,
+     "medianDom": 29
     },
     {
      "day": 3,
      "sales": 293,
-     "overAskShare": 10,
-     "medianDom": 31
-    },
-    {
-     "day": 4,
-     "sales": 349,
      "overAskShare": 9,
      "medianDom": 30
     },
     {
+     "day": 4,
+     "sales": 356,
+     "overAskShare": 9,
+     "medianDom": 31
+    },
+    {
      "day": 5,
-     "sales": 259,
-     "overAskShare": 12,
-     "medianDom": 29
+     "sales": 264,
+     "overAskShare": 11,
+     "medianDom": 31
     }
    ]
   },
   {
    "city": "Brantford",
    "slug": "brantford",
-   "sales": 1363,
+   "sales": 1352,
    "months": [
     {
      "month": 1,
@@ -5022,8 +5028,8 @@
      "overAskShare": 11,
      "medianDom": 39,
      "price": {
-      "pct": -3.5,
-      "lo": -7.5,
+      "pct": -3.7,
+      "lo": -7.7,
       "hi": 0.3,
       "significant": false
      }
@@ -5035,9 +5041,9 @@
      "overAskShare": 20,
      "medianDom": 16,
      "price": {
-      "pct": 0.1,
-      "lo": -3.3,
-      "hi": 2.6,
+      "pct": -0.3,
+      "lo": -3.6,
+      "hi": 2.7,
       "significant": false
      }
     },
@@ -5048,9 +5054,9 @@
      "overAskShare": 26,
      "medianDom": 17,
      "price": {
-      "pct": -0.5,
-      "lo": -3.1,
-      "hi": 2.5,
+      "pct": -0.2,
+      "lo": -2.7,
+      "hi": 2.3,
       "significant": false
      }
     },
@@ -5061,8 +5067,8 @@
      "overAskShare": 18,
      "medianDom": 20,
      "price": {
-      "pct": 5.1,
-      "lo": 1.1,
+      "pct": 4.9,
+      "lo": 0.8,
       "hi": 8.9,
       "significant": true
      }
@@ -5074,9 +5080,9 @@
      "overAskShare": 23,
      "medianDom": 19,
      "price": {
-      "pct": 2.4,
-      "lo": -0.5,
-      "hi": 5.4,
+      "pct": 2,
+      "lo": -1,
+      "hi": 4.5,
       "significant": false
      }
     },
@@ -5087,9 +5093,9 @@
      "overAskShare": 19,
      "medianDom": 23,
      "price": {
-      "pct": 1.5,
-      "lo": -2.3,
-      "hi": 5.5,
+      "pct": 1.9,
+      "lo": -2.1,
+      "hi": 5.6,
       "significant": false
      }
     },
@@ -5100,9 +5106,9 @@
      "overAskShare": 13,
      "medianDom": 26,
      "price": {
-      "pct": 2.1,
-      "lo": -1.6,
-      "hi": 7,
+      "pct": 2,
+      "lo": -1.8,
+      "hi": 6.1,
       "significant": false
      }
     },
@@ -5113,9 +5119,9 @@
      "overAskShare": 11,
      "medianDom": 32,
      "price": {
-      "pct": 1.2,
-      "lo": -2.3,
-      "hi": 5.7,
+      "pct": 0.9,
+      "lo": -3,
+      "hi": 5.5,
       "significant": false
      }
     },
@@ -5126,9 +5132,9 @@
      "overAskShare": 20,
      "medianDom": 33,
      "price": {
-      "pct": -0.3,
-      "lo": -3.4,
-      "hi": 2.7,
+      "pct": 0.1,
+      "lo": -2.9,
+      "hi": 3.5,
       "significant": false
      }
     },
@@ -5139,22 +5145,22 @@
      "overAskShare": 15,
      "medianDom": 24,
      "price": {
-      "pct": -2.5,
-      "lo": -5.1,
+      "pct": -2.6,
+      "lo": -5.2,
       "hi": 0.6,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 98,
-     "saleToAsk": 97.4,
-     "overAskShare": 20,
-     "medianDom": 29,
+     "sales": 87,
+     "saleToAsk": 97.1,
+     "overAskShare": 13,
+     "medianDom": 22,
      "price": {
-      "pct": -1,
-      "lo": -6.3,
-      "hi": 3.4,
+      "pct": -0.6,
+      "lo": -6.4,
+      "hi": 4.8,
       "significant": false
      }
     },
@@ -5165,50 +5171,50 @@
      "overAskShare": 16,
      "medianDom": 30,
      "price": {
-      "pct": -4.2,
-      "lo": -7.6,
-      "hi": -0.1,
-      "significant": true
+      "pct": -4,
+      "lo": -7.8,
+      "hi": 0.4,
+      "significant": false
      }
     }
    ],
    "weekdays": [
     {
      "day": 1,
-     "sales": 251,
+     "sales": 248,
      "overAskShare": 17,
      "medianDom": 22
     },
     {
      "day": 2,
-     "sales": 251,
+     "sales": 250,
      "overAskShare": 18,
      "medianDom": 28
     },
     {
      "day": 3,
-     "sales": 285,
-     "overAskShare": 16,
+     "sales": 278,
+     "overAskShare": 15,
      "medianDom": 21
     },
     {
      "day": 4,
-     "sales": 253,
-     "overAskShare": 20,
+     "sales": 257,
+     "overAskShare": 19,
      "medianDom": 27
     },
     {
      "day": 5,
-     "sales": 246,
+     "sales": 242,
      "overAskShare": 18,
-     "medianDom": 26
+     "medianDom": 25
     }
    ]
   },
   {
    "city": "Clarington",
    "slug": "clarington",
-   "sales": 2313,
+   "sales": 2314,
    "months": [
     {
      "month": 1,
@@ -5217,9 +5223,9 @@
      "overAskShare": 20,
      "medianDom": 28,
      "price": {
-      "pct": -0.2,
-      "lo": -3.2,
-      "hi": 2.3,
+      "pct": -0.6,
+      "lo": -3.7,
+      "hi": 2.5,
       "significant": false
      }
     },
@@ -5230,9 +5236,9 @@
      "overAskShare": 42,
      "medianDom": 12,
      "price": {
-      "pct": 3,
-      "lo": -0.4,
-      "hi": 6.3,
+      "pct": 1.8,
+      "lo": -1.2,
+      "hi": 5.6,
       "significant": false
      }
     },
@@ -5243,9 +5249,9 @@
      "overAskShare": 38,
      "medianDom": 13,
      "price": {
-      "pct": 1.5,
-      "lo": -1.8,
-      "hi": 4.2,
+      "pct": 2,
+      "lo": -1,
+      "hi": 4.8,
       "significant": false
      }
     },
@@ -5256,9 +5262,9 @@
      "overAskShare": 36,
      "medianDom": 11,
      "price": {
-      "pct": 2,
-      "lo": 0.4,
-      "hi": 3.9,
+      "pct": 2.1,
+      "lo": 0.6,
+      "hi": 4.2,
       "significant": true
      }
     },
@@ -5269,9 +5275,9 @@
      "overAskShare": 29,
      "medianDom": 13,
      "price": {
-      "pct": 3,
-      "lo": 1.2,
-      "hi": 4.6,
+      "pct": 3.2,
+      "lo": 1.7,
+      "hi": 4.8,
       "significant": true
      }
     },
@@ -5282,8 +5288,8 @@
      "overAskShare": 26,
      "medianDom": 13,
      "price": {
-      "pct": 1.5,
-      "lo": -0.2,
+      "pct": 1.6,
+      "lo": -0.3,
       "hi": 3.7,
       "significant": false
      }
@@ -5295,9 +5301,9 @@
      "overAskShare": 24,
      "medianDom": 17,
      "price": {
-      "pct": -0.5,
-      "lo": -2.2,
-      "hi": 1.1,
+      "pct": -0.3,
+      "lo": -2.3,
+      "hi": 1.3,
       "significant": false
      }
     },
@@ -5308,9 +5314,9 @@
      "overAskShare": 21,
      "medianDom": 18,
      "price": {
-      "pct": -1.3,
-      "lo": -2.9,
-      "hi": 0.2,
+      "pct": -1.1,
+      "lo": -2.6,
+      "hi": 0.7,
       "significant": false
      }
     },
@@ -5321,9 +5327,9 @@
      "overAskShare": 27,
      "medianDom": 15,
      "price": {
-      "pct": -0.7,
-      "lo": -2.8,
-      "hi": 1.9,
+      "pct": -0.5,
+      "lo": -2.5,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -5334,22 +5340,22 @@
      "overAskShare": 17,
      "medianDom": 20,
      "price": {
-      "pct": -3.7,
-      "lo": -5.9,
-      "hi": -1.5,
+      "pct": -3.4,
+      "lo": -5.8,
+      "hi": -0.6,
       "significant": true
      }
     },
     {
      "month": 11,
-     "sales": 177,
-     "saleToAsk": 98.5,
-     "overAskShare": 32,
-     "medianDom": 14,
+     "sales": 178,
+     "saleToAsk": 97.9,
+     "overAskShare": 17,
+     "medianDom": 20,
      "price": {
-      "pct": -3.5,
-      "lo": -5.4,
-      "hi": -1.2,
+      "pct": -4,
+      "lo": -5.9,
+      "hi": -1.8,
       "significant": true
      }
     },
@@ -5360,9 +5366,9 @@
      "overAskShare": 21,
      "medianDom": 25,
      "price": {
-      "pct": -0.9,
-      "lo": -4.1,
-      "hi": 2.6,
+      "pct": -0.6,
+      "lo": -4.2,
+      "hi": 3.3,
       "significant": false
      }
     }
@@ -5370,40 +5376,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 289,
-     "overAskShare": 25,
+     "sales": 292,
+     "overAskShare": 24,
      "medianDom": 18
     },
     {
      "day": 2,
-     "sales": 391,
-     "overAskShare": 28,
-     "medianDom": 14
+     "sales": 389,
+     "overAskShare": 26,
+     "medianDom": 15
     },
     {
      "day": 3,
-     "sales": 538,
-     "overAskShare": 28,
+     "sales": 530,
+     "overAskShare": 26,
      "medianDom": 15
     },
     {
      "day": 4,
-     "sales": 619,
-     "overAskShare": 31,
+     "sales": 628,
+     "overAskShare": 29,
      "medianDom": 14
     },
     {
      "day": 5,
-     "sales": 383,
+     "sales": 384,
      "overAskShare": 24,
-     "medianDom": 15
+     "medianDom": 16
     }
    ]
   },
   {
    "city": "Kawartha Lakes",
    "slug": "kawartha-lakes",
-   "sales": 1861,
+   "sales": 1852,
    "months": [
     {
      "month": 1,
@@ -5412,9 +5418,9 @@
      "overAskShare": 9,
      "medianDom": 59,
      "price": {
-      "pct": -0.8,
-      "lo": -5.3,
-      "hi": 3.3,
+      "pct": 0,
+      "lo": -4.6,
+      "hi": 5,
       "significant": false
      }
     },
@@ -5425,9 +5431,9 @@
      "overAskShare": 11,
      "medianDom": 41,
      "price": {
-      "pct": 1.1,
-      "lo": -6.4,
-      "hi": 10.2,
+      "pct": 1.3,
+      "lo": -5.9,
+      "hi": 10.1,
       "significant": false
      }
     },
@@ -5438,9 +5444,9 @@
      "overAskShare": 10,
      "medianDom": 27,
      "price": {
-      "pct": 1.9,
-      "lo": -3,
-      "hi": 7.8,
+      "pct": 1,
+      "lo": -4.6,
+      "hi": 6.9,
       "significant": false
      }
     },
@@ -5451,8 +5457,8 @@
      "overAskShare": 11,
      "medianDom": 25,
      "price": {
-      "pct": 0,
-      "lo": -4.9,
+      "pct": 0.2,
+      "lo": -4.4,
       "hi": 4.4,
       "significant": false
      }
@@ -5464,9 +5470,9 @@
      "overAskShare": 15,
      "medianDom": 21,
      "price": {
-      "pct": 7.1,
-      "lo": 2.3,
-      "hi": 12,
+      "pct": 5.9,
+      "lo": 1.3,
+      "hi": 10.3,
       "significant": true
      }
     },
@@ -5477,9 +5483,9 @@
      "overAskShare": 14,
      "medianDom": 24,
      "price": {
-      "pct": 3.5,
-      "lo": -1.5,
-      "hi": 8,
+      "pct": 3.7,
+      "lo": -1.1,
+      "hi": 8.3,
       "significant": false
      }
     },
@@ -5491,8 +5497,8 @@
      "medianDom": 32,
      "price": {
       "pct": -0.1,
-      "lo": -4.2,
-      "hi": 3.3,
+      "lo": -3.8,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -5503,9 +5509,9 @@
      "overAskShare": 10,
      "medianDom": 35,
      "price": {
-      "pct": -1.5,
-      "lo": -6,
-      "hi": 3.2,
+      "pct": -2,
+      "lo": -6.1,
+      "hi": 3.1,
       "significant": false
      }
     },
@@ -5516,9 +5522,9 @@
      "overAskShare": 9,
      "medianDom": 37,
      "price": {
-      "pct": 3.4,
-      "lo": -0.4,
-      "hi": 7.6,
+      "pct": 2.7,
+      "lo": -0.8,
+      "hi": 7.2,
       "significant": false
      }
     },
@@ -5529,23 +5535,23 @@
      "overAskShare": 5,
      "medianDom": 36,
      "price": {
-      "pct": -2.7,
-      "lo": -8.2,
-      "hi": 3.5,
+      "pct": -3.4,
+      "lo": -8.6,
+      "hi": 1.5,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 154,
-     "saleToAsk": 97.1,
-     "overAskShare": 15,
-     "medianDom": 40,
+     "sales": 145,
+     "saleToAsk": 96.1,
+     "overAskShare": 14,
+     "medianDom": 41,
      "price": {
-      "pct": -7.1,
-      "lo": -12.8,
-      "hi": -0.6,
-      "significant": true
+      "pct": -3.9,
+      "lo": -10.3,
+      "hi": 2.8,
+      "significant": false
      }
     },
     {
@@ -5555,9 +5561,9 @@
      "overAskShare": 9,
      "medianDom": 36,
      "price": {
-      "pct": -3.9,
-      "lo": -8.9,
-      "hi": 1.6,
+      "pct": -4.9,
+      "lo": -9.9,
+      "hi": 0.1,
       "significant": false
      }
     }
@@ -5565,40 +5571,40 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 343,
-     "overAskShare": 12,
+     "sales": 348,
+     "overAskShare": 13,
      "medianDom": 31
     },
     {
      "day": 2,
-     "sales": 324,
+     "sales": 335,
      "overAskShare": 10,
-     "medianDom": 29
+     "medianDom": 30
     },
     {
      "day": 3,
-     "sales": 349,
+     "sales": 341,
      "overAskShare": 9,
-     "medianDom": 33
+     "medianDom": 31
     },
     {
      "day": 4,
-     "sales": 431,
-     "overAskShare": 11,
-     "medianDom": 33
+     "sales": 425,
+     "overAskShare": 10,
+     "medianDom": 32
     },
     {
      "day": 5,
-     "sales": 326,
-     "overAskShare": 11,
-     "medianDom": 33
+     "sales": 318,
+     "overAskShare": 10,
+     "medianDom": 35
     }
    ]
   },
   {
    "city": "Newmarket",
    "slug": "newmarket",
-   "sales": 1324,
+   "sales": 1322,
    "months": [
     {
      "month": 1,
@@ -5607,9 +5613,9 @@
      "overAskShare": 24,
      "medianDom": 19,
      "price": {
-      "pct": -0.5,
+      "pct": -0.3,
       "lo": -3.3,
-      "hi": 1.7,
+      "hi": 2.8,
       "significant": false
      }
     },
@@ -5620,9 +5626,9 @@
      "overAskShare": 30,
      "medianDom": 22,
      "price": {
-      "pct": 2.2,
-      "lo": -0.7,
-      "hi": 5.2,
+      "pct": 2.5,
+      "lo": -0.8,
+      "hi": 6.1,
       "significant": false
      }
     },
@@ -5633,9 +5639,9 @@
      "overAskShare": 16,
      "medianDom": 16,
      "price": {
-      "pct": -1.5,
-      "lo": -4,
-      "hi": 0.9,
+      "pct": -1.4,
+      "lo": -3.7,
+      "hi": 1,
       "significant": false
      }
     },
@@ -5647,8 +5653,8 @@
      "medianDom": 17,
      "price": {
       "pct": 1.8,
-      "lo": -0.4,
-      "hi": 4.4,
+      "lo": -0.3,
+      "hi": 3.9,
       "significant": false
      }
     },
@@ -5659,9 +5665,9 @@
      "overAskShare": 16,
      "medianDom": 19,
      "price": {
-      "pct": 0.4,
-      "lo": -1.3,
-      "hi": 1.8,
+      "pct": 0.5,
+      "lo": -0.8,
+      "hi": 2,
       "significant": false
      }
     },
@@ -5672,9 +5678,9 @@
      "overAskShare": 18,
      "medianDom": 16,
      "price": {
-      "pct": 1.1,
-      "lo": -1.4,
-      "hi": 3.9,
+      "pct": 1.2,
+      "lo": -1.2,
+      "hi": 4.2,
       "significant": false
      }
     },
@@ -5685,9 +5691,9 @@
      "overAskShare": 15,
      "medianDom": 22,
      "price": {
-      "pct": -1.2,
-      "lo": -4.7,
-      "hi": 1.7,
+      "pct": -0.7,
+      "lo": -4.2,
+      "hi": 2.2,
       "significant": false
      }
     },
@@ -5698,9 +5704,9 @@
      "overAskShare": 18,
      "medianDom": 27,
      "price": {
-      "pct": 1.5,
-      "lo": -0.8,
-      "hi": 3.9,
+      "pct": 1.7,
+      "lo": -0.5,
+      "hi": 4.1,
       "significant": false
      }
     },
@@ -5712,8 +5718,8 @@
      "medianDom": 25,
      "price": {
       "pct": 0.4,
-      "lo": -1.4,
-      "hi": 2.6,
+      "lo": -1.5,
+      "hi": 2.4,
       "significant": false
      }
     },
@@ -5724,22 +5730,22 @@
      "overAskShare": 14,
      "medianDom": 19,
      "price": {
-      "pct": -1.6,
-      "lo": -4,
-      "hi": 1.1,
+      "pct": -1.4,
+      "lo": -3.7,
+      "hi": 1,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 107,
-     "saleToAsk": 97.2,
-     "overAskShare": 18,
+     "sales": 105,
+     "saleToAsk": 96.7,
+     "overAskShare": 11,
      "medianDom": 24,
      "price": {
-      "pct": -0.8,
-      "lo": -3.5,
-      "hi": 2.6,
+      "pct": -1.4,
+      "lo": -4.8,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -5750,50 +5756,50 @@
      "overAskShare": 23,
      "medianDom": 36,
      "price": {
-      "pct": -1.7,
-      "lo": -4.6,
-      "hi": 1.3,
-      "significant": false
+      "pct": -2.7,
+      "lo": -5,
+      "hi": -0.3,
+      "significant": true
      }
     }
    ],
    "weekdays": [
     {
      "day": 1,
-     "sales": 231,
-     "overAskShare": 17,
+     "sales": 229,
+     "overAskShare": 16,
      "medianDom": 21
     },
     {
      "day": 2,
-     "sales": 217,
+     "sales": 215,
      "overAskShare": 18,
      "medianDom": 22
     },
     {
      "day": 3,
-     "sales": 254,
+     "sales": 262,
      "overAskShare": 18,
      "medianDom": 20
     },
     {
      "day": 4,
-     "sales": 334,
+     "sales": 327,
      "overAskShare": 16,
      "medianDom": 20
     },
     {
      "day": 5,
-     "sales": 202,
-     "overAskShare": 18,
-     "medianDom": 20
+     "sales": 203,
+     "overAskShare": 17,
+     "medianDom": 21
     }
    ]
   },
   {
    "city": "Caledon",
    "slug": "caledon",
-   "sales": 1148,
+   "sales": 1149,
    "months": [
     {
      "month": 1,
@@ -5802,9 +5808,9 @@
      "overAskShare": 5,
      "medianDom": 37,
      "price": {
-      "pct": -1.9,
-      "lo": -6.8,
-      "hi": 2.3,
+      "pct": -1.1,
+      "lo": -5.8,
+      "hi": 3.9,
       "significant": false
      }
     },
@@ -5815,9 +5821,9 @@
      "overAskShare": 8,
      "medianDom": 27,
      "price": {
-      "pct": -7.1,
-      "lo": -13.9,
-      "hi": -2.5,
+      "pct": -6.4,
+      "lo": -12.1,
+      "hi": -1.1,
       "significant": true
      }
     },
@@ -5828,9 +5834,9 @@
      "overAskShare": 4,
      "medianDom": 22,
      "price": {
-      "pct": 0.3,
-      "lo": -2.5,
-      "hi": 3.7,
+      "pct": 0.9,
+      "lo": -2.3,
+      "hi": 4.7,
       "significant": false
      }
     },
@@ -5841,9 +5847,9 @@
      "overAskShare": 11,
      "medianDom": 22,
      "price": {
-      "pct": 4.8,
-      "lo": -0.1,
-      "hi": 11.2,
+      "pct": 4.5,
+      "lo": -0.8,
+      "hi": 10.6,
       "significant": false
      }
     },
@@ -5854,9 +5860,9 @@
      "overAskShare": 12,
      "medianDom": 19,
      "price": {
-      "pct": 6.3,
-      "lo": 3.2,
-      "hi": 9.8,
+      "pct": 6.4,
+      "lo": 3.7,
+      "hi": 9.6,
       "significant": true
      }
     },
@@ -5867,9 +5873,9 @@
      "overAskShare": 12,
      "medianDom": 21,
      "price": {
-      "pct": 0.7,
-      "lo": -3,
-      "hi": 4.6,
+      "pct": 0.4,
+      "lo": -3.3,
+      "hi": 4.1,
       "significant": false
      }
     },
@@ -5880,9 +5886,9 @@
      "overAskShare": 9,
      "medianDom": 28,
      "price": {
-      "pct": 1.4,
-      "lo": -2.2,
-      "hi": 5.7,
+      "pct": 1.6,
+      "lo": -1.5,
+      "hi": 5,
       "significant": false
      }
     },
@@ -5893,9 +5899,9 @@
      "overAskShare": 10,
      "medianDom": 29,
      "price": {
-      "pct": -1.1,
-      "lo": -3.9,
-      "hi": 1.3,
+      "pct": -0.8,
+      "lo": -3.3,
+      "hi": 1.8,
       "significant": false
      }
     },
@@ -5906,9 +5912,9 @@
      "overAskShare": 10,
      "medianDom": 28,
      "price": {
-      "pct": -1.2,
-      "lo": -4.6,
-      "hi": 1.8,
+      "pct": -0.8,
+      "lo": -3.7,
+      "hi": 3.2,
       "significant": false
      }
     },
@@ -5919,23 +5925,23 @@
      "overAskShare": 8,
      "medianDom": 27,
      "price": {
-      "pct": -1.1,
-      "lo": -4.7,
+      "pct": -0.9,
+      "lo": -4.2,
       "hi": 2.6,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 94,
-     "saleToAsk": 96.2,
-     "overAskShare": 7,
-     "medianDom": 27,
+     "sales": 95,
+     "saleToAsk": 95.6,
+     "overAskShare": 6,
+     "medianDom": 31,
      "price": {
-      "pct": 5.2,
-      "lo": 0.7,
-      "hi": 11,
-      "significant": true
+      "pct": 2.4,
+      "lo": -0.8,
+      "hi": 6.3,
+      "significant": false
      }
     },
     {
@@ -5945,9 +5951,9 @@
      "overAskShare": 8,
      "medianDom": 32,
      "price": {
-      "pct": -5.3,
-      "lo": -10.7,
-      "hi": 0.2,
+      "pct": -5.4,
+      "lo": -11.4,
+      "hi": 0.7,
       "significant": false
      }
     }
@@ -5955,15 +5961,15 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 190,
+     "sales": 195,
      "overAskShare": 9,
-     "medianDom": 25
+     "medianDom": 24
     },
     {
      "day": 2,
-     "sales": 163,
+     "sales": 168,
      "overAskShare": 10,
-     "medianDom": 23
+     "medianDom": 24
     },
     {
      "day": 3,
@@ -5973,13 +5979,13 @@
     },
     {
      "day": 4,
-     "sales": 239,
+     "sales": 240,
      "overAskShare": 8,
-     "medianDom": 25
+     "medianDom": 26
     },
     {
      "day": 5,
-     "sales": 231,
+     "sales": 222,
      "overAskShare": 7,
      "medianDom": 27
     }
@@ -5988,7 +5994,7 @@
   {
    "city": "Welland",
    "slug": "welland",
-   "sales": 1137,
+   "sales": 1139,
    "months": [
     {
      "month": 1,
@@ -5997,9 +6003,9 @@
      "overAskShare": 6,
      "medianDom": 37,
      "price": {
-      "pct": -1.2,
-      "lo": -5.3,
-      "hi": 3.1,
+      "pct": -1.5,
+      "lo": -5.9,
+      "hi": 3,
       "significant": false
      }
     },
@@ -6010,9 +6016,9 @@
      "overAskShare": 9,
      "medianDom": 35,
      "price": {
-      "pct": 2.9,
-      "lo": -1.6,
-      "hi": 6.5,
+      "pct": 2.7,
+      "lo": -2.3,
+      "hi": 6.8,
       "significant": false
      }
     },
@@ -6023,9 +6029,9 @@
      "overAskShare": 9,
      "medianDom": 25,
      "price": {
-      "pct": 0.5,
-      "lo": -2.6,
-      "hi": 2.8,
+      "pct": 0.4,
+      "lo": -2.9,
+      "hi": 3.4,
       "significant": false
      }
     },
@@ -6036,9 +6042,9 @@
      "overAskShare": 12,
      "medianDom": 32,
      "price": {
-      "pct": 3.1,
-      "lo": 0.3,
-      "hi": 6.4,
+      "pct": 2.9,
+      "lo": 0.2,
+      "hi": 6.5,
       "significant": true
      }
     },
@@ -6050,8 +6056,8 @@
      "medianDom": 28,
      "price": {
       "pct": 0.9,
-      "lo": -2.5,
-      "hi": 4.4,
+      "lo": -2.3,
+      "hi": 4.3,
       "significant": false
      }
     },
@@ -6062,9 +6068,9 @@
      "overAskShare": 9,
      "medianDom": 32,
      "price": {
-      "pct": -0.4,
-      "lo": -5.6,
-      "hi": 4.3,
+      "pct": -0.1,
+      "lo": -4.7,
+      "hi": 3.6,
       "significant": false
      }
     },
@@ -6075,8 +6081,8 @@
      "overAskShare": 10,
      "medianDom": 23,
      "price": {
-      "pct": -1.9,
-      "lo": -4.9,
+      "pct": -1.6,
+      "lo": -4,
       "hi": 2,
       "significant": false
      }
@@ -6088,9 +6094,9 @@
      "overAskShare": 9,
      "medianDom": 34,
      "price": {
-      "pct": 2.6,
-      "lo": -1.7,
-      "hi": 6.5,
+      "pct": 3,
+      "lo": -1.1,
+      "hi": 7.4,
       "significant": false
      }
     },
@@ -6101,9 +6107,9 @@
      "overAskShare": 10,
      "medianDom": 25,
      "price": {
-      "pct": 1,
-      "lo": -3,
-      "hi": 5.8,
+      "pct": 1.2,
+      "lo": -2.3,
+      "hi": 7.1,
       "significant": false
      }
     },
@@ -6114,22 +6120,22 @@
      "overAskShare": 7,
      "medianDom": 35,
      "price": {
-      "pct": -2.8,
-      "lo": -8.5,
+      "pct": -2.6,
+      "lo": -9.1,
       "hi": 2.5,
       "significant": false
      }
     },
     {
      "month": 11,
-     "sales": 73,
+     "sales": 75,
      "saleToAsk": 96.3,
      "overAskShare": 8,
-     "medianDom": 42,
+     "medianDom": 46,
      "price": {
-      "pct": -2.6,
-      "lo": -7.2,
-      "hi": 2,
+      "pct": -3,
+      "lo": -7.7,
+      "hi": 2.1,
       "significant": false
      }
     },
@@ -6140,9 +6146,9 @@
      "overAskShare": 16,
      "medianDom": 43,
      "price": {
-      "pct": -1.7,
-      "lo": -5.9,
-      "hi": 3.5,
+      "pct": -2.2,
+      "lo": -7.1,
+      "hi": 3,
       "significant": false
      }
     }
@@ -6150,33 +6156,33 @@
    "weekdays": [
     {
      "day": 1,
-     "sales": 206,
+     "sales": 203,
      "overAskShare": 9,
-     "medianDom": 34
+     "medianDom": 33
     },
     {
      "day": 2,
-     "sales": 200,
-     "overAskShare": 9,
-     "medianDom": 30
+     "sales": 209,
+     "overAskShare": 7,
+     "medianDom": 31
     },
     {
      "day": 3,
-     "sales": 190,
+     "sales": 189,
      "overAskShare": 13,
      "medianDom": 35
     },
     {
      "day": 4,
-     "sales": 235,
+     "sales": 240,
      "overAskShare": 11,
      "medianDom": 29
     },
     {
      "day": 5,
-     "sales": 221,
-     "overAskShare": 10,
-     "medianDom": 30
+     "sales": 216,
+     "overAskShare": 11,
+     "medianDom": 29
     }
    ]
   }
