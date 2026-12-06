@@ -46,6 +46,7 @@ import { outlookCityBySlug, outlookPath } from "@/lib/data/outlookCities";
 import { cityMarketBySlug, getCityMarkets, toMarketRow } from "@/lib/data/cityMarkets";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import { PRICE_BANDS, priceBandPath } from "@/lib/listings/priceBands";
+import { LEADERBOARDS, leaderboardPath } from "@/lib/listings/leaderboards";
 import { metaDescription } from "@/lib/seo/metaDescription";
 
 export const revalidate = 3600; // hourly — public category page, no auth gating
@@ -246,6 +247,20 @@ export default async function CityHubPage({
                   className="rounded-full border border-border px-2.5 py-0.5 text-xs transition-colors hover:border-foreground/40 hover:text-foreground"
                 >
                   Under {b.label}
+                </Link>
+              ))}
+            </p>
+          )}
+          {totalFound > 0 && (
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <span>Lists:</span>
+              {LEADERBOARDS.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={leaderboardPath(city, b, prov.toLowerCase())}
+                  className="rounded-full border border-border px-2.5 py-0.5 text-xs transition-colors hover:border-foreground/40 hover:text-foreground"
+                >
+                  {b.label}
                 </Link>
               ))}
             </p>

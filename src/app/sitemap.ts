@@ -4,6 +4,7 @@ import { HOME_VALUE_CITIES, homeValuePath } from "@/lib/homeValue/content";
 import { STUDY_CITIES } from "@/lib/data/studyCities";
 import { openHousesPath } from "@/lib/openHouses/paths";
 import { PRICE_BANDS, priceBandFilter, priceBandPath } from "@/lib/listings/priceBands";
+import { LEADERBOARDS, leaderboardFilter, leaderboardPath } from "@/lib/listings/leaderboards";
 import { posCityHubs } from "@/lib/data/powerOfSaleListings";
 import {
   cityHubsWithInventory,
@@ -56,6 +57,10 @@ async function cityHubRoutes(): Promise<MetadataRoute.Sitemap> {
   const bandHubs = await Promise.all(
     PRICE_BANDS.map(async (b) => (await cityHubsWithInventory(HUB_MIN, priceBandFilter(b))).map(({ slug }) => ({ slug, band: b }))),
   );
+  // Listing leaderboards (longest on market, biggest price cuts), counted with the page's filter.
+  const boardHubs = await Promise.all(
+    LEADERBOARDS.map(async (b) => (await cityHubsWithInventory(HUB_MIN, leaderboardFilter(b))).map(({ slug }) => ({ slug, board: b }))),
+  );
   return [
     ...cityHubs.map(({ slug }) => ({
       url: `${SITE_URL}/property/on/${slug}`,
@@ -96,6 +101,11 @@ async function cityHubRoutes(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${priceBandPath(slug, band)}`,
       changeFrequency: "daily" as const,
       priority: 0.7,
+    })),
+    ...boardHubs.flat().map(({ slug, board }) => ({
+      url: `${SITE_URL}${leaderboardPath(slug, board)}`,
+      changeFrequency: "daily" as const,
+      priority: 0.6,
     })),
     ...commercialHubs.map(({ slug }) => ({
       url: `${SITE_URL}/commercial/on/${slug}`,
