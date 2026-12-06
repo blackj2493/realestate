@@ -28,9 +28,12 @@ export const priceBandPath = (citySlug: string, band: PriceBand, prov = "on") =>
 
 const EXCLUDED = [...NON_HOME_SUBTYPES, "Vacant Land"].map((s) => `\`${s}\``).join(",");
 
+/** Homes only, with a real asking price. Shared with the listing leaderboards (leaderboards.ts). */
+export const HOMES_ONLY_FILTER = `ListPrice:>=${MIN_LIST_PRICE} && PropertySubType:!=[${EXCLUDED}]`;
+
 /** The Typesense filter for a band, appended to the city's active For-Sale filter. */
 export function priceBandFilter(band: PriceBand): string {
-  return `ListPrice:>=${MIN_LIST_PRICE} && ListPrice:<=${band.max} && PropertySubType:!=[${EXCLUDED}]`;
+  return `${HOMES_ONLY_FILTER} && ListPrice:<=${band.max}`;
 }
 
 /** PropertySubType facet → the four groups the page reports (others fold into "other"). */
