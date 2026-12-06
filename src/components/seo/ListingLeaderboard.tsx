@@ -12,7 +12,7 @@ import { cache } from "react";
 import { Building2 } from "lucide-react";
 import { searchListings, type ListingDocument } from "@/lib/typesense/client";
 import { PropertyCard } from "@/components/PropertyCard";
-import { toCardData } from "@/lib/listings/listingCardData";
+import { listingDays, toCardData } from "@/lib/listings/listingCardData";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import HubFaq from "@/components/seo/HubFaq";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
@@ -109,16 +109,17 @@ export async function leaderboardMetadata(prov: string, city: string, slug: Lead
 
 function MetricLine({ slug, doc, rank }: { slug: LeaderboardSlug; doc: ListingDocument; rank: number }) {
   const cut = slug === "biggest-price-cuts" ? priceCut(doc) : null;
+  const days = listingDays(doc);
   return (
     <p className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
       <span className="terminal-font font-bold text-muted-foreground">#{rank}</span>
       {slug === "longest-on-market" ? (
         <>
           <span className="font-semibold text-foreground">{num(doc.TrueDom ?? 0)} true days on market</span>
-          {/* The listing's own count (the card's "New" / "Today" / "50d" badges) — the relist gap. */}
-          {doc.calculatedDOM != null && (
+          {/* The current listing's own count (the card's day badge) — the relist gap. */}
+          {days != null && (
             <span className="text-muted-foreground">
-              · listing says: {doc.calculatedDOM === 0 ? "Today" : `${num(doc.calculatedDOM)} ${doc.calculatedDOM === 1 ? "day" : "days"}`}
+              · listing says: {days === 0 ? "Today" : `${num(days)} ${days === 1 ? "day" : "days"}`}
             </span>
           )}
         </>
