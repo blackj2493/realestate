@@ -110,10 +110,18 @@ export async function leaderboardMetadata(prov: string, city: string, slug: Lead
 function MetricLine({ slug, doc, rank }: { slug: LeaderboardSlug; doc: ListingDocument; rank: number }) {
   const cut = slug === "biggest-price-cuts" ? priceCut(doc) : null;
   return (
-    <p className="mb-1.5 flex items-baseline gap-2 text-sm">
+    <p className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-sm">
       <span className="terminal-font font-bold text-muted-foreground">#{rank}</span>
       {slug === "longest-on-market" ? (
-        <span className="font-semibold text-foreground">{num(doc.TrueDom ?? 0)} true days on market</span>
+        <>
+          <span className="font-semibold text-foreground">{num(doc.TrueDom ?? 0)} true days on market</span>
+          {/* The listing's own count (the card's "New" / "Today" / "50d" badges) — the relist gap. */}
+          {doc.calculatedDOM != null && (
+            <span className="text-muted-foreground">
+              · listing says: {doc.calculatedDOM === 0 ? "Today" : `${num(doc.calculatedDOM)} ${doc.calculatedDOM === 1 ? "day" : "days"}`}
+            </span>
+          )}
+        </>
       ) : cut ? (
         <span className="font-semibold text-foreground">
           −{money(cut.drop)} ({cut.pct.toFixed(1)}%) from {money(cut.firstAsk)}
