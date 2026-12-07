@@ -13,7 +13,8 @@ name: Weekly Ghost Reconcile
 # Query B outage + July 6 $skip-drift catch-up (the 6 Alexie Way incident). Delta cursors
 # can never re-see a record they already passed; only a full-inventory diff can.
 #
-# CADENCE: weekly (Sundays 08:00 UTC — after the daily sync finishes). Normal runs find a
+# CADENCE: weekly full run (Sundays 08:00 UTC — after the daily sync finishes); Mon–Sat the
+# vault-less half runs nightly (ghost-reconcile-nightly.yml, 2026-12-07). Normal runs find a
 # few hundred ghosts (~30-45 min). The notify email reports the ghost count — a SPIKE is
 # the early warning that an upstream net (Query B/C) regressed again.
 on:
