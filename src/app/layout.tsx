@@ -10,6 +10,7 @@ import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import PwaRoot from "@/components/pwa/PwaRoot";
 import { THEME_COLOR } from "@/lib/pwa/manifest";
+import { SUBREDDIT_URL } from "@/lib/brand";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const jetbrainsMono = JetBrains_Mono({
@@ -93,6 +94,7 @@ const ORG_AND_SITE_JSONLD = {
       // networks to this site (one entity, not several).
       sameAs: [
         "https://www.reddit.com/user/PurepropertyCA",
+        SUBREDDIT_URL,
         "https://x.com/PureProperty_CA",
         "https://www.youtube.com/@Pureproperty_ca",
         "https://www.instagram.com/pureproperty_ca",

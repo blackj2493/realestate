@@ -22,6 +22,7 @@ import { HOMES_ONLY_FILTER } from "@/lib/listings/priceBands";
 import { LEADERBOARDS, leaderboardBySlug, leaderboardPath, priceCut, type LeaderboardSlug } from "@/lib/listings/leaderboards";
 import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { metaDescription } from "@/lib/seo/metaDescription";
+import { SUBREDDIT_URL } from "@/lib/brand";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
 const PER_PAGE = 24;
@@ -190,6 +191,14 @@ export default async function ListingLeaderboard({ prov, city, slug }: { prov: s
             >
               All homes in {cityName}
             </Link>
+            {/* The subreddit posts these lists city by city; readers arrive from there. */}
+            <a
+              href={SUBREDDIT_URL}
+              rel="noopener"
+              className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+            >
+              Discuss on r/PurePropertyCA
+            </a>
           </div>
         </header>
 
