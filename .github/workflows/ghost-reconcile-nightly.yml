@@ -1,0 +1,86 @@
+name: Nightly Ghost Reconcile
+
+# The light half of ghost-reconcile.yml, Monday to Saturday: the feed's Active snapshot,
+# the last_seen_at heartbeat, and per-key verification + removal of listings that left
+# Active. The vault-wide sweep (--skip-vault-sweep) stays in the Sunday full run.
+#
+# WHY (2026-12-07): the daily delta sync misses most expiries and terminations, so only the
+# weekly reconcile caught them. Between runs the For-Sale index and the market board kept
+# up to a week of departed listings: the board's active counts climbed ~1% a day and fell
+# 6-10% every Monday (27,520 → 24,912 on 2026-12-07, the drift-cohort canary's first trip),
+# and a listing the board had taken off the market could stay "for sale" on the site for 7
+# days. Run nightly, each night removes one day of departures and the liveness floor
+# (feed_liveness_floor: heartbeat − 36 h) moves daily instead of weekly.
+#
+# CADENCE: 05:30 UTC Mon–Sat, after the daily sync (03:17 UTC, done by ~04:45). Sunday is
+# the full run at 08:00. Dispatched by Supabase pg_cron — see
+# supabase/migrations/181_pg_cron_ghost_reconcile_nightly.sql. Change the time there.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Same group as the weekly run: the two never overlap.
+concurrency:
+  group: ghost-reconcile
+  cancel-in-progress: false
+
+jobs:
+  ghost-reconcile:
+    runs-on: ubuntu-latest
+    env:
+      SUMMARY_FILE: ghost-reconcile-run.log
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Reconcile ghost actives (no vault sweep)
+        # One day of departures is a few hundred to ~2,000 keys. 120 min leaves room for a
+        # catch-up night; a timeout is resumable like the weekly run.
+        timeout-minutes: 120
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PROPTX_IDX_TOKEN: ${{ secrets.PROPTX_IDX_TOKEN }}
+          PROPTX_VOW_TOKEN: ${{ secrets.PROPTX_VOW_TOKEN }}
+          TYPESENSE_ADMIN_API_KEY: ${{ secrets.TYPESENSE_ADMIN_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        # pipefail: see ghost-reconcile.yml (the 2026-08-09 green-on-crash run).
+        run: |
+          set -o pipefail
+          npx tsx scripts/worker/ghostReconcile.ts --apply --skip-vault-sweep 2>&1 | tee -a "$SUMMARY_FILE"
+
+      # See ghost-reconcile.yml: repaired listings keep their cached pre-repair page otherwise.
+      - name: Revalidate repaired listing pages
+        if: always()
+        continue-on-error: true
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          REVALIDATE_SINCE_HOURS: '3'
+        run: npx tsx scripts/worker/revalidateListings.ts
+
+      # Failures only: a success email six nights a week is noise. The schedule watchdog
+      # covers "it stopped running"; the Sunday run's email still reports the weekly picture.
+      - name: Notify operator
+        if: failure() || cancelled()
+        env:
+          JOB_NAME: Nightly Ghost Reconcile
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTS_FROM_EMAIL: ${{ secrets.ALERTS_FROM_EMAIL }}
+          SYNC_ALERT_EMAIL: ${{ secrets.SYNC_ALERT_EMAIL }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+        run: npx tsx scripts/worker/notifyRun.ts

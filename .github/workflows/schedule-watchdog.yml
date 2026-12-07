@@ -77,6 +77,12 @@ jobs:
               { file: 'freshness-check.yml', label: 'Data Freshness Check',
                 maxAgeHours: 12, cronMinutesUtc: [28, 6 * 60 + 28, 12 * 60 + 28, 18 * 60 + 28],
                 maxDelayHours: 6, selfHeal: true },
+              // Mon–Sat 05:30 UTC by pg_cron (migration 181); Sunday is the weekly full run, a
+              // different file. AGE ONLY: lastExpected() resolves every day, and this job skips
+              // Sunday. 52h covers Saturday's run to Monday's plus slip. Not selfHeal: it writes
+              // the index, and a stuck run should be read before it is re-run.
+              { file: 'ghost-reconcile-nightly.yml', label: 'Nightly Ghost Reconcile',
+                maxAgeHours: 52 },
               // Monthly, armed by pg_cron (migration 156) on the 2nd at 12:10 UTC. AGE ONLY, no
               // cronMinutesUtc: lastExpected() resolves DAILY slots, so a monthly job given one
               // would read as late every day but the 2nd. 33 days covers a 31-day month plus
