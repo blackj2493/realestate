@@ -16,7 +16,9 @@ export const LEADERBOARDS = [
   {
     slug: "longest-on-market",
     label: "Longest on market",
-    metricFilter: "TrueDom:>0",
+    // TrueDom is frozen at index time; the page ranks by marketDays (listingCardData.ts), so a
+    // home with TrueDom 0 but an old listing still counts.
+    metricFilter: "(TrueDom:>0 || EntryTimestamp:>0)",
     sortBy: "TrueDom",
   },
   {

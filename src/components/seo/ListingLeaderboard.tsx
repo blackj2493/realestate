@@ -12,7 +12,7 @@ import { cache } from "react";
 import { Building2 } from "lucide-react";
 import { searchListings, type ListingDocument } from "@/lib/typesense/client";
 import { PropertyCard } from "@/components/PropertyCard";
-import { listingDays, toCardData } from "@/lib/listings/listingCardData";
+import { listingDays, marketDays, toCardData } from "@/lib/listings/listingCardData";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import HubFaq from "@/components/seo/HubFaq";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
@@ -58,14 +58,36 @@ export const getLeaderboard = cache(async (citySlug: string, boardSlug: Leaderbo
   if (cities.length === 0) return empty;
   const base = `${cityFilterClause(cities)} && TransactionType:=\`For Sale\` && PropertyType:!=Commercial && ${HOMES_ONLY_FILTER}`;
   try {
-    const [res, all, stale] = await Promise.all([
-      searchListings({ query: "*", rawFilterBy: `${base} && ${board.metricFilter}`, perPage: PER_PAGE, sortBy: board.sortBy, sortOrder: "desc" }),
+    const longest = board.slug === "longest-on-market";
+    const now = Date.now();
+    const staleCutoff = now - STALE_DAYS * 86_400_000;
+    const [res, byEntry, all, stale] = await Promise.all([
+      searchListings({ query: "*", rawFilterBy: `${base} && ${board.metricFilter}`, perPage: longest ? 100 : PER_PAGE, sortBy: board.sortBy, sortOrder: "desc" }),
+      // TrueDom is frozen at index time, so its order alone misses old listings whose TrueDom
+      // stopped counting. The oldest current listings are the other half of the candidates;
+      // both are re-ranked on marketDays below.
+      longest
+        ? searchListings({ query: "*", rawFilterBy: `${base} && EntryTimestamp:>0`, perPage: 100, sortBy: "EntryTimestamp", sortOrder: "asc" })
+        : Promise.resolve({ listings: [] as ListingDocument[] }),
       searchListings({ query: "*", rawFilterBy: base, perPage: 0, countOnly: true }),
-      board.slug === "longest-on-market"
-        ? searchListings({ query: "*", rawFilterBy: `${base} && TrueDom:>=${STALE_DAYS}`, perPage: 0, countOnly: true })
+      longest
+        ? searchListings({
+            query: "*",
+            rawFilterBy: `${base} && (TrueDom:>=${STALE_DAYS} || (EntryTimestamp:>0 && EntryTimestamp:<=${staleCutoff}))`,
+            perPage: 0,
+            countOnly: true,
+          })
         : Promise.resolve({ totalFound: 0 }),
     ]);
-    return { board, listings: res.listings, totalFound: res.totalFound, allFound: all.totalFound, staleFound: stale.totalFound };
+    let listings = res.listings;
+    if (longest) {
+      const seen = new Set<string>();
+      listings = [...res.listings, ...byEntry.listings]
+        .filter((d) => !seen.has(d.id) && !!seen.add(d.id))
+        .sort((a, b) => marketDays(b, now) - marketDays(a, now))
+        .slice(0, PER_PAGE);
+    }
+    return { board, listings, totalFound: res.totalFound, allFound: all.totalFound, staleFound: stale.totalFound };
   } catch (err) {
     console.error(`[Leaderboard] query failed for "${citySlug}" ${boardSlug}:`, err);
     return empty;
@@ -77,7 +99,7 @@ function summaryFor(slug: LeaderboardSlug, cityName: string, d: Awaited<ReturnTy
   if (!top) return `No homes for sale in ${cityName} qualify right now.`;
   const share = (n: number) => (d.allFound > 0 ? ` (${Math.round((n / d.allFound) * 100)}% of the ${num(d.allFound)} homes for sale)` : "");
   if (slug === "longest-on-market") {
-    return `${num(d.staleFound)} homes for sale in ${cityName} have been on the market ${STALE_DAYS} days or more, counting relists${share(d.staleFound)}. The longest: ${num(top.TrueDom ?? 0)} days.`;
+    return `${num(d.staleFound)} homes for sale in ${cityName} have been on the market ${STALE_DAYS} days or more, counting relists${share(d.staleFound)}. The longest: ${num(marketDays(top))} days.`;
   }
   const cut = priceCut(top);
   return `${num(d.totalFound)} homes for sale in ${cityName} have cut their price at least once${share(d.totalFound)}.${cut ? ` The largest cut: ${money(cut.drop)}, ${cut.pct.toFixed(1)}% off a first ask of ${money(cut.firstAsk)}.` : ""}`;
@@ -115,7 +137,7 @@ function MetricLine({ slug, doc, rank }: { slug: LeaderboardSlug; doc: ListingDo
       <span className="terminal-font font-bold text-muted-foreground">#{rank}</span>
       {slug === "longest-on-market" ? (
         <>
-          <span className="font-semibold text-foreground">{num(doc.TrueDom ?? 0)} true days on market</span>
+          <span className="font-semibold text-foreground">{num(marketDays(doc))} true days on market</span>
           {/* The current listing's own count (the card's day badge) — the relist gap. */}
           {days != null && (
             <span className="text-muted-foreground">

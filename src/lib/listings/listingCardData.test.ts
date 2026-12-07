@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { listingDays } from "./listingCardData";
+import { listingDays, marketDays } from "./listingCardData";
 
 const DAY = 86_400_000;
 const now = Date.UTC(2026, 11, 6, 12);
@@ -17,5 +17,26 @@ describe("listingDays", () => {
 
   it("never goes negative on a clock skew", () => {
     expect(listingDays({ EntryTimestamp: now + DAY }, now)).toBe(0);
+  });
+});
+
+describe("marketDays", () => {
+  const now = Date.UTC(2026, 11, 7);
+  const daysAgo = (d: number) => now - d * 86_400_000;
+
+  it("uses the listing age when TrueDom stopped counting (82 Dalhousie St: 893 vs 1,018)", () => {
+    expect(marketDays({ TrueDom: 893, EntryTimestamp: daysAgo(1018) }, now)).toBe(1018);
+  });
+
+  it("keeps TrueDom when a relist makes it longer than the current listing", () => {
+    expect(marketDays({ TrueDom: 727, EntryTimestamp: daysAgo(18) }, now)).toBe(727);
+  });
+
+  it("counts a home with TrueDom 0 by its listing age", () => {
+    expect(marketDays({ TrueDom: 0, EntryTimestamp: daysAgo(40) }, now)).toBe(40);
+  });
+
+  it("is 0 with no data", () => {
+    expect(marketDays({}, now)).toBe(0);
   });
 });
