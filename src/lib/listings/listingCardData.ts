@@ -14,6 +14,17 @@ export function listingDays(doc: Pick<ListingDocument, "EntryTimestamp" | "calcu
 }
 
 /**
+ * True days on market at render time. `TrueDom` is written when the doc is indexed and does not
+ * grow afterwards (2026-12-07: 57% of for-sale docs lagged their own listing age by >3 days,
+ * median 26, max 515; 82 Dalhousie St read 893 days on a 1,018-day listing). Days across relists
+ * can never be fewer than the current listing's age, so take the higher of the two: the same
+ * GREATEST(true_dom, listing age) the region RPCs use.
+ */
+export function marketDays(doc: Pick<ListingDocument, "TrueDom" | "EntryTimestamp" | "calculatedDOM">, now = Date.now()): number {
+  return Math.max(doc.TrueDom ?? 0, listingDays(doc, now) ?? 0);
+}
+
+/**
  * Map a Typesense ListingDocument → PropertyCardData for the server-rendered hub grids.
  * Shared by the city hubs and the investor hubs. Brokerage (ListOfficeName) is carried
  * through so every card satisfies TRREB §6.3(c). NOTE: never map proprietary/gated
