@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SUBREDDIT_URL } from "@/lib/brand";
 import { LIVE_TRACKERS } from "@/lib/data/trackers";
 import { TOPIC_HUBS } from "@/lib/seo/cityTopics";
 import FooterSection from "./FooterSection";
@@ -82,6 +83,12 @@ export default function SiteFooter() {
                   here is the shortest path from "I need a number" to asking for it. */}
               <a href="mailto:tanmay@pureproperty.ca" className={linkCls}>
                 Request a custom cut
+              </a>
+            </li>
+            <li>
+              {/* r/PurePropertyCA (2026-12-06): one city finding a day from the leaderboards. */}
+              <a href={SUBREDDIT_URL} className={linkCls} rel="noopener">
+                r/PurePropertyCA on Reddit
               </a>
             </li>
           </FooterSection>

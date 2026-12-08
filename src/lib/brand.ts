@@ -11,3 +11,6 @@
 
 /** Branded name for the listing search engine (powered internally by Typesense). */
 export const SEARCH_BRAND = "PureSearch";
+
+/** The brand's subreddit (2026-12-06): footer, leaderboard pages and Organization sameAs. */
+export const SUBREDDIT_URL = "https://www.reddit.com/r/PurePropertyCA/";
