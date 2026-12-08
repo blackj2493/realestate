@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-12-07",
-  "dataAsOf": "2026-12-07T04:04:01.882+00:00",
+  "generatedForDateUtc": "2026-12-08",
+  "dataAsOf": "2026-12-08T04:31:53.165+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -9,7 +9,7 @@
       "region": "Oakville",
       "headline": "34% of active Oakville listings have cut their asking price",
       "figure": "34%",
-      "sampleN": 870,
+      "sampleN": 876,
       "sourceUrl": "https://www.pureproperty.ca/data/price-cuts",
       "whySurprising": "Highest price-cut share of the 15 markets tracked today.",
       "context": "typical reduction 8.2%"
@@ -19,7 +19,7 @@
       "region": "Oakville",
       "headline": "The typical active Oakville listing has now sat 73 days",
       "figure": "73 days",
-      "sampleN": 870,
+      "sampleN": 876,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
@@ -28,7 +28,7 @@
       "region": "Burlington",
       "headline": "Burlington is sitting at 3.2 months of supply",
       "figure": "3.2 months of supply",
-      "sampleN": 628,
+      "sampleN": 630,
       "sourceUrl": "https://www.pureproperty.ca/data/market-temperature",
       "whySurprising": "Least inventory of the 15 markets tracked today — ≈4–6 months is balanced, and below that tilts hard toward sellers."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 3239,
+      "sampleN": 3267,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
