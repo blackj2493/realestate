@@ -35,6 +35,7 @@ import TodayBrief from "@/components/dashboard/actionfeed/TodayBrief";
 import { ModuleHead } from "@/components/daylight/primitives";
 import MarketPicker from "@/components/dashboard/MarketPicker";
 import TrackedMarketsBar from "@/components/dashboard/TrackedMarketsBar";
+import MarketTemperature from "@/components/dashboard/MarketTemperature";
 import AlertFilterPrompt from "@/components/dashboard/AlertFilterPrompt";
 import PasskeyPrompt from "@/components/auth/PasskeyPrompt";
 import SignedOutBar, { DASHBOARD_SIGN_UP_HREF } from "@/components/dashboard/SignedOutBar";
@@ -336,6 +337,10 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
             onEdit={() => (signedOut ? goSignUp() : setPickerOpen(true))}
           />
         )}
+
+        {/* Whole-market read (all home types): placed ABOVE the filters because the filters
+            do not apply to it. */}
+        {hasRegions && <MarketTemperature regions={config.regions} />}
 
         {hasRegions && (
           <MarketActivityControls lens={config.marketActivity} onChange={updateLens} />
