@@ -269,6 +269,18 @@ jobs:
           SUPABASE_FETCH_TIMEOUT_MS: '180000'
         run: npx tsx scripts/admin/refresh-pos-market.ts --apply
 
+      # Market temperature rollup (migration 183): new sale listings per city x community x
+      # month, so region_market_temperature reads ~16k rows instead of seq-scanning listings
+      # (~12s per region). Runs AFTER the core sync so tonight's new listings count. ~60s, raw
+      # pg (PostgREST would cut a statement this long). Additive — continue-on-error; a miss
+      # leaves last night's rollup, and the chart only reads complete months anyway.
+      - name: Refresh Market Temperature Rollup
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx tsx scripts/admin/refresh-listing-new-monthly.ts --apply
+
       # Why homes do not sell (migration 165): sold vs came-off-unsold per region, with the
       # asking-price gap to similar homes (~9s, flat columns). Additive — continue-on-error;
       # a miss leaves last night's stats, dated.
