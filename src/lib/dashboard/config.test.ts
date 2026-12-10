@@ -95,3 +95,17 @@ describe("normalizeConfig — alertPromptDismissed", () => {
     expect(normalizeConfig({ alertPromptDismissed: "yes" }).alertPromptDismissed).toBe(false);
   });
 });
+
+describe("normalizeConfig — budget", () => {
+  it("keeps only the prompt dismissal, as a literal true", () => {
+    expect(normalizeConfig({}).budgetPromptDismissed).toBe(false);
+    expect(normalizeConfig({ budgetPromptDismissed: true }).budgetPromptDismissed).toBe(true);
+    expect(normalizeConfig({ budgetPromptDismissed: 1 }).budgetPromptDismissed).toBe(false);
+  });
+
+  it("never carries budget figures, so income cannot reach localStorage or dashboard_prefs", () => {
+    const c = normalizeConfig({ budget: { savings: 1, income: 2 }, income: 2 }) as unknown as Record<string, unknown>;
+    expect(c.budget).toBeUndefined();
+    expect(c.income).toBeUndefined();
+  });
+});

@@ -24,6 +24,7 @@ import {
   type RangeRow,
   type SoldRange,
 } from "./cardFacts";
+import { isTorontoArea } from "./budget";
 
 /** The most cards one request may ask about (a full Show-more watchlist page fits). */
 export const MAX_CARD_KEYS = 60;
@@ -37,6 +38,8 @@ export interface CardFacts {
   /** The band lookup failed (DB error, function missing). The card must NOT then claim
    *  "too few sales" — it shows no band line at all. */
   rangeFailed?: true;
+  /** In the City of Toronto: its land transfer tax counts in the card's budget check. */
+  toronto?: true;
 }
 
 /** Read the subjects in one query. Unknown keys are simply absent from the map. */
@@ -140,6 +143,7 @@ export async function buildCardFacts(
         : null;
       const range = await rangeFor(s);
       const facts: CardFacts = range === FAILED ? { monthly, range: null, rangeFailed: true } : { monthly, range };
+      if (isTorontoArea(s.city)) facts.toronto = true;
       return [s.key, facts] as const;
     })
   );
