@@ -13,14 +13,17 @@ export interface SubjectAddress {
   PropertySubType?: unknown;
 }
 
-const CAMPAIGN_SELECT = [
+/** Every field the ledger reads from a campaign (also the subject-listing fields a caller needs). */
+export const CAMPAIGN_FIELDS = [
   'ListingKey', 'StandardStatus', 'MlsStatus', 'TransactionType', 'PropertySubType',
   'OriginalEntryTimestamp', 'ListPrice', 'OriginalListPrice', 'ClosePrice',
   'PurchaseContractDate', 'CloseDate', 'TerminatedDate', 'ExpirationDate',
   'SuspendedDate', 'UnavailableDate', 'PriorMlsStatus', 'PriceChangeTimestamp',
   'MajorChangeTimestamp', 'ListOfficeName', 'StreetNumber', 'StreetName', 'City',
   'UnitNumber', 'UnparsedAddress',
-].join(',');
+] as const;
+
+const CAMPAIGN_SELECT = CAMPAIGN_FIELDS.join(',');
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 3; // cap: 300 campaigns at one address is already pathological
@@ -88,7 +91,7 @@ export function filterEventsToSubjectUnit(
 export async function fetchCampaignsByAddress(
   addr: SubjectAddress,
   vowToken: string,
-  opts: { timeoutMs?: number; maxPages?: number } = {}
+  opts: { timeoutMs?: number; maxPages?: number; onPageError?: (err: unknown) => void } = {}
 ): Promise<CampaignEvent[]> {
   const filter = buildCampaignFilter(addr);
   if (!filter) return [];
@@ -116,6 +119,7 @@ export async function fetchCampaignsByAddress(
       page = ((res?.value ?? []) as unknown[]) as RawVowCampaign[];
     } catch (err) {
       console.warn(`[campaignHistory] fetch page ${pages + 1} failed (best-effort):`, (err as Error)?.message ?? err);
+      opts.onPageError?.(err);
       break; // keep the pages we already have
     }
     rows.push(...page);

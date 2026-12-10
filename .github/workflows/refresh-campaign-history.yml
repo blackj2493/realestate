@@ -1,0 +1,66 @@
+name: Refresh Campaign History
+
+# Re-fetches the relist chain (property_campaign_history) for every active for-sale property
+# whose ledger row is older than 20h, oldest first. Without it the ledger only refreshed when
+# the core sync's delta or a page view touched a property, so region_dom_distribution's True
+# DOM medians moved with crawler traffic — a 2026-12-09 crawl refreshed ~65k rows and every
+# large market jumped 10-17% overnight. See scripts/worker/refreshCampaignHistory.ts.
+#
+#   TRIGGER — `workflow_run` on the daily sync completing, success or not: the ledger refresh
+#   does not depend on the sync's own outcome, and running after it keeps the two off the VOW
+#   feed at the same time. The sync is dispatched by pg_cron at 03:17 UTC and usually ends
+#   ~05:10, so this runs ~05:10-07:30 UTC.
+#
+#   DEADLINE — the script stops picking up work at 11:00 UTC so daily-metrics (11:35) never
+#   snapshots mid-run; whatever is left (oldest first went first) waits for the next night.
+on:
+  workflow_run:
+    workflows: ['Daily Real Estate Sync']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-campaign-history
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22' # match daily-sync (@supabase/realtime-js needs Node >=22)
+
+      - name: Install Dependencies
+        run: npm ci
+
+      # ~48k properties at 3 workers ≈ 2-2.5h, measured feed latency 50-250 ms/call. The
+      # 11:00 UTC deadline is the real bound; the timeout only catches a hang. A run of
+      # failed feed calls aborts the script with exit 1 (circuit breaker) → red run + email.
+      - name: Refresh Active Campaign History
+        timeout-minutes: 330
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PROPTX_VOW_TOKEN: ${{ secrets.PROPTX_VOW_TOKEN }}
+        run: npx tsx scripts/worker/refreshCampaignHistory.ts --apply
+
+      - name: Notify operator
+        if: always()
+        env:
+          JOB_NAME: Refresh Campaign History
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTS_FROM_EMAIL: ${{ secrets.ALERTS_FROM_EMAIL }}
+          SYNC_ALERT_EMAIL: ${{ secrets.SYNC_ALERT_EMAIL }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+        run: npx tsx scripts/worker/notifyRun.ts

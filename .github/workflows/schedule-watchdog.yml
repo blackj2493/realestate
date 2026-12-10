@@ -70,6 +70,10 @@ jobs:
               // late against; its 06:47 cron is only a backstop. Age is the meaningful check.
               { file: 'nightly-emails.yml', label: 'Nightly Emails',
                 maxAgeHours: 26 },
+              // Also workflow_run off the sync, with no cron at all. Not selfHeal: a re-run
+              // spends ~48k VOW feed calls, which is a decision, not a retry.
+              { file: 'refresh-campaign-history.yml', label: 'Refresh Campaign History',
+                maxAgeHours: 26 },
               { file: 'data-health.yml', label: 'Data Health Canary',
                 maxAgeHours: 26, cronMinutesUtc: [10 * 60 + 41], maxDelayHours: 6, selfHeal: true },
               { file: 'content-data-snapshot.yml', label: 'Content Data Snapshot',

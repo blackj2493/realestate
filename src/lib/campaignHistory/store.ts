@@ -140,9 +140,11 @@ export async function refreshCampaignHistoryForListing(
     vowToken: string | undefined;
     nowMs: number;
     ttlHours?: number;
+    /** Told about a failed feed call (the refresh itself still never throws). */
+    onFeedError?: (err: unknown) => void;
   }
 ): Promise<CampaignHistoryRow | null> {
-  const { propertyHash, addr, subjectEvent, vowToken, nowMs, ttlHours } = params;
+  const { propertyHash, addr, subjectEvent, vowToken, nowMs, ttlHours, onFeedError } = params;
 
   let prior: CampaignHistoryRow | null = null;
   try {
@@ -158,8 +160,9 @@ export async function refreshCampaignHistoryForListing(
 
   let fetched: CampaignEvent[] = [];
   try {
-    fetched = await fetchCampaignsByAddress(addr, vowToken);
-  } catch {
+    fetched = await fetchCampaignsByAddress(addr, vowToken, { onPageError: onFeedError });
+  } catch (err) {
+    onFeedError?.(err);
     fetched = [];
   }
 
