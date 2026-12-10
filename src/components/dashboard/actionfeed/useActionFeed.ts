@@ -10,7 +10,8 @@
  *      persona's lead-board filter ("new AND relevant to how this user invests")
  *
  * Watchlist signals reuse useWatchlistSnapshot() (no new diff logic). New listings
- * reuse fetchNewSinceVisit(). Items are normalized to one shape and sorted by
+ * reuse fetchNewSinceVisit(). Items are normalized to one shape, de-duplicated to one
+ * row per listing (lib/dashboard/today), and sorted by
  * urgency, then by magnitude/recency within each tier.
  */
 
@@ -23,6 +24,7 @@ import { BOARDS } from "@/lib/dashboard/boards";
 import { PERSONA_DASHBOARD } from "@/lib/dashboard/personaDashboard";
 import type { PersonaType } from "@/lib/personas/personaConfig";
 import type { MarketActivityLens } from "@/lib/dashboard/config";
+import { countNewListings, dedupeByListing, type TodayCounts } from "@/lib/dashboard/today";
 
 export type FeedKind =
   | "WATCH_SOLD"
@@ -61,23 +63,39 @@ function personaLeadFilter(persona: PersonaType): string | undefined {
   return leadId ? BOARDS[leadId]?.rawFilterBy : undefined;
 }
 
+/** Rows fetched per market. The headline count comes from the engine's total, not this. */
+const NEW_PAGE = 10;
+
+export interface ActionFeedResult {
+  /** One row per listing, most urgent first. */
+  items: FeedItem[];
+  loading: boolean;
+  /** Every market's new-listings query failed (saved-home rows may still be present). */
+  error: boolean;
+  retry: () => void;
+  counts: TodayCounts;
+}
+
 export function useActionFeed({
   regions,
   lens,
   persona,
   sinceMs,
-  maxItems = 12,
+  maxItems = 50,
 }: {
   regions: string[];
   lens: MarketActivityLens;
   persona: PersonaType;
   sinceMs: number | null;
   maxItems?: number;
-}): { items: FeedItem[]; loading: boolean } {
+}): ActionFeedResult {
   const { changes, loading: watchLoading } = useWatchlistSnapshot();
 
   const [newItems, setNewItems] = useState<FeedItem[]>([]);
   const [newLoading, setNewLoading] = useState(false);
+  const [newError, setNewError] = useState(false);
+  const [pages, setPages] = useState<{ returned: number; found: number; pageSize: number }[]>([]);
+  const [attempt, setAttempt] = useState(0);
 
   // Keys already on the watchlist — never duplicate them as "new". A relisted item's
   // NEW MLS# is itself an active listing, so fold it in too or it shows up twice
@@ -95,6 +113,8 @@ export function useActionFeed({
   useEffect(() => {
     if (sinceMs == null || regions.length === 0) {
       setNewItems([]);
+      setPages([]);
+      setNewError(false);
       return;
     }
     let alive = true;
@@ -102,14 +122,16 @@ export function useActionFeed({
     const extraFilter = personaLeadFilter(persona);
     Promise.allSettled(
       regions.map((r) =>
-        fetchNewSinceVisit(regionArea(r), lens, sinceMs, { extraFilter, limit: 10 })
+        fetchNewSinceVisit(regionArea(r), lens, sinceMs, { extraFilter, limit: NEW_PAGE })
       )
     )
       .then((results) => {
         if (!alive) return;
-        const docs = results.flatMap((res) =>
-          res.status === "fulfilled" ? res.value : []
-        );
+        const ok = results.flatMap((res) => (res.status === "fulfilled" ? [res.value] : []));
+        // Partial failure still shows what loaded; only a total failure is an error state.
+        setNewError(ok.length === 0);
+        setPages(ok.map((p) => ({ returned: p.listings.length, found: p.totalFound, pageSize: p.pageSize })));
+        const docs = ok.flatMap((p) => p.listings);
         const items: FeedItem[] = docs
           .filter((d) => !watchKeys.has(d.id))
           .map((d) => ({
@@ -134,9 +156,9 @@ export function useActionFeed({
     // watchKeys folded in via regionsKey/sinceMs; re-running on every key change
     // would thrash, so we read the latest set inside the effect closure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regionsKey, sinceMs, persona, lens]);
+  }, [regionsKey, sinceMs, persona, lens, attempt]);
 
-  const items = useMemo<FeedItem[]>(() => {
+  const items = useMemo(() => {
     const watch: FeedItem[] = [];
     for (const c of changes) {
       const base = {
@@ -209,10 +231,23 @@ export function useActionFeed({
       }
     }
 
-    return [...watch, ...newItems]
-      .sort((a, b) => (a.priority - b.priority) || (b.rank - a.rank))
-      .slice(0, maxItems);
-  }, [changes, newItems, maxItems]);
+    // Saved homes win: a key on the watchlist is never also shown as "new" (the effect
+    // filters most, and this catches a watchlist that loaded after the fetch landed).
+    const watchSet = new Set(watch.map((w) => w.listingKey));
+    const fresh = dedupeByListing(newItems.filter((n) => !watchSet.has(n.listingKey)));
+    return {
+      all: dedupeByListing([...watch, ...fresh]).sort((a, b) => (a.priority - b.priority) || (b.rank - a.rank)),
+      updates: dedupeByListing(watch).length,
+      freshShown: fresh.length,
+    };
+  }, [changes, newItems]);
 
-  return { items, loading: watchLoading || newLoading };
+  const newCount = countNewListings(pages, items.freshShown);
+  return {
+    items: items.all.slice(0, maxItems),
+    loading: watchLoading || newLoading,
+    error: newError,
+    retry: () => setAttempt((n) => n + 1),
+    counts: { updates: items.updates, newListings: newCount.count, newIsFloor: newCount.isFloor },
+  };
 }

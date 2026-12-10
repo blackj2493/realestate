@@ -117,12 +117,13 @@ export default function NeighbourhoodLeaderboard({
   const mapUrl = regionMapHref(selected);
 
   // One-line row: rank | name (fixed col, so every bar starts on a shared baseline)
-  // | inline range-scaled bar | value | ×n.
+  // | inline range-scaled bar | value | ×n. The fixed columns plus gaps must fit a 360px
+  // phone inside the page gutters, so the name column and gaps shrink below sm.
   const renderRow = (r: CommunityStat, rank: number) => (
     <li key={r.name}>
       <Link
         href={`/properties?lat=${r.lat.toFixed(6)}&lng=${r.lng.toFixed(6)}&z=14`}
-        className="group flex h-11 items-center gap-3 px-3.5 transition-colors hover:bg-cyan-500/5"
+        className="group flex h-11 items-center gap-2 px-3.5 transition-colors hover:bg-cyan-500/5 sm:gap-3"
       >
         <span
           className={`terminal-font w-4 shrink-0 text-right font-mono text-[10px] font-bold ${
@@ -131,7 +132,7 @@ export default function NeighbourhoodLeaderboard({
         >
           {rank}
         </span>
-        <span className="w-36 shrink-0 truncate text-sm font-medium text-foreground group-hover:text-cyan-700 sm:w-48 dark:group-hover:text-cyan-600 dark:hover:text-cyan-300">
+        <span className="w-28 shrink-0 truncate text-sm font-medium text-foreground group-hover:text-cyan-700 sm:w-48 dark:group-hover:text-cyan-600 dark:hover:text-cyan-300">
           {displayName(r.name, selected)}
         </span>
         <span className="h-1.5 min-w-8 flex-1 overflow-hidden rounded-sm bg-muted/30">

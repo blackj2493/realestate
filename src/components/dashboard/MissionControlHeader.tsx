@@ -13,8 +13,9 @@ import { useDiscovery } from "@/lib/discovery/useDiscovery";
  * (centered as the page's centerpiece), and Add Markets.
  *
  * Layout: a 3-column grid on lg+ so the persona lens sits dead-center regardless
- * of how wide the workspace label / button are; stacks and centers on narrow
- * viewports.
+ * of how wide the workspace label / button are. On phones it is ONE row (persona chip
+ * left, Add Markets right) and the workspace label is hidden: the stacked label + caption +
+ * hero button + button took ~200px, the whole first screen above the Today brief.
  */
 export default function MissionControlHeader({
   name,
@@ -29,9 +30,9 @@ export default function MissionControlHeader({
 }) {
   return (
     <div className="border-b border-border/60 bg-background/60">
-      <div className="flex flex-col items-center gap-3 px-4 py-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
+      <div className="flex items-center justify-between gap-3 px-4 py-2 sm:flex-col sm:justify-start sm:py-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
         {/* Left: workspace label */}
-        <span className="terminal-font text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground lg:justify-self-start lg:text-left">
+        <span className="terminal-font hidden text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground sm:inline lg:justify-self-start lg:text-left">
           {name ? (
             <>
               Workspace: <span className="text-foreground">{name}</span> · Dashboard
@@ -47,6 +48,7 @@ export default function MissionControlHeader({
             persona={persona}
             onChange={onPersonaChange}
             caption="Viewing your dashboard as"
+            chipOnMobile
             dataTour="dashboard-persona"
           />
         </div>
@@ -60,7 +62,7 @@ export default function MissionControlHeader({
               useDiscovery.getState().markUsed("dashboard-config");
               onToggleConfig();
             }}
-            className="terminal-font inline-flex shrink-0 items-center gap-1.5 border border-border px-3 py-2 text-[11px] uppercase tracking-wider text-foreground transition-colors hover:border-cyan-500/50 hover:text-cyan-700 dark:hover:text-cyan-300"
+            className="terminal-font inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border border-border px-3 py-2 text-[11px] uppercase tracking-wider text-foreground sm:min-h-0 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 dark:hover:text-cyan-300"
           >
             <Plus className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" /> Add Markets
           </button>

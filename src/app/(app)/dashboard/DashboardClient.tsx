@@ -31,7 +31,7 @@ import RegionDrilldown, { sectionSummary } from "@/components/dashboard/RegionDr
 import WatchlistSection from "@/components/dashboard/WatchlistSection";
 import BubbleSections from "@/components/dashboard/BubbleSections";
 import CityAlertBell from "@/components/dashboard/CityAlertBell";
-import ActionFeed from "@/components/dashboard/actionfeed/ActionFeed";
+import TodayBrief from "@/components/dashboard/actionfeed/TodayBrief";
 import { ModuleHead } from "@/components/daylight/primitives";
 import MarketPicker from "@/components/dashboard/MarketPicker";
 import TrackedMarketsBar from "@/components/dashboard/TrackedMarketsBar";
@@ -287,12 +287,27 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
       <main className="mx-auto max-w-[1600px] space-y-8 pt-6 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         {signedOut ? <SignedOutBar city={SIGNED_OUT_CITY} /> : <PasskeyPrompt />}
 
-        <ActionFeed
+        <TodayBrief
           regions={config.regions}
           lens={config.marketActivity}
           persona={config.persona}
           sinceMs={sinceVisit}
-          title={signedOut ? `New in ${SIGNED_OUT_CITY}` : firstVisit ? "New in the last 7 days" : undefined}
+          mode={
+            signedOut
+              ? { kind: "signedOut", city: SIGNED_OUT_CITY }
+              : firstVisit || sinceVisit === null
+                ? { kind: "firstVisit" }
+                : { kind: "returning", sinceMs: sinceVisit }
+          }
+          onAddMarkets={() => {
+            if (signedOut) return goSignUp();
+            setPickerOpen(true);
+            // The picker renders below the brief; bring it into view on the next frame,
+            // once it exists (it may already be open on a first run).
+            requestAnimationFrame(() =>
+              document.getElementById("market-picker")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            );
+          }}
         />
 
         <WatchlistSection />
@@ -301,6 +316,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
             config.regions directly is what let "Customize Workspace" remove an area from
             the dashboard while its alert row kept emailing, with no UI left to mute it. */}
         {pickerOpen && (
+          <div id="market-picker" className="scroll-mt-4">
           <MarketPicker
             selected={config.regions}
             boards={config.boards}
@@ -309,6 +325,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
             onToggleBoard={toggleBoard}
             onDone={() => setPickerOpen(false)}
           />
+          </div>
         )}
 
         {/* Collapsed picker: the set that drives every panel below, editable in place. */}
