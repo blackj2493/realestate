@@ -31,6 +31,7 @@ export default function PersonaLens({
   compact = false,
   short = false,
   chip = false,
+  chipOnMobile = false,
   dataTour,
 }: {
   persona: PersonaType;
@@ -43,6 +44,10 @@ export default function PersonaLens({
   short?: boolean;
   /** Small chip with the label always shown (the phone map, over the legend). */
   chip?: boolean;
+  /** Small chip below `sm`, the full hero button from `sm` up, and the caption hidden on
+   *  phones (the dashboard header: on a phone the hero button and its caption filled the
+   *  first screen before any content). */
+  chipOnMobile?: boolean;
   /** Optional discovery spotlight anchor (e.g. "dashboard-persona"). */
   dataTour?: string;
 }) {
@@ -63,16 +68,24 @@ export default function PersonaLens({
         "border-[color:var(--dt-gold-line)] bg-[color:var(--dt-gold)] text-white shadow-[0_2px_12px_-2px_rgba(196,125,16,0.6)] hover:bg-[#b06e0c]",
         // DARK (main mode) — the original elevated glass-gold lens, unchanged.
         "dark:border-amber-400/60 dark:bg-amber-400/10 dark:text-amber-300 dark:shadow-[0_0_24px_-6px_rgba(251,191,36,0.55)] dark:hover:border-amber-300/80 dark:hover:bg-amber-400/20",
-        chip ? "min-h-[36px] gap-1.5 px-2.5 py-1.5" : compact ? "gap-2 px-3 py-2" : "gap-2.5 px-4 py-2.5"
+        chip
+          ? "min-h-[36px] gap-1.5 px-2.5 py-1.5"
+          : compact
+            ? "gap-2 px-3 py-2"
+            : chipOnMobile
+              ? "min-h-[44px] gap-1.5 px-3 py-1.5 sm:min-h-0 sm:gap-2.5 sm:px-4 sm:py-2.5"
+              : "gap-2.5 px-4 py-2.5"
       )}
     >
-      <ActiveIcon className={cn("shrink-0", compact || chip ? "h-3.5 w-3.5" : "h-4 w-4")} />
+      <ActiveIcon
+        className={cn("shrink-0", compact || chip ? "h-3.5 w-3.5" : chipOnMobile ? "h-3.5 w-3.5 sm:h-4 sm:w-4" : "h-4 w-4")}
+      />
       {/* Compact (terminal): label hides on phones so the chip can't overflow onto
           the search/bell in the crowded top row; sm+ shows it. */}
       <span
         className={cn(
           "font-semibold uppercase tracking-[0.15em]",
-          chip ? "text-[11px]" : compact ? "hidden text-xs sm:inline" : "text-sm"
+          chip ? "text-[11px]" : compact ? "hidden text-xs sm:inline" : chipOnMobile ? "text-[11px] sm:text-sm" : "text-sm"
         )}
       >
         {label}
@@ -89,7 +102,12 @@ export default function PersonaLens({
   return (
     <div className="flex flex-col items-center gap-1">
       {caption && (
-        <span className="terminal-font text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        <span
+          className={cn(
+            "terminal-font text-[10px] uppercase tracking-[0.2em] text-muted-foreground",
+            chipOnMobile && "hidden sm:inline"
+          )}
+        >
           {caption}
         </span>
       )}

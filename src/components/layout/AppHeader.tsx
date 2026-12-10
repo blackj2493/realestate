@@ -136,7 +136,9 @@ export default function AppHeader({
               <Search className="h-5 w-5" />
             </button>
           )}
-          <ThemeToggle className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-primary" />
+          {/* Below sm the toggle lives in the MobileNav drawer: with the back chevron, search,
+              bell and menu, the row measured 385px and scrolled sideways on 375px phones. */}
+          <ThemeToggle className="hidden h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-primary sm:inline-flex" />
           <WatchlistAlertsBell />
           {/* Sign in/out is the widest control (~90px) — below md it lives in the
               MobileNav drawer instead (both variants now render that drawer), so

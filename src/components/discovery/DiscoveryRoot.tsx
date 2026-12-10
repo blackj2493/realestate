@@ -130,6 +130,33 @@ export default function DiscoveryRoot() {
     };
   }, [nudge, isMobile, surface, dismissNudge]);
 
+  // Phones: tuck the floating launcher away while the user scrolls DOWN and bring it back on
+  // any scroll up (or near the top). Always on screen, it sat over list rows and prices on
+  // the dashboard. The 8px dead-band ignores jitter from momentum scrolling.
+  const [scrolledAway, setTucked] = React.useState(false);
+  const tucked = isMobile && scrolledAway;
+  React.useEffect(() => {
+    if (!isMobile) return;
+    let lastY = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        if (y < 120) setTucked(false);
+        else if (y > lastY + 8) setTucked(true);
+        else if (y < lastY - 8) setTucked(false);
+        if (Math.abs(y - lastY) > 8 || y < 120) lastY = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [isMobile]);
+
   // Signed-in only: a new visitor never saw the old features, so a "what's new"
   // count means nothing to them. The guide's What's-new tab stays available.
   const unseenNew =
@@ -223,10 +250,13 @@ export default function DiscoveryRoot() {
           type="button"
           onClick={() => openGuide("page")}
           aria-label="Open feature guide"
+          aria-hidden={tucked || undefined}
+          tabIndex={tucked ? -1 : undefined}
           className={cn(
             // `dark` for the same reason as the nudge above — a root-mounted floater that
             // stays one shade over every page.
-            "dark fixed right-4 z-[130] inline-flex items-center gap-2 border border-slate-700 bg-slate-900/95 px-3 py-2.5 text-slate-200 shadow-xl backdrop-blur transition-colors hover:border-cyan-500/60 hover:text-cyan-200",
+            "dark fixed right-4 z-[130] inline-flex items-center gap-2 border border-slate-700 bg-slate-900/95 px-3 py-2.5 text-slate-200 shadow-xl backdrop-blur transition-[color,border-color,transform,opacity] duration-200 hover:border-cyan-500/60 hover:text-cyan-200",
+            tucked && "pointer-events-none translate-y-[150%] opacity-0",
             // On the terminal's phone map the bottom strip (map tools · List/Map) owns the
             // bottom row, so the launcher sits just above it.
             surface === "terminal" && isMobile

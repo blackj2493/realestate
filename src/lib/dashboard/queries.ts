@@ -285,14 +285,16 @@ export async function fetchNewSinceVisit(
   lens: MarketActivityLens,
   sinceMs: number,
   opts: { extraFilter?: string; limit?: number } = {}
-): Promise<ListingDocument[]> {
+): Promise<{ listings: ListingDocument[]; totalFound: number; pageSize: number }> {
   const { extraFilter, limit = 10 } = opts;
+  const pageSize = Math.min(limit, 100);
   const res = await searchListings({
     query: '*',
     rawFilterBy: combine(buildSinceFilter(area, lens, sinceMs), extraFilter),
     sortBy: 'EntryTimestamp',
     sortOrder: 'desc',
-    perPage: Math.min(limit, 100),
+    perPage: pageSize,
   });
-  return res.listings;
+  // totalFound lets the Today brief say "37 new" while holding a 10-row page.
+  return { listings: res.listings, totalFound: res.totalFound, pageSize };
 }

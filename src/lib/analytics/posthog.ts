@@ -219,6 +219,19 @@ export type AnalyticsEvents = {
   };
   'pwa_installed': { platform: string };
   'pwa_update_applied': { version?: string };
+
+  // ── Dashboard Today brief ─────────────────────────────────────────────────
+  // `dashboard_today_viewed` fires once per dashboard load, after the brief settles, so
+  // returning-visit retention can be read straight off it (mode = returning).
+  'dashboard_today_viewed': {
+    mode: 'returning' | 'firstVisit' | 'signedOut';
+    updates: number;
+    newListings: number;
+    state: 'items' | 'empty' | 'error' | 'no_markets';
+  };
+  'dashboard_today_item_clicked': { kind: string; position: number };
+  'dashboard_today_expanded': { hidden: number };
+  'dashboard_today_retry': Record<string, never>;
 };
 
 /** Capture a typed product event. No-ops when analytics is unconfigured. */
