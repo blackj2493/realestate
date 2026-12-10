@@ -15,6 +15,8 @@ import WatchlistPulseStrip from "./WatchlistPulseStrip";
 import { ListingThumbnail } from "@/components/listing/ListingThumbnail";
 import SignInLink from "@/components/auth/SignInLink";
 import { ModuleHead, StatusLight, type StatusTone } from "@/components/daylight/primitives";
+import CardFacts from "./CardFacts";
+import { useCardFacts } from "@/lib/dashboard/useCardFacts";
 
 function Thumb({ item }: { item: WatchItem }) {
   return (
@@ -79,6 +81,14 @@ export default function WatchlistSection() {
   const { changes, rollup, loading } = useWatchlistSnapshot();
   const [expanded, setExpanded] = useState(false);
 
+  const visible = expanded ? changes : changes.slice(0, LIMIT);
+  // Facts (monthly cost, sold band) only make sense for a home still for sale: an active
+  // card's own key, or a relisted card's NEW key. Sold / off-market cards ask for nothing.
+  const factKeys = visible.flatMap((c) =>
+    c.disposition?.kind === "relisted" ? [c.disposition.newKey] : c.offMarket ? [] : [c.item.listing_key]
+  );
+  const cardFacts = useCardFacts(factKeys);
+
   // While hydrating, render nothing (the snapshot hook resolves quickly).
   if (loading) return null;
 
@@ -134,7 +144,7 @@ export default function WatchlistSection() {
       <WatchlistPulseStrip rollup={rollup} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-        {(expanded ? changes : changes.slice(0, LIMIT)).map((change) => {
+        {visible.map((change) => {
           const item = change.item;
           // A relisted listing follows the property to its new live MLS# (new link + ask).
           const relist = change.disposition?.kind === "relisted" ? change.disposition : null;
@@ -175,7 +185,17 @@ export default function WatchlistSection() {
                       doc; off-market cards hydrate the real brokerage from the disposition;
                       a "Brokerage unavailable" placeholder is the last-resort fallback so
                       the attribution line is never simply omitted. */}
-                  <p className="truncate text-xs text-foreground">{brokerage || "Brokerage unavailable"}</p>
+                  {/* Wraps, never truncates: on a 2-column phone grid "HOMEART REALTY SE…" hid
+                      the name §6.3(c) requires us to show. */}
+                  <p className="break-words text-xs text-foreground">{brokerage || "Brokerage unavailable"}</p>
+                  {(relist || !change.offMarket) && (
+                    <CardFacts
+                      facts={cardFacts.facts[linkKey]}
+                      ask={price}
+                      loading={cardFacts.loading}
+                      rangeLocked={cardFacts.rangeLocked}
+                    />
+                  )}
                 </div>
               </Link>
             </div>
