@@ -36,6 +36,7 @@ import { ModuleHead } from "@/components/daylight/primitives";
 import MarketPicker from "@/components/dashboard/MarketPicker";
 import TrackedMarketsBar from "@/components/dashboard/TrackedMarketsBar";
 import MarketTemperature from "@/components/dashboard/MarketTemperature";
+import BudgetCard from "@/components/dashboard/BudgetCard";
 import AlertFilterPrompt from "@/components/dashboard/AlertFilterPrompt";
 import PasskeyPrompt from "@/components/auth/PasskeyPrompt";
 import SignedOutBar, { DASHBOARD_SIGN_UP_HREF } from "@/components/dashboard/SignedOutBar";
@@ -241,6 +242,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
   const updateLens = (lens: MarketActivityLens) =>
     update({ ...config, marketActivity: lens, alertPromptDismissed: false });
   const dismissAlertPrompt = () => update({ ...config, alertPromptDismissed: true });
+  const dismissBudgetPrompt = () => update({ ...config, budgetPromptDismissed: true });
   const updatePersona = (persona: PersonaType) => update({ ...config, persona });
   // Boards have no server-side twin the way areas do (see MarketPicker), so unlike
   // addRegion/removeRegion this is a plain config write.
@@ -310,6 +312,17 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
             );
           }}
         />
+
+        {/* Above the saved homes, because it changes them: each card says whether it fits.
+            Personal (income), so never for a signed-out visitor. */}
+        {!signedOut && (
+          <BudgetCard
+            regions={config.regions}
+            firstVisit={firstVisit}
+            dismissed={config.budgetPromptDismissed === true}
+            onDismiss={dismissBudgetPrompt}
+          />
+        )}
 
         <WatchlistSection />
 

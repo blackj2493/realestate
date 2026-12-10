@@ -232,6 +232,19 @@ export type AnalyticsEvents = {
   'dashboard_today_item_clicked': { kind: string; position: number };
   'dashboard_today_expanded': { hidden: number };
   'dashboard_today_retry': Record<string, never>;
+
+  // ── Dashboard budget profile ──────────────────────────────────────────────
+  // Never carries a dollar figure: income and savings stay in buyer_budget (migration 184).
+  'dashboard_budget_prompt_viewed': { firstVisit: boolean };
+  'dashboard_budget_opened': { from: 'prompt' | 'edit' };
+  'dashboard_budget_saved': {
+    hasIncome: boolean;
+    hasDebts: boolean;
+    firstTime: boolean;
+    result: 'income' | 'cash' | 'savings_only' | 'ceiling' | 'no_cash' | 'no_income';
+  };
+  'dashboard_budget_cleared': Record<string, never>;
+  'dashboard_budget_dismissed': Record<string, never>;
 };
 
 /** Capture a typed product event. No-ops when analytics is unconfigured. */

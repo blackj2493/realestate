@@ -150,6 +150,11 @@ export interface DashboardConfig {
    * once more. Optional — absent from every config written before this field existed.
    */
   alertPromptDismissed?: boolean;
+  /**
+   * True once the user hid the "see what you can afford" prompt (BudgetCard). The budget
+   * itself is NOT here: it holds income, so it lives in buyer_budget (migration 184).
+   */
+  budgetPromptDismissed?: boolean;
 }
 
 /**
@@ -348,6 +353,7 @@ export function normalizeConfig(raw: unknown): DashboardConfig {
     persona: isPersona(parsed.persona) ? parsed.persona : DEFAULT_PERSONA,
     lastVisitAt: typeof parsed.lastVisitAt === 'number' ? parsed.lastVisitAt : null,
     alertPromptDismissed: parsed.alertPromptDismissed === true,
+    budgetPromptDismissed: parsed.budgetPromptDismissed === true,
   };
 }
 
