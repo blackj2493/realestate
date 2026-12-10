@@ -245,6 +245,17 @@ export type AnalyticsEvents = {
   };
   'dashboard_budget_cleared': Record<string, never>;
   'dashboard_budget_dismissed': Record<string, never>;
+
+  // ── Dashboard My home ─────────────────────────────────────────────────────
+  // Never carries the address: only the shape of the answer.
+  'dashboard_my_home_prompt_viewed': { goal: string | null; prefilled: boolean };
+  'dashboard_my_home_opened': { from: 'prompt' | 'edit' };
+  'dashboard_my_home_saved': { subType: string; hasBeds: boolean; community: boolean; postal: boolean };
+  'dashboard_my_home_not_found': Record<string, never>;
+  'dashboard_my_home_removed': Record<string, never>;
+  'dashboard_my_home_dismissed': Record<string, never>;
+  'dashboard_my_home_viewed': { range: boolean; sales: number; locked: boolean };
+  'dashboard_my_home_street_clicked': Record<string, never>;
 };
 
 /** Capture a typed product event. No-ops when analytics is unconfigured. */

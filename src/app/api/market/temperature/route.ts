@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { unstable_cache } from "next/cache";
 import { getConsumer } from "@/lib/auth/requireConsumer";
-import { getServiceRoleClient } from "@/lib/supabase/client";
-import { buildTemperature, temperatureFrom, type MarketTemperature } from "@/lib/dashboard/marketTemperature";
+import { temperatureFrom } from "@/lib/dashboard/marketTemperature";
+import { cachedTemperature } from "@/lib/dashboard/marketTemperatureServer";
 
 export const dynamic = "force-dynamic"; // caching handled by unstable_cache per region
 
@@ -17,20 +16,6 @@ export const dynamic = "force-dynamic"; // caching handled by unstable_cache per
  */
 
 const MAX_REGIONS = 12;
-
-async function load(region: string, from: string): Promise<MarketTemperature> {
-  const sb = getServiceRoleClient();
-  const { data, error } = await sb.rpc("region_market_temperature", { p_region: region, p_from: from });
-  // Throw, so unstable_cache never stores a failure.
-  if (error) throw new Error(error.message);
-  return buildTemperature(data);
-}
-
-// Keyed on the region AND the start month, so the cache turns over when a month completes.
-const cached = (region: string, from: string) =>
-  unstable_cache(() => load(region, from), ["market-temperature", "v1", region.toLowerCase(), from], {
-    revalidate: 43_200,
-  })();
 
 export async function GET(req: NextRequest) {
   const raw = new URL(req.url).searchParams.get("regions") ?? "";
@@ -49,7 +34,7 @@ export async function GET(req: NextRequest) {
   const markets = await Promise.all(
     regions.map(async (region) => {
       try {
-        return { region, temperature: await cached(region, from) };
+        return { region, temperature: await cachedTemperature(region, from) };
       } catch (e) {
         console.error("[market/temperature]", region, (e as Error)?.message ?? e);
         return { region, error: true };

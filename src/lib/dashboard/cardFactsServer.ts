@@ -93,7 +93,8 @@ async function queryRange(c: Cohort): Promise<SoldRange | null> {
   return pickRange(data as RangeRow[] | null);
 }
 
-function cachedRange(c: Cohort): Promise<SoldRange | null> {
+/** One cohort's band, cached 12h. Also used by the My home section (myHomeServer.ts). */
+export function cachedRange(c: Cohort): Promise<SoldRange | null> {
   const key = JSON.stringify([c.regions, c.fsa, c.subTypes, c.bedsMin, c.bedsMax, c.cutoff]);
   return unstable_cache(() => queryRange(c), ["sold-price-range", "v1", key], { revalidate: 43_200 })();
 }

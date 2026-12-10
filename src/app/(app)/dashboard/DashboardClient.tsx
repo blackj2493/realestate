@@ -37,6 +37,7 @@ import MarketPicker from "@/components/dashboard/MarketPicker";
 import TrackedMarketsBar from "@/components/dashboard/TrackedMarketsBar";
 import MarketTemperature from "@/components/dashboard/MarketTemperature";
 import BudgetCard from "@/components/dashboard/BudgetCard";
+import MyHomeCard from "@/components/dashboard/MyHomeCard";
 import AlertFilterPrompt from "@/components/dashboard/AlertFilterPrompt";
 import PasskeyPrompt from "@/components/auth/PasskeyPrompt";
 import SignedOutBar, { DASHBOARD_SIGN_UP_HREF } from "@/components/dashboard/SignedOutBar";
@@ -243,6 +244,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
     update({ ...config, marketActivity: lens, alertPromptDismissed: false });
   const dismissAlertPrompt = () => update({ ...config, alertPromptDismissed: true });
   const dismissBudgetPrompt = () => update({ ...config, budgetPromptDismissed: true });
+  const dismissMyHomePrompt = () => update({ ...config, myHomePromptDismissed: true });
   const updatePersona = (persona: PersonaType) => update({ ...config, persona });
   // Boards have no server-side twin the way areas do (see MarketPicker), so unlike
   // addRegion/removeRegion this is a plain config write.
@@ -322,6 +324,11 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
             dismissed={config.budgetPromptDismissed === true}
             onDismiss={dismissBudgetPrompt}
           />
+        )}
+
+        {/* The owner's side: what homes like theirs sell for. Personal, so signed in only. */}
+        {!signedOut && (
+          <MyHomeCard dismissed={config.myHomePromptDismissed === true} onDismiss={dismissMyHomePrompt} />
         )}
 
         <WatchlistSection />
