@@ -16,10 +16,11 @@
  * a non-consumer sees the for-sale count and a sign-in line instead.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Home, X } from "lucide-react";
-import { ModuleHead } from "@/components/daylight/primitives";
+import { ModuleHead, StatusLight } from "@/components/daylight/primitives";
+import { formatRegionParts } from "@/lib/regions/formatRegionLabel";
 import SellerAddressField from "@/components/auth/SellerAddressField";
 import SellingPlanCard from "@/components/address/SellingPlanCard";
 import { track } from "@/lib/analytics/posthog";
@@ -27,7 +28,7 @@ import { formatPrice } from "@/lib/utils";
 import { addressProfileHref } from "@/lib/search/searchTarget";
 import { shortMoney, type SoldRange } from "@/lib/dashboard/cardFacts";
 import { VERDICT_LABEL, temperatureSentence } from "@/lib/dashboard/marketTemperature";
-import { HOME_TYPES, bedsBaths, homeLabel, type HomeType, type NearbySale, type OwnerHome } from "@/lib/dashboard/myHome";
+import { HOME_TYPES, bedsBaths, homeLabel, type HomeType, type OwnerHome } from "@/lib/dashboard/myHome";
 import { priceChangePath } from "@/lib/data/priceChange";
 import type { HomeFacts } from "@/lib/dashboard/myHomeServer";
 import type { SignupGoal } from "@/lib/auth/signupIntent";
@@ -166,7 +167,6 @@ function fullAddress(home: OwnerHome): string {
   return home.unit ? `${home.unit}-${home.address}` : home.address;
 }
 
-/** "detached homes" / "townhouses" — the plural for the competition line. */
 const TYPE_PLURAL: Record<HomeType, string> = {
   Detached: "detached homes",
   "Semi-Detached": "semi-detached homes",
@@ -174,8 +174,17 @@ const TYPE_PLURAL: Record<HomeType, string> = {
   "Condo Apartment": "condo apartments",
 };
 
-const LINE_LABEL = "terminal-font text-[9px] uppercase tracking-wider text-muted-foreground";
+const SECTION_LABEL = "terminal-font text-[10px] font-bold uppercase tracking-wider text-muted-foreground";
 
+/** "7711 - Barrhaven - Half Moon Bay" → "Barrhaven - Half Moon Bay". */
+const areaName = (raw: string) => formatRegionParts(raw).name;
+
+/**
+ * The owner's view, built to be scanned (owner feedback 2026-12-11: "too much text"): the
+ * sold range as one figure and a bar, four stat tiles, then two short rows of small photo
+ * cards (sold near you, for sale like yours) that scroll sideways on a phone. Sentences are
+ * kept for the one caveat that matters (real sales, not an estimate).
+ */
 function HomeView({
   home,
   facts,
@@ -189,21 +198,21 @@ function HomeView({
   goal: SignupGoal | null;
   onEdit: () => void;
 }) {
-  // The offer is one line unless they told us at signup that they are selling: it used to
-  // be a full-screen card under every owner's facts (owner feedback 2026-12-11).
+  // The offer is one line unless they told us at signup that they are selling.
   const [planOpen, setPlanOpen] = useState(goal === "selling");
   const streetHref = addressProfileHref(`${fullAddress(home)}, ${home.city}`);
   const mapHref = `/properties?lat=${home.lat.toFixed(5)}&lng=${home.lng.toFixed(5)}&z=14`;
+  const comp = facts?.competition ?? null;
+  const sales = !locked && facts ? facts.sales : [];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="border border-border bg-card p-3">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-base font-bold text-foreground">{fullAddress(home)}</p>
             <p className="text-xs text-muted-foreground">
-              {homeLabel(home)} · {home.cityRegion ? `${home.cityRegion}, ` : ""}
-              {home.city}
+              {homeLabel(home)} · {home.cityRegion ? areaName(home.cityRegion) : home.city}
             </p>
           </div>
           <button
@@ -228,34 +237,65 @@ function HomeView({
           ) : facts?.rangeFailed ? (
             <p className="text-sm text-muted-foreground">Sold prices could not load. Refresh to try again.</p>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              Too few homes like yours sold nearby in the last 12 months to show a range.
-            </p>
+            <p className="text-sm text-muted-foreground">Too few homes like yours sold nearby in the last 12 months to show a range.</p>
           )}
         </div>
 
-<MarketLines home={home} facts={facts} mapHref={mapHref} />
+        <StatTiles home={home} facts={facts} mapHref={mapHref} />
       </div>
 
-      {!locked && facts && <SalesList sales={facts.sales} failed={facts.salesFailed === true} />}
+      {!locked && facts && (
+        <CardRow
+          title="Sold near you · 90 days"
+          empty={facts.salesFailed ? "Recent sales could not load. Refresh to try again." : "No homes like yours sold within 2 km in the last 90 days."}
+        >
+          {sales.map((s) => (
+            <MiniCard
+              key={s.id}
+              href={addressProfileHref(`${s.address}, ${home.city}`)}
+              imageUrl={s.imageUrl ?? null}
+              alt={s.address}
+              tag="Sold"
+              price={s.closePrice}
+              address={s.address}
+              detail={[bedsBaths(s.beds, s.baths), soldMonth(s.soldDateMs)].filter(Boolean).join(" · ")}
+              brokerage={s.brokerage}
+            />
+          ))}
+        </CardRow>
+      )}
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      {comp && comp.homes.length > 0 && (
+        <CardRow
+          title={`For sale like yours · ${comp.nearest100 ? "nearby" : "2 km"}`}
+          more={{ href: mapHref, label: `All ${comp.count.toLocaleString("en-CA")} on the map →` }}
+        >
+          {comp.homes.map((h) => (
+            <MiniCard
+              key={h.id}
+              href={`/properties/${h.id}`}
+              imageUrl={h.imageUrl}
+              alt={h.address}
+              price={h.price}
+              address={h.address}
+              detail={[bedsBaths(h.beds, h.baths), h.dom != null ? `${h.dom} d listed` : null].filter(Boolean).join(" · ")}
+              brokerage={h.brokerage}
+            />
+          ))}
+        </CardRow>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
         {streetHref && (
           <Link
             href={streetHref}
             onClick={() => track("dashboard_my_home_street_clicked", {})}
             className="font-bold text-cyan-700 hover:underline dark:text-cyan-400"
           >
-            See every sale on your street →
+            Every sale on your street →
           </Link>
         )}
-      </div>
-
-      {planOpen ? (
-        <SellingPlanCard address={`${fullAddress(home)}, ${home.city}`} />
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          Want a written price opinion for your home?{" "}
+        {!planOpen && (
           <button
             type="button"
             onClick={() => {
@@ -264,84 +304,175 @@ function HomeView({
             }}
             className="font-bold text-cyan-700 hover:underline dark:text-cyan-400"
           >
-            Get a free selling plan →
+            Free selling plan →
           </button>
+        )}
+      </div>
+
+      {planOpen && <SellingPlanCard address={`${fullAddress(home)}, ${home.city}`} />}
+    </div>
+  );
+}
+
+/** Four figures in a 2×2 (phone) or 4-across grid. A tile with no figure is left out. */
+function StatTiles({ home, facts, mapHref }: { home: OwnerHome; facts: HomeFacts | null; mapHref: string }) {
+  const pc = facts?.priceChange ?? null;
+  const comp = facts?.competition ?? null;
+  const t = facts?.temperature ?? null;
+  const tiles: { key: string; label: string; value: ReactNode; sub?: ReactNode }[] = [];
+  if (pc) {
+    tiles.push({
+      key: "change",
+      label: "Price change, 1 yr",
+      value: pc.significant ? (
+        <span className={pc.pct < 0 ? "text-rose-700 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"}>
+          {pc.pct < 0 ? "−" : "+"}
+          {Math.abs(pc.pct).toFixed(1)}%
+        </span>
+      ) : (
+        "No clear change"
+      ),
+      sub: (
+        <Link href={priceChangePath(pc.slug)} className="hover:underline">
+          Same {pc.what}, {pc.city}
+        </Link>
+      ),
+    });
+  }
+  if (comp) {
+    tiles.push({
+      key: "forSale",
+      label: "For sale like yours",
+      value: (
+        <Link href={mapHref} className="text-cyan-700 hover:underline dark:text-cyan-400">
+          {comp.count.toLocaleString("en-CA")}
+        </Link>
+      ),
+      sub: comp.nearest100 ? "Nearest 100 listings" : "Within 2 km",
+    });
+    if (comp.medianAsking) tiles.push({ key: "ask", label: "Their median ask", value: shortMoney(comp.medianAsking) });
+    if (comp.medianDaysListed != null) tiles.push({ key: "days", label: "Median days listed", value: Math.round(comp.medianDaysListed).toString() });
+  } else if (facts?.forSale) {
+    tiles.push({
+      key: "forSale",
+      label: `${TYPE_PLURAL[home.subType]} for sale`,
+      value: "0",
+      sub: (
+        <Link href={mapHref} className="hover:underline">
+          {facts.forSale.total.toLocaleString("en-CA")} other homes within 2 km
+        </Link>
+      ),
+    });
+  }
+  if (tiles.length === 0 && !t?.verdict) return null;
+  return (
+    <div className="mt-3 border-t border-border pt-3">
+      {tiles.length > 0 && (
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-4">
+          {tiles.map((x) => (
+            <div key={x.key} className="min-w-0">
+              <dt className="terminal-font text-[9px] uppercase tracking-wider text-muted-foreground">{x.label}</dt>
+              <dd className="terminal-font text-lg font-bold tabular-nums text-foreground">{x.value}</dd>
+              {x.sub && <dd className="text-[11px] text-muted-foreground">{x.sub}</dd>}
+            </div>
+          ))}
+        </dl>
+      )}
+      {t?.verdict && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          <span className="font-bold text-foreground">{VERDICT_LABEL[t.verdict]}</span> in{" "}
+          {facts?.temperatureArea ? areaName(facts.temperatureArea) : home.city}. {temperatureSentence(t)}
         </p>
       )}
     </div>
   );
 }
 
-/**
- * Three lines an owner can act on: where prices in the city are going for homes like theirs,
- * what they would compete with if they listed, and the city's market. Each line is left out
- * when its fact is missing, rather than shown as "Not available".
- */
-function MarketLines({
-  home,
-  facts,
-  mapHref,
+/** A titled row of small cards: scrolls sideways on a phone, wraps into a grid on desktop. */
+function CardRow({
+  title,
+  empty,
+  more,
+  children,
 }: {
-  home: OwnerHome;
-  facts: HomeFacts | null;
-  mapHref: string;
+  title: string;
+  empty?: string;
+  more?: { href: string; label: string };
+  children: ReactNode[];
 }) {
-  const pc = facts?.priceChange ?? null;
-  const comp = facts?.competition ?? null;
-  const t = facts?.temperature ?? null;
-  const where = comp?.nearest100 ? "among the 100 nearest listings" : "within 2 km";
   return (
-    <ul className="mt-3 space-y-3 border-t border-border pt-3 text-sm text-foreground">
-      {pc && (
-        <li>
-          <p className={LINE_LABEL}>Prices in {pc.city}</p>
-          <p>
-            {pc.significant
-              ? `The same ${pc.what} sold for ${Math.abs(pc.pct).toFixed(1)}% ${pc.pct < 0 ? "less" : "more"} in the last 12 months than a year earlier.`
-              : `The same ${pc.what} sold for about the same as a year earlier.`}{" "}
-            <Link href={priceChangePath(pc.slug)} className="text-xs text-cyan-700 hover:underline dark:text-cyan-400">
-              How we measure →
-            </Link>
-          </p>
-        </li>
-      )}
-      <li>
-        <p className={LINE_LABEL}>Your competition</p>
-        {comp ? (
-          <p>
-            <Link href={mapHref} className="font-bold text-cyan-700 hover:underline dark:text-cyan-400">
-              {comp.count.toLocaleString("en-CA")} {TYPE_PLURAL[home.subType]}
-            </Link>{" "}
-            for sale {where}
-            {comp.medianAsking ? `, median ask ${formatPrice(comp.medianAsking)}` : ""}
-            {comp.medianDaysListed != null ? `, listed for a median ${Math.round(comp.medianDaysListed)} days` : ""}.
-          </p>
-        ) : facts?.forSale ? (
-          <p>
-            No {TYPE_PLURAL[home.subType]} for sale near you.{" "}
-            <Link href={mapHref} className="text-cyan-700 hover:underline dark:text-cyan-400">
-              {facts.forSale.total.toLocaleString("en-CA")} other homes
-            </Link>{" "}
-            are for sale within 2 km.
-          </p>
-        ) : (
-          <p className="text-muted-foreground">Homes for sale near you could not load. Refresh to try again.</p>
+    <div>
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <p className={SECTION_LABEL}>{title}</p>
+        {more && (
+          <Link href={more.href} className="shrink-0 text-xs font-bold text-cyan-700 hover:underline dark:text-cyan-400">
+            {more.label}
+          </Link>
         )}
-      </li>
-      {t?.verdict ? (
-        <li>
-          <p className={LINE_LABEL}>{home.city} market</p>
-          <p>
-            <span className="font-bold">{VERDICT_LABEL[t.verdict]}.</span> {temperatureSentence(t)}
-          </p>
-        </li>
-      ) : null}
-    </ul>
+      </div>
+      {children.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{empty}</p>
+      ) : (
+        <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** One small home card. The brokerage line is mandatory on every listing shown (TRREB §6.3(c)). */
+function MiniCard({
+  href,
+  imageUrl,
+  alt,
+  tag,
+  price,
+  address,
+  detail,
+  brokerage,
+}: {
+  href: string | null;
+  imageUrl: string | null;
+  alt: string;
+  tag?: string;
+  price: number;
+  address: string;
+  detail: string;
+  brokerage: string | null;
+}) {
+  const body = (
+    <>
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+        {imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- MLS photos are never optimized (cost + TRREB watermark)
+          <img src={imageUrl} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+        ) : null}
+        {tag && (
+          <StatusLight tone="sold" className="absolute left-1 top-1">
+            {tag}
+          </StatusLight>
+        )}
+      </div>
+      <div className="space-y-0.5 p-2">
+        <p className="terminal-font text-sm font-bold tabular-nums text-foreground">{shortMoney(price)}</p>
+        <p className="truncate text-[11px] text-foreground">{address}</p>
+        {detail && <p className="text-[11px] text-muted-foreground">{detail}</p>}
+        <p className="break-words text-[10px] leading-tight text-muted-foreground">{brokerage || "Brokerage unavailable"}</p>
+      </div>
+    </>
+  );
+  const cls = "block w-[148px] shrink-0 snap-start border border-border bg-card sm:w-auto";
+  return href ? (
+    <Link href={href} className={`${cls} hover:border-cyan-600`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
 function RangeBlock({ range }: { range: SoldRange }) {
-  const where = range.rung === "community" ? "in your community" : "in your postal area";
   const span = range.p90 - range.p10;
   const at = (v: number) => (span > 0 ? Math.max(0, Math.min(100, ((v - range.p10) / span) * 100)) : 50);
   return (
@@ -362,40 +493,10 @@ function RangeBlock({ range }: { range: SoldRange }) {
         <span>{shortMoney(range.p10)}</span>
         <span>{shortMoney(range.p90)}</span>
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Middle sale {formatPrice(range.p50)}. The middle half of {range.n} sales {where} in the last 12 months. Real sales, not
-        an estimate of your home.
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        Middle sale {shortMoney(range.p50)} · {range.n} sales {range.rung === "community" ? "in your community" : "in your postal area"} · 12 months.
+        Real sales, not an estimate.
       </p>
-    </div>
-  );
-}
-
-function SalesList({ sales, failed }: { sales: NearbySale[]; failed: boolean }) {
-  return (
-    <div className="border border-border bg-card p-3">
-      <p className="terminal-font text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-        Latest sales like yours · 2 km · 90 days
-      </p>
-      {failed ? (
-        <p className="mt-2 text-sm text-muted-foreground">Recent sales could not load. Refresh to try again.</p>
-      ) : sales.length === 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">No homes like yours sold within 2 km in the last 90 days.</p>
-      ) : (
-        <ul className="mt-2 divide-y divide-border">
-          {sales.map((s) => (
-            <li key={s.id} className="flex items-start justify-between gap-3 py-2">
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground">{s.address}</p>
-                <p className="text-xs text-muted-foreground">
-                  {[s.subType, bedsBaths(s.beds, s.baths), `Sold ${soldMonth(s.soldDateMs)}`].filter(Boolean).join(" · ")}
-                </p>
-                {s.brokerage && <p className="text-[11px] text-muted-foreground">Brokerage: {s.brokerage}</p>}
-              </div>
-              <p className="terminal-font shrink-0 text-sm font-bold tabular-nums text-foreground">{formatPrice(s.closePrice)}</p>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
