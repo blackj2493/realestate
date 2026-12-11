@@ -13,7 +13,7 @@ import Link from "next/link";
 import { ChevronRight, Lock } from "lucide-react";
 import SignInLink from "@/components/auth/SignInLink";
 import { ledgerRowHref } from "@/lib/address/streetLedger";
-import type { StreetLedgerGated, StreetLedgerPublic } from "@/lib/address/streetLedger";
+import type { LedgerSale, StreetLedgerGated, StreetLedgerPublic } from "@/lib/address/streetLedger";
 
 const MAX_DOTS = 10;
 
@@ -33,6 +33,27 @@ function fmtDate(dateISO: string): string {
 /** Street-level move vs the previous (older) recorded sale — an insight neither
  *  HouseSigma nor Realtor.ca surface inline. Different homes, so it's labelled as a
  *  street trajectory, never a same-home appreciation figure. */
+const SHORT_TYPE: Record<string, string> = {
+  "Att/Row/Townhouse": "Townhouse",
+  "Semi-Detached": "Semi",
+  "Condo Apartment": "Condo",
+  "Condo Townhouse": "Condo town",
+};
+
+/**
+ * One short line about the home: "Detached · 4+1 bd · 3 ba · ~2,750 sq ft". The size is the
+ * midpoint of TRREB's band, so it says "~". Missing facts are left out. Exported for tests.
+ */
+export function ledgerDetail(s: LedgerSale): string {
+  const parts: string[] = [];
+  if (s.subType) parts.push(SHORT_TYPE[s.subType] ?? s.subType);
+  if (s.beds != null && s.beds > 0) parts.push(`${s.beds}${s.bedsBelow ? `+${s.bedsBelow}` : ""} bd`);
+  if (s.baths != null && s.baths > 0) parts.push(`${s.baths} ba`);
+  if (s.sqftMid != null && s.sqftMid > 0) parts.push(`~${(Math.round(s.sqftMid / 50) * 50).toLocaleString("en-CA")} sf`);
+  // A no-break space inside each fact, so "2 ba" never splits across lines.
+  return parts.map((p) => p.replace(/ /g, "\u00a0")).join(" · ");
+}
+
 function pctMove(cur: number, prev: number): { pct: number; up: boolean } | null {
   if (!Number.isFinite(prev) || prev <= 0) return null;
   const pct = ((cur - prev) / prev) * 100;
@@ -93,36 +114,55 @@ export default function StreetLedgerCard({
             const href = ledgerRowHref(s, subjectKey);
             const row = (
               <>
+                {/* Small photo: the home, not a full card (owner request 2026-12-11). An
+                    empty grey box keeps the column when the record has no photo. */}
+                <div className="h-12 w-16 shrink-0 overflow-hidden rounded border border-border bg-muted">
+                  {s.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- MLS photos are never optimized (cost + TRREB watermark)
+                    <img src={s.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  ) : null}
+                </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-foreground group-hover:underline">{s.address}</p>
-                  <p className="font-mono text-[10px] text-muted-foreground">{fmtDate(s.dateISO)}</p>
+                  {ledgerDetail(s) && <p className="text-[11px] leading-snug text-muted-foreground">{ledgerDetail(s)}</p>}
+                  {/* TRREB §6.3(c): the listing brokerage with the listing details. */}
+                  <p className="break-words text-[10px] leading-snug text-muted-foreground">
+                    {s.brokerage || "Brokerage unavailable"}
+                  </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 text-right">
-                  {move && (
-                    <span
-                      className={`font-mono text-[10px] font-semibold tabular-nums ${
-                        move.up ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
-                      }`}
-                      title="vs the previous recorded sale on this street"
-                    >
-                      {move.up ? "▲" : "▼"}
-                      {move.pct}%
-                    </span>
-                  )}
-                  <span className="font-mono text-sm font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
-                    {fmtK(s.closePrice)}
-                  </span>
-                  {(isHi || isLo) && (
-                    <span
-                      className={`w-8 shrink-0 rounded px-1 py-0.5 text-center font-mono text-[8px] font-bold uppercase tracking-wider ${
-                        isHi
-                          ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400"
-                          : "bg-muted text-muted-foreground"
-                      }`}
-                    >
-                      {isHi ? "High" : "Low"}
-                    </span>
-                  )}
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="text-right">
+                    <p className="font-mono text-sm font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                      {fmtK(s.closePrice)}
+                    </p>
+                    <p className="font-mono text-[10px] text-muted-foreground">{fmtDate(s.dateISO)}</p>
+                    {(move || isHi || isLo) && (
+                      <p className="flex items-center justify-end gap-1">
+                        {move && (
+                          <span
+                            className={`font-mono text-[10px] font-semibold tabular-nums ${
+                              move.up ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
+                            }`}
+                            title="vs the previous recorded sale on this street"
+                          >
+                            {move.up ? "▲" : "▼"}
+                            {move.pct}%
+                          </span>
+                        )}
+                        {(isHi || isLo) && (
+                          <span
+                            className={`rounded px-1 font-mono text-[8px] font-bold uppercase tracking-wider ${
+                              isHi
+                                ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                          >
+                            {isHi ? "High" : "Low"}
+                          </span>
+                        )}
+                      </p>
+                    )}
+                  </div>
                   {/* A chevron, not just a hover tint — the row has to read as a destination
                       on touch, where there is no hover. The unlinked subject row keeps the
                       same width so the price column still aligns down the card. */}

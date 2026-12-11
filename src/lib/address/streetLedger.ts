@@ -48,6 +48,8 @@ const MIN_CLOSE_PRICE = 1;
 const MAX_SALES = 80;
 const SCAN_LIMIT = 200; // headroom: the street token can match other municipalities
 const CACHE_SECONDS = 6 * 3600;
+/** Rows the card shows (StreetLedgerCard MAX_DOTS) — the only ones that need a photo. */
+export const CARD_PHOTOS = 10;
 
 const OTTAWA_SET = new Set(OTTAWA_AREAS.map((a) => a.toLowerCase()));
 
@@ -63,7 +65,27 @@ export interface LedgerSale {
   /** Date-only ISO string ("2024-05-13") — render with timeZone:'UTC' (MEDIUM-18). */
   dateISO: string;
   subType: string | null;
+  /** Bedrooms above grade, and below grade (the "+1"). */
+  beds?: number | null;
+  bedsBelow?: number | null;
+  baths?: number | null;
+  /** living_area_range: the MIDPOINT of TRREB's sqft band (2750 = "2500-3000"). */
+  sqftMid?: number | null;
+  /** "2-Storey", "Bungalow", ... */
+  style?: string | null;
+  /** Listing brokerage — mandatory with listing details (TRREB §6.3(c)). */
+  brokerage?: string | null;
+  /** First photo URL (VOW field: consumer render only, like every other value here). */
+  photo?: string | null;
 }
+
+/** A NUMERIC column arrives as a string via PostgREST; null for anything unusable. */
+function num(v: unknown): number | null {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : null;
+}
+
+const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 
 export interface StreetLedgerGated {
   streetLabel: string;
@@ -171,7 +193,10 @@ const fetchLedger = unstable_cache(
       // candidates that survive the street + locality check (at most SCAN_LIMIT).
       const { data, error } = await sb
         .from("raw_vow_sold")
-        .select("listing_key, unparsed_address, city, city_region, close_price, purchase_contract_date, property_sub_type")
+        .select(
+          "listing_key, unparsed_address, city, city_region, close_price, purchase_contract_date, property_sub_type, " +
+            "bedrooms_above_grade, bedrooms_below_grade, bathrooms_total_integer, living_area_range, architectural_style"
+        )
         .ilike("unparsed_address", `%${safeToken}%`)
         .eq("transaction_type", SALE_TRANSACTION_TYPE)
         .gte("close_price", MIN_CLOSE_PRICE)
@@ -183,7 +208,7 @@ const fetchLedger = unstable_cache(
       }
 
       const candidates: LedgerSale[] = [];
-      for (const r of data as Array<Record<string, unknown>>) {
+      for (const r of data as unknown as Array<Record<string, unknown>>) {
         const rowAddress = typeof r.unparsed_address === "string" ? r.unparsed_address : "";
         const parsed = parseAddress(rowAddress);
         if (!streetNamesMatch(streetName, parsed.streetName)) continue;
@@ -207,6 +232,13 @@ const fetchLedger = unstable_cache(
           closePrice: close,
           dateISO: dateISO.slice(0, 10),
           subType: typeof r.property_sub_type === "string" && r.property_sub_type ? r.property_sub_type : null,
+          beds: num(r.bedrooms_above_grade),
+          bedsBelow: num(r.bedrooms_below_grade),
+          baths: num(r.bathrooms_total_integer),
+          sqftMid: num(r.living_area_range),
+          style: str(r.architectural_style),
+          brokerage: null,
+          photo: null,
         });
       }
 
@@ -228,7 +260,10 @@ const fetchLedger = unstable_cache(
           .select(
             "listing_key, " +
               "internet_display:raw_payload->>InternetEntireListingDisplayYN, " +
-              "internet_address_display:raw_payload->>InternetAddressDisplayYN"
+              "internet_address_display:raw_payload->>InternetAddressDisplayYN, " +
+              // Same detoast as the two flags above (one raw_payload read per row), so
+              // the brokerage costs nothing extra.
+              "office:raw_payload->>ListOfficeName"
           )
           .in(
             "listing_key",
@@ -243,7 +278,24 @@ const fetchLedger = unstable_cache(
         // whole row to GenericStringError and a direct cast no longer overlaps.
         flags = res.data as unknown as Array<Record<string, unknown>>;
       }
-      const sales = keepDisplayable(candidates, flags).slice(0, MAX_SALES);
+      const office = new Map(flags.map((f) => [String(f.listing_key ?? ""), str(f.office)]));
+      const sales = keepDisplayable(candidates, flags)
+        .slice(0, MAX_SALES)
+        .map((c) => ({ ...c, brokerage: office.get(c.listingKey) ?? null }));
+
+      // First photo, for the rows the card shows only (photos is a TOASTed jsonb array:
+      // read it by primary key for at most CARD_PHOTOS rows, never in the scan).
+      const shown = sales.slice(0, CARD_PHOTOS).map((c) => c.listingKey);
+      if (shown.length) {
+        const ph = await sb.from("raw_vow_sold").select("listing_key, photo:photos->0->>u").in("listing_key", shown);
+        if (!ph.error && ph.data) {
+          const byKey = new Map(
+            (ph.data as unknown as Array<Record<string, unknown>>).map((r) => [String(r.listing_key ?? ""), str(r.photo)])
+          );
+          for (const c of sales) if (byKey.has(c.listingKey)) c.photo = byKey.get(c.listingKey) ?? null;
+        }
+        // A failed photo read costs the pictures, never the ledger.
+      }
 
       // Title-case the street for display ("cappamore drive" → "Cappamore Drive").
       const streetLabel = streetName.replace(/\b[a-z]/g, (c) => c.toUpperCase());
@@ -253,7 +305,9 @@ const fetchLedger = unstable_cache(
       return null;
     }
   },
-  ["street-ledger"],
+  // v2: rows carry beds/baths/size/style/brokerage/photo. A new key so 6h-old cached
+  // entries without them are not served to the new card.
+  ["street-ledger", "v2"],
   { revalidate: CACHE_SECONDS }
 );
 
