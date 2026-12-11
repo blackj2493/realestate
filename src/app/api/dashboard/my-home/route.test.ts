@@ -42,7 +42,7 @@ const put = (body: unknown) =>
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getConsumer).mockResolvedValue({ user: { id: "u1" }, isConsumer: true } as never);
-  vi.mocked(buildHomeFacts).mockResolvedValue({ range: null, sales: [], forSale: { total: 12, radiusKm: 2 }, temperature: null });
+  vi.mocked(buildHomeFacts).mockResolvedValue({ range: null, sales: [], forSale: { total: 12, radiusKm: 2 }, competition: null, priceChange: null, temperature: null });
 });
 
 describe("GET /api/dashboard/my-home", () => {

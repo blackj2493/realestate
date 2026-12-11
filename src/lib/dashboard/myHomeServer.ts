@@ -15,7 +15,18 @@ import { cohortForHome, type SoldRange } from "./cardFacts";
 import { cachedRange } from "./cardFactsServer";
 import { temperatureFrom, type MarketTemperature } from "./marketTemperature";
 import { cachedTemperature } from "./marketTemperatureServer";
-import { comparableSales, pickCommunity, type HomeInput, type NearbySale, type OwnerHome } from "./myHome";
+import { getPriceChangeData } from "@/lib/data/priceChange";
+import {
+  comparableSales,
+  competitionFor,
+  pickCommunity,
+  priceChangeFor,
+  type Competition,
+  type HomeInput,
+  type HomePriceChange,
+  type NearbySale,
+  type OwnerHome,
+} from "./myHome";
 
 /** Ontario's bounding box, as in migration 185's CHECKs. A hit outside it is not a home here. */
 const inOntario = (lat: number, lng: number) => lat >= 41 && lat <= 57 && lng >= -96 && lng <= -74;
@@ -68,6 +79,10 @@ export interface HomeFacts {
   salesFailed?: true;
   /** Homes for sale within FOR_SALE_RADIUS_KM (IDX, public). null when the search failed. */
   forSale: { total: number; radiusKm: number } | null;
+  /** Homes like this one for sale nearby (IDX, public). null: none, or the search failed. */
+  competition: Competition | null;
+  /** Same-home price change in the city for this type (published aggregate, public). */
+  priceChange: HomePriceChange | null;
   /** The home's city market (migration 183). null when it failed or has no rows. */
   temperature: MarketTemperature | null;
 }
@@ -78,12 +93,21 @@ export interface HomeFacts {
  */
 export async function buildHomeFacts(home: OwnerHome, opts: { withVow: boolean; nowMs?: number }): Promise<HomeFacts> {
   const nowMs = opts.nowMs ?? Date.now();
-  const forSaleP = getNearbyForSale(home.lat, home.lng, { radiusKm: FOR_SALE_RADIUS_KM })
-    .then((r) => (r ? { total: r.totalFound, radiusKm: r.radiusKm } : null))
+  const nearbyP = getNearbyForSale(home.lat, home.lng, { radiusKm: FOR_SALE_RADIUS_KM }).catch(() => null);
+  const forSaleP = nearbyP.then((r) => (r ? { total: r.totalFound, radiusKm: r.radiusKm } : null));
+  const competitionP = nearbyP
+    .then((r) => (r ? competitionFor(r.typeMix ?? [], home.subType, r.totalFound) : null))
     .catch(() => null);
+  let priceChange: HomePriceChange | null = null;
+  try {
+    priceChange = priceChangeFor(getPriceChangeData().cities, home.city, home.subType);
+  } catch (e) {
+    console.warn("[myHome] price change failed:", (e as Error)?.message ?? e);
+  }
 
   if (!opts.withVow) {
-    return { range: null, sales: [], forSale: await forSaleP, temperature: null };
+    const [forSale, competition] = await Promise.all([forSaleP, competitionP]);
+    return { range: null, sales: [], forSale, competition, priceChange, temperature: null };
   }
 
   const cohort = cohortForHome(
@@ -104,11 +128,13 @@ export async function buildHomeFacts(home: OwnerHome, opts: { withVow: boolean; 
     return null;
   });
 
-  const [range, sales, forSale, temperature] = await Promise.all([rangeP, salesP, forSaleP, tempP]);
+  const [range, sales, forSale, competition, temperature] = await Promise.all([rangeP, salesP, forSaleP, competitionP, tempP]);
   const facts: HomeFacts = {
     range: range === FAILED ? null : range,
     sales: sales === FAILED ? [] : sales,
     forSale,
+    competition,
+    priceChange,
     temperature: temperature && temperature.points.length > 0 ? temperature : null,
   };
   if (range === FAILED) facts.rangeFailed = true;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
 import ShowMoreButton from "./ShowMoreButton";
@@ -11,12 +12,12 @@ import {
 } from "@/lib/watchlist/useWatchlistSnapshot";
 import WatchButton from "@/components/watchlist/WatchButton";
 import WatchlistSummary from "./WatchlistSummary";
-import WatchlistPulseStrip from "./WatchlistPulseStrip";
 import { ListingThumbnail } from "@/components/listing/ListingThumbnail";
 import SignInLink from "@/components/auth/SignInLink";
 import { ModuleHead, StatusLight, type StatusTone } from "@/components/daylight/primitives";
 import CardFacts from "./CardFacts";
 import { useCardFacts } from "@/lib/dashboard/useCardFacts";
+import type { PersonaType } from "@/lib/personas/personaConfig";
 
 function Thumb({ item }: { item: WatchItem }) {
   return (
@@ -76,12 +77,88 @@ function ChangeChips({ change }: { change: WatchlistChange }) {
 
 const LIMIT = 6;
 
-export default function WatchlistSection() {
+/** Still for sale: live under its saved key, or relisted under a new one. */
+function isLive(c: WatchlistChange): boolean {
+  return !c.offMarket || c.disposition?.kind === "relisted";
+}
+
+function closedLabel(c: WatchlistChange): { text: string; tone: StatusTone } {
+  const d = c.disposition;
+  if (d?.kind === "sold") return { text: "Sold", tone: "sold" };
+  if (d?.kind === "leased") return { text: "Leased", tone: "leased" };
+  return { text: "Off-market", tone: "off" };
+}
+
+/**
+ * Saved homes that left the market, folded into one row under the grid. They used to sit
+ * in the grid with the homes still for sale, AND in a "5 sold" strip, AND in the Today
+ * brief: three copies of the same news (owner feedback 2026-12-11). Each row keeps the
+ * brokerage line (TRREB §6.3(c)) and a remove button.
+ */
+function ClosedHomes({ closed }: { closed: WatchlistChange[] }) {
+  const [open, setOpen] = useState(false);
+  const sold = closed.filter((c) => c.disposition?.kind === "sold").length;
+  const title =
+    sold === closed.length
+      ? `${sold} sold since you saved ${sold === 1 ? "it" : "them"}`
+      : `${closed.length} no longer for sale${sold ? ` (${sold} sold)` : ""}`;
+  return (
+    <div className="border border-border bg-card/40">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex min-h-[44px] w-full items-center justify-between gap-3 px-3 text-left text-sm text-foreground hover:bg-muted/40"
+      >
+        <span>{title}</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <ul className="divide-y divide-border border-t border-border">
+          {closed.map((c) => {
+            const item = c.item;
+            const label = closedLabel(c);
+            const brokerage = c.current?.ListOfficeName ?? c.disposition?.brokerage ?? null;
+            return (
+              <li key={item.listing_key} className="flex items-center gap-3 px-3 py-2">
+                <Link href={`/properties/${item.listing_key}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="relative h-12 w-16 shrink-0 overflow-hidden bg-muted">
+                    <Thumb item={item} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-2 text-sm text-foreground">
+                      <StatusLight tone={label.tone}>{label.text}</StatusLight>
+                      <span className="truncate">{item.address || "Saved property"}</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {[item.city, item.list_price ? `Asked ${formatPrice(item.list_price)} when saved` : null]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                    <p className="break-words text-xs text-foreground">{brokerage || "Brokerage unavailable"}</p>
+                  </div>
+                </Link>
+                <WatchButton
+                  item={item}
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded p-1.5"
+                />
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default function WatchlistSection({ persona }: { persona: PersonaType }) {
   const signedIn = useWatchlistStore((s) => s.signedIn);
   const { changes, rollup, loading } = useWatchlistSnapshot();
   const [expanded, setExpanded] = useState(false);
 
-  const visible = expanded ? changes : changes.slice(0, LIMIT);
+  const live = changes.filter(isLive);
+  const closed = changes.filter((c) => !isLive(c));
+  const visible = expanded ? live : live.slice(0, LIMIT);
   // Facts (monthly cost, sold band) only make sense for a home still for sale: an active
   // card's own key, or a relisted card's NEW key. Sold / off-market cards ask for nothing.
   const factKeys = visible.flatMap((c) =>
@@ -140,8 +217,16 @@ export default function WatchlistSection() {
         }
       />
 
-      <WatchlistSummary rollup={rollup} />
-      <WatchlistPulseStrip rollup={rollup} />
+      <WatchlistSummary rollup={rollup} persona={persona} />
+
+      {live.length === 0 && (
+        <p className="text-sm text-muted-foreground">
+          None of your saved homes is for sale now.{" "}
+          <Link href="/properties" className="text-cyan-700 hover:underline dark:text-cyan-400">
+            Find more homes →
+          </Link>
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {visible.map((change) => {
@@ -203,13 +288,15 @@ export default function WatchlistSection() {
         })}
       </div>
 
-      {changes.length > LIMIT && (
+      {live.length > LIMIT && (
         <ShowMoreButton
           expanded={expanded}
-          hiddenCount={changes.length - LIMIT}
+          hiddenCount={live.length - LIMIT}
           onToggle={() => setExpanded((v) => !v)}
         />
       )}
+
+      {closed.length > 0 && <ClosedHomes closed={closed} />}
     </section>
   );
 }

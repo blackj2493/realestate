@@ -86,6 +86,8 @@ export interface TypeSlice {
   /** 25th/75th-percentile asking — the "homes like this ask $X–$Y" band (n≥3 only). */
   p25: number | null;
   p75: number | null;
+  /** Median days listed (this campaign) for this type; null when no listing carries it. */
+  medianDaysListed: number | null;
   /** Nearest live listing of this type — the "your next-door comp" anchor card. */
   nearest: NearbyListing | null;
 }
@@ -648,6 +650,7 @@ async function searchNearbyForSale(
           medianAsking: median(ps),
           p25: ps.length >= 3 ? percentile(ps, 0.25) : null,
           p75: ps.length >= 3 ? percentile(ps, 0.75) : null,
+          medianDaysListed: median(ls.flatMap((l) => (l.dom !== null ? [l.dom] : []))),
           nearest: ls[0] ?? null,
         };
       })

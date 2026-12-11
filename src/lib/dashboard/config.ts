@@ -13,6 +13,7 @@ import {
   orderBoardsByObjectives,
 } from './boards';
 import { PERSONA_CONFIG, type PersonaType } from '@/lib/personas/personaConfig';
+import { normalizeSeenEvents, type SeenEvents } from '@/lib/dashboard/feedEvents';
 import { personaFromObjectives, SCOPE_DEFAULT_PERSONA } from '@/lib/personas/resolvePersona';
 
 /**
@@ -157,6 +158,12 @@ export interface DashboardConfig {
   budgetPromptDismissed?: boolean;
   /** True once the user hid the "add your home" prompt (MyHomeCard). The home is in owner_home. */
   myHomePromptDismissed?: boolean;
+  /**
+   * Saved-home events (sold, price drop, ...) and the visit that first saw each one, so the
+   * Today brief shows an event once instead of on every visit. See lib/dashboard/feedEvents.
+   * Absent until the first visit after this field existed.
+   */
+  seenEvents?: SeenEvents;
 }
 
 /**
@@ -357,6 +364,7 @@ export function normalizeConfig(raw: unknown): DashboardConfig {
     alertPromptDismissed: parsed.alertPromptDismissed === true,
     budgetPromptDismissed: parsed.budgetPromptDismissed === true,
     myHomePromptDismissed: parsed.myHomePromptDismissed === true,
+    seenEvents: normalizeSeenEvents(parsed.seenEvents),
   };
 }
 

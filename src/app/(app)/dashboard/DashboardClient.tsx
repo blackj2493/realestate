@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Building2 } from "lucide-react";
@@ -45,6 +45,7 @@ import { formatRegionLabel } from "@/lib/regions/formatRegionLabel";
 import { regionArea, defaultAlertScopeForRegion } from "@/lib/dashboard/area";
 import { useBubblesStore } from "@/lib/bubbles/useBubbles";
 import type { PersonaType } from "@/lib/personas/personaConfig";
+import type { SeenEvents } from "@/lib/dashboard/feedEvents";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -87,6 +88,8 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
   // No visit on record (this device or the server): the feed shows the last 7 days, so
   // "Since your last visit" would be false on the first one.
   const [firstVisit, setFirstVisit] = useState(false);
+  // This visit's start: saved-home events first seen now are stamped with it (feedEvents).
+  const [visitStart] = useState(() => Date.now());
 
   // Exactly one section on the dashboard may open itself on a first visit
   // (RegionDrilldown.autoOpenFirstRun). Bubbles lead the band and claim it when the user
@@ -245,6 +248,25 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
   const dismissAlertPrompt = () => update({ ...config, alertPromptDismissed: true });
   const dismissBudgetPrompt = () => update({ ...config, budgetPromptDismissed: true });
   const dismissMyHomePrompt = () => update({ ...config, myHomePromptDismissed: true });
+
+  // The Today brief records which saved-home events it has shown. Written from the LATEST
+  // config (a ref), not a render's copy: it lands while the server copy may still be merging.
+  const configRef = useRef(config);
+  useEffect(() => {
+    configRef.current = config;
+  }, [config]);
+  const recordSeen = useCallback(
+    (seenEvents: SeenEvents) => {
+      const next = { ...configRef.current, seenEvents };
+      configRef.current = next;
+      setConfig(next);
+      saveConfig(next);
+      push(next);
+    },
+    // push is the stable sync helper from this component's sync hook.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
   const updatePersona = (persona: PersonaType) => update({ ...config, persona });
   // Boards have no server-side twin the way areas do (see MarketPicker), so unlike
   // addRegion/removeRegion this is a plain config write.
@@ -297,6 +319,9 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
           lens={config.marketActivity}
           persona={config.persona}
           sinceMs={sinceVisit}
+          seen={config.seenEvents}
+          visitStart={visitStart}
+          onSeen={signedOut ? undefined : recordSeen}
           mode={
             signedOut
               ? { kind: "signedOut", city: SIGNED_OUT_CITY }
@@ -331,7 +356,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
           <MyHomeCard dismissed={config.myHomePromptDismissed === true} onDismiss={dismissMyHomePrompt} />
         )}
 
-        <WatchlistSection />
+        <WatchlistSection persona={config.persona} />
 
         {/* Area edits go through addRegion/removeRegion, NOT a raw config write. Editing
             config.regions directly is what let "Customize Workspace" remove an area from
