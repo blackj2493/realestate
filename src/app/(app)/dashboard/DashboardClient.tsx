@@ -24,6 +24,7 @@ import MarketActivityControls from "@/components/dashboard/MarketActivityControl
 import MarketActivityPanel from "@/components/dashboard/MarketActivityPanel";
 import RecentlyViewed from "@/components/dashboard/RecentlyViewed";
 import MarketPulse from "@/components/dashboard/MarketPulse";
+import { defaultPulseType } from "@/lib/dashboard/marketPulse";
 import NeighbourhoodLeaderboard from "@/components/dashboard/NeighbourhoodLeaderboard";
 import RegionScorecard from "@/components/dashboard/RegionScorecard";
 import RegionComparisonTiles from "@/components/dashboard/RegionComparisonTiles";
@@ -522,6 +523,7 @@ export default function DashboardClient({ signedOut = false }: { signedOut?: boo
               regions={config.regions}
               selected={intelActive}
               onSelect={setIntelRegion}
+              defaultType={defaultPulseType(config.marketActivity?.propertyTypes)}
             />
           </section>
         )}
