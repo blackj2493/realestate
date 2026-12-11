@@ -13,6 +13,7 @@ import { Lock } from "lucide-react";
 import SignInLink from "@/components/auth/SignInLink";
 import type { ActiveEvent } from "@/lib/address/nearbyForSale";
 import type { SoldNearEvent } from "@/lib/address/soldNearPoint";
+import { shortSubType } from "@/lib/listings/shortSubType";
 
 const MAX_ROWS = 10;
 const DAY_MS = 86_400_000;
@@ -46,29 +47,76 @@ const ROW_ACCENT: Record<"new" | "cut" | "sold" | "locked", string> = {
   locked: "border-l-emerald-500/30 hover:bg-emerald-500/[0.05]",
 };
 const ROW_BASE =
-  "flex items-center gap-3 rounded-r-md border-l-2 py-3 pl-3 pr-2 transition-colors";
+  "flex items-start gap-3 rounded-r-md border-l-2 py-2.5 pl-2.5 pr-2 transition-colors";
 
+/** The event label, laid on the photo's corner: a column of its own cost ~70 px a row on a phone. */
 function Badge({ kind }: { kind: "new" | "cut" | "sold" }) {
   const cls =
     kind === "new"
-      ? "bg-cyan-500/12 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-400"
+      ? "bg-cyan-600 text-white"
       : kind === "cut"
-        ? "bg-amber-500/12 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400"
-        : "bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400";
+        ? "bg-amber-500 text-slate-950"
+        : "bg-emerald-600 text-white";
   return (
-    <span className={`w-14 shrink-0 rounded py-1 text-center font-mono text-[10px] font-bold tracking-wider ${cls}`}>
+    <span className={`absolute left-1 top-1 rounded-sm px-1 py-px font-mono text-[9px] font-bold tracking-wider ${cls}`}>
       {kind.toUpperCase()}
     </span>
   );
 }
 
-function Thumb({ url, alt }: { url: string | null; alt: string }) {
+function Thumb({ url, alt, kind }: { url: string | null; alt: string; kind: "new" | "cut" | "sold" }) {
   return (
-    <div className="h-14 w-20 shrink-0 overflow-hidden rounded bg-muted">
+    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded bg-muted">
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- MLS photos are never optimized (cost + TRREB watermark)
         <img src={url} alt={alt} loading="lazy" className="h-full w-full object-cover" />
       ) : null}
+      <Badge kind={kind} />
+    </div>
+  );
+}
+
+/**
+ * The text beside the photo. Nothing is truncated (owner, 2026-12-11: "info not visible
+ * clearly"): the address may wrap, the facts wrap, and the brokerage is always shown whole
+ * (TRREB §6.3(c)). The price stays on the first line, at the right.
+ */
+function RowText({
+  address,
+  price,
+  priceClass,
+  facts,
+  when,
+  brokerage,
+  hover,
+}: {
+  address: string;
+  price: string;
+  priceClass: string;
+  facts: (string | null | undefined | false)[];
+  when: string;
+  brokerage: string | null | undefined;
+  hover?: boolean;
+}) {
+  const detail = facts.filter(Boolean).join(" · ");
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="flex items-start justify-between gap-2">
+        <p
+          className={`min-w-0 break-words text-sm font-semibold leading-snug text-foreground ${
+            hover ? "group-hover:text-cyan-700 dark:group-hover:text-cyan-400" : ""
+          }`}
+        >
+          {address}
+        </p>
+        <p className={`shrink-0 font-mono text-sm font-bold tabular-nums ${priceClass}`}>{price}</p>
+      </div>
+      <p className="mt-0.5 text-xs text-muted-foreground">
+        {detail}
+        {detail && when ? " · " : ""}
+        {when && <span className="whitespace-nowrap">{when}</span>}
+      </p>
+      <p className="mt-0.5 break-words text-[11px] leading-snug text-muted-foreground">{brokerage || "Brokerage unavailable"}</p>
     </div>
   );
 }
@@ -125,15 +173,17 @@ export default function ActivityFeed({
           if (row.kind === "locked") {
             return (
               <SignInLink key={`locked-${i}`} className={`group ${ROW_BASE} ${ROW_ACCENT.locked}`}>
-                <Badge kind="sold" />
-                <div className="redact-skeleton h-14 w-20 shrink-0 rounded" aria-hidden="true" />
+                <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded" aria-hidden="true">
+                  <div className="redact-skeleton h-full w-full" />
+                  <Badge kind="sold" />
+                </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="redact-skeleton h-3 w-2/5 rounded" aria-hidden="true" />
                   <p className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-700 group-hover:underline dark:text-emerald-400">
                     <Lock className="h-3 w-3" /> price unlocks with a free account
                   </p>
                 </div>
-                <div className="redact-skeleton h-5 w-20 shrink-0 rounded" aria-hidden="true" />
+                <div className="redact-skeleton h-4 w-16 shrink-0 rounded" aria-hidden="true" />
               </SignInLink>
             );
           }
@@ -141,23 +191,15 @@ export default function ActivityFeed({
             const s = row.sold;
             return (
               <div key={`sold-${s.id}`} className={`${ROW_BASE} ${ROW_ACCENT.sold}`}>
-                <Badge kind="sold" />
-                <Thumb url={s.imageUrl} alt={s.address} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-foreground">{s.address}</p>
-                  {/* Brokerage at the same tier as details — TRREB §6.3(c). */}
-                  <p className="truncate font-mono text-xs text-muted-foreground">
-                    {[s.subType, s.beds ? `${s.beds} bd` : null, s.baths ? `${s.baths} ba` : null, s.brokerage ?? "Brokerage unavailable"]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                </div>
-                <div className="shrink-0 text-right">
-                  <p className="font-mono text-base font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
-                    {fmtPrice(s.closePrice)}
-                  </p>
-                  <p className="font-mono text-xs text-muted-foreground">{fmtSoldDate(s.soldDateMs)}</p>
-                </div>
+                <Thumb url={s.imageUrl} alt={s.address} kind="sold" />
+                <RowText
+                  address={s.address}
+                  price={fmtPrice(s.closePrice)}
+                  priceClass="text-emerald-700 dark:text-emerald-400"
+                  facts={[shortSubType(s.subType), s.beds ? `${s.beds} bd` : null, s.baths ? `${s.baths} ba` : null]}
+                  when={`sold ${fmtSoldDate(s.soldDateMs)}`}
+                  brokerage={s.brokerage}
+                />
               </div>
             );
           }
@@ -169,36 +211,21 @@ export default function ActivityFeed({
               href={`/properties/${l.id}`}
               className={`group ${ROW_BASE} ${ROW_ACCENT[row.kind]}`}
             >
-              <Badge kind={row.kind} />
-              <Thumb url={l.imageUrl} alt={l.address} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-foreground group-hover:text-cyan-700 dark:group-hover:text-cyan-400">
-                  {l.address}
-                </p>
-                <p className="truncate font-mono text-xs text-muted-foreground">
-                  {[
-                    l.subType,
-                    l.beds ? `${l.beds} bd` : null,
-                    l.baths ? `${l.baths} ba` : null,
-                    isCut ? `was ${fmtPrice(l.price + l.dropAmount)}` : null,
-                    l.brokerage ?? "Brokerage unavailable",
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </div>
-              <div className="shrink-0 text-right">
-                <p
-                  className={`font-mono text-base font-bold tabular-nums ${
-                    isCut ? "text-amber-700 dark:text-amber-400" : "text-foreground"
-                  }`}
-                >
-                  {isCut ? `−${fmtPrice(l.dropAmount)}` : fmtPrice(l.price)}
-                </p>
-                <p className="font-mono text-xs text-muted-foreground">
-                  {isCut ? (l.dom !== null ? `${l.dom}d on market` : "price cut") : l.entryMs ? relDays(l.entryMs) : ""}
-                </p>
-              </div>
+              <Thumb url={l.imageUrl} alt={l.address} kind={row.kind} />
+              <RowText
+                hover
+                address={l.address}
+                price={isCut ? `−${fmtPrice(l.dropAmount)}` : fmtPrice(l.price)}
+                priceClass={isCut ? "text-amber-700 dark:text-amber-400" : "text-foreground"}
+                facts={[
+                  shortSubType(l.subType),
+                  l.beds ? `${l.beds} bd` : null,
+                  l.baths ? `${l.baths} ba` : null,
+                  isCut ? `now ${fmtPrice(l.price)}, was ${fmtPrice(l.price + l.dropAmount)}` : null,
+                ]}
+                when={isCut ? (l.dom !== null ? `${l.dom}d on market` : "") : l.entryMs ? `listed ${relDays(l.entryMs)}` : ""}
+                brokerage={l.brokerage}
+              />
             </Link>
           );
         })}
