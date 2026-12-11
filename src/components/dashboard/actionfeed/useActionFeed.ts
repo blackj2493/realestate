@@ -167,7 +167,11 @@ export function useActionFeed({
         city: c.item.city,
         thumb: c.item.thumb ?? c.current?.thumbnailUrl ?? null,
         price: c.current?.ListPrice ?? c.item.list_price ?? null,
-        brokerage: c.current?.ListOfficeName ?? null,
+        // TRREB §6.3(c). An off-market card has no live doc; its brokerage comes from the
+        // disposition (sold record, vault or relist), the same source the saved-homes grid
+        // uses. Before 2026-12-10 this read only the live doc, so every sold card in the
+        // feed showed "Brokerage unavailable".
+        brokerage: c.current?.ListOfficeName ?? c.disposition?.brokerage ?? null,
       };
       if (c.offMarket) {
         const disp = c.disposition;

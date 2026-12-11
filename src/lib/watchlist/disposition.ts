@@ -47,6 +47,25 @@ export type Disposition =
   | ({ kind: "relisted" } & RelistTarget)
   | { kind: "off-market"; reason: OffMarketReason; brokerage?: string | null };
 
+/**
+ * The brokerage to show on an off-market saved card (TRREB §6.3(c): every listing shown
+ * names its brokerage). A relisted card links to the NEW listing, so only the new office
+ * attributes it. Otherwise, in order: the saved MLS#'s own sold_listings record, the saved
+ * listing's own vault record (the listing the card links to), then a sale found at the same
+ * address under another MLS#. Blank strings count as missing.
+ *
+ * Before 2026-12-10 only the first source was used, so a sale known from the vault or by
+ * address showed "Brokerage unavailable" on the dashboard.
+ */
+export function pickBrokerage(
+  kind: Disposition["kind"],
+  src: { relist?: string | null; exact?: string | null; vault?: string | null; addr?: string | null }
+): string | null {
+  const ok = (v: string | null | undefined) => (typeof v === "string" && v.trim() ? v.trim() : null);
+  if (kind === "relisted") return ok(src.relist);
+  return ok(src.exact) ?? ok(src.vault) ?? ok(src.addr);
+}
+
 /** The exact disposition value stored in sold_listings (or null when not found there). */
 export type SoldDealType = "sold" | "leased" | DelistedDealType | null;
 
