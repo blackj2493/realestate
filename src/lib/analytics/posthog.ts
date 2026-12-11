@@ -245,6 +245,8 @@ export type AnalyticsEvents = {
   };
   'dashboard_budget_cleared': Record<string, never>;
   'dashboard_budget_dismissed': Record<string, never>;
+  /** A market line on the budget card opened the map at that market and price cap. */
+  'dashboard_budget_market_opened': { markets: number; fits: number; total: number };
 
   // ── Dashboard My home ─────────────────────────────────────────────────────
   // Never carries the address: only the shape of the answer.
