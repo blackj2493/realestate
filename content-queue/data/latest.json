@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-12-10",
-  "dataAsOf": "2026-12-10T04:13:47.439+00:00",
+  "generatedForDateUtc": "2026-12-11",
+  "dataAsOf": "2026-12-11T04:12:22.756+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -9,17 +9,17 @@
       "region": "Oakville",
       "headline": "34% of active Oakville listings have cut their asking price",
       "figure": "34%",
-      "sampleN": 871,
+      "sampleN": 877,
       "sourceUrl": "https://www.pureproperty.ca/data/price-cuts",
       "whySurprising": "Highest price-cut share of the 15 markets tracked today.",
-      "context": "typical reduction 9.0%"
+      "context": "typical reduction 8.9%"
     },
     {
       "kind": "days_on_market",
       "region": "Oakville",
-      "headline": "The typical active Oakville listing has now sat 82 days",
-      "figure": "82 days",
-      "sampleN": 871,
+      "headline": "The typical active Oakville listing has now sat 81 days",
+      "figure": "81 days",
+      "sampleN": 877,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
@@ -28,7 +28,7 @@
       "region": "Burlington",
       "headline": "Burlington is sitting at 3.1 months of supply",
       "figure": "3.1 months of supply",
-      "sampleN": 611,
+      "sampleN": 621,
       "sourceUrl": "https://www.pureproperty.ca/data/market-temperature",
       "whySurprising": "Least inventory of the 15 markets tracked today — ≈4–6 months is balanced, and below that tilts hard toward sellers."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 3214,
+      "sampleN": 3246,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
