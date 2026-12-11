@@ -231,6 +231,18 @@ export interface Cohort {
 /** The cohort a subject's band comes from, or null when no band can apply. */
 export function cohortFor(s: CardSubject, nowMs: number): Cohort | null {
   if (!s.active || s.forLease || s.price == null || s.price < MIN_SALE_PRICE) return null;
+  return cohortForHome(s, nowMs);
+}
+
+/**
+ * The comparable-sales cohort for any home, priced or not: the same community / FSA / type /
+ * bedroom window a card uses. The dashboard's My home section has no asking price, so it
+ * starts here. null when the type cannot be priced or the home has no area key.
+ */
+export function cohortForHome(
+  s: { cityRegion: string | null; postalCode: string | null; subType: string | null; beds: number | null },
+  nowMs: number
+): Cohort | null {
   if (!s.subType || isUnpriceableType(s.subType)) return null;
   const regions = s.cityRegion ? cityRegionLookupCandidates(s.cityRegion) : [];
   const fsa = fsaOf(s.postalCode);

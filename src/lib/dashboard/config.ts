@@ -155,6 +155,8 @@ export interface DashboardConfig {
    * itself is NOT here: it holds income, so it lives in buyer_budget (migration 184).
    */
   budgetPromptDismissed?: boolean;
+  /** True once the user hid the "add your home" prompt (MyHomeCard). The home is in owner_home. */
+  myHomePromptDismissed?: boolean;
 }
 
 /**
@@ -354,6 +356,7 @@ export function normalizeConfig(raw: unknown): DashboardConfig {
     lastVisitAt: typeof parsed.lastVisitAt === 'number' ? parsed.lastVisitAt : null,
     alertPromptDismissed: parsed.alertPromptDismissed === true,
     budgetPromptDismissed: parsed.budgetPromptDismissed === true,
+    myHomePromptDismissed: parsed.myHomePromptDismissed === true,
   };
 }
 

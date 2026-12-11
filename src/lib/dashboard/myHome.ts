@@ -1,0 +1,162 @@
+/**
+ * "My home" on the dashboard: the one home a user owns, and what the market says about it.
+ * Pure; myHomeServer.ts fetches, this decides. Unit-tested in myHome.test.ts.
+ *
+ * WHAT IT SAYS ABOUT VALUE, AND WHY NOT AN ESTIMATE. The AVM's median error is ~11.5% (16–20%
+ * above $1.5M), so "your home is worth $812,400" would be false precision on the one number an
+ * owner checks hardest. The section instead states what homes like theirs actually sold for
+ * nearby in the last 12 months: the middle half (p25–p75) and the middle sale, from the same
+ * cohort and RPC as the saved-home cards (cardFacts.cohortForHome, migration 182). Real sales,
+ * a stated sample size, no model.
+ *
+ * Individual nearby sales are VOW Listing Information: consumers only, each with its listing
+ * brokerage (TRREB §6.3(c)), never truncated.
+ */
+
+import { parseAddress, streetNamesMatch } from "@/lib/watchlist/disposition";
+
+export const HOME_TYPES = ["Detached", "Semi-Detached", "Townhouse", "Condo Apartment"] as const;
+export type HomeType = (typeof HOME_TYPES)[number];
+
+export const MAX_BEDS = 12;
+export const MAX_ADDRESS = 200;
+
+export interface HomeInput {
+  address: string;
+  subType: HomeType;
+  /** null = not given (the comps then pool every bedroom count). */
+  beds: number | null;
+}
+
+export interface OwnerHome extends HomeInput {
+  unit: string | null;
+  city: string;
+  cityRegion: string | null;
+  postal: string | null;
+  lat: number;
+  lng: number;
+}
+
+export function isHomeType(v: unknown): v is HomeType {
+  return typeof v === "string" && (HOME_TYPES as readonly string[]).includes(v);
+}
+
+/** Validate what the client sends. null = unusable (the route answers 400). */
+export function cleanHomeInput(raw: unknown): HomeInput | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const address = typeof r.address === "string" ? r.address.replace(/\s+/g, " ").trim() : "";
+  // An address needs a civic number; anything else is a street or a city, not a home.
+  if (address.length < 5 || address.length > MAX_ADDRESS || !/^\s*(?:[a-z0-9-]+\s*-\s*)?\d/i.test(address)) return null;
+  if (!isHomeType(r.subType)) return null;
+  let beds: number | null = null;
+  if (r.beds != null && r.beds !== "") {
+    const n = typeof r.beds === "number" ? r.beds : Number(r.beds);
+    if (!Number.isInteger(n) || n < 0 || n > MAX_BEDS) return null;
+    beds = n;
+  }
+  return { address, subType: r.subType, beds };
+}
+
+/** A stored row (snake_case) back into an OwnerHome, or null if it is not one. */
+export function homeFromRow(row: unknown): OwnerHome | null {
+  if (!row || typeof row !== "object") return null;
+  const r = row as Record<string, unknown>;
+  const lat = Number(r.lat);
+  const lng = Number(r.lng);
+  if (typeof r.address !== "string" || typeof r.city !== "string" || !isHomeType(r.sub_type)) return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const beds = r.beds == null ? null : Number(r.beds);
+  return {
+    address: r.address,
+    unit: typeof r.unit === "string" && r.unit ? r.unit : null,
+    city: r.city,
+    cityRegion: typeof r.city_region === "string" && r.city_region ? r.city_region : null,
+    postal: typeof r.postal === "string" && r.postal ? r.postal : null,
+    lat,
+    lng,
+    subType: r.sub_type,
+    beds: beds != null && Number.isInteger(beds) ? beds : null,
+  };
+}
+
+/**
+ * The MLS community a point sits in, from the communities of the nearest sold homes (sold data
+ * is dense per house, so it settles boundaries the geocoder's neighbourhood names do not).
+ * Votes arrive nearest first; the leader needs a clear majority of the nearest ten, else the
+ * caller falls back to the FSA rung rather than borrow the wrong community's prices.
+ */
+export function pickCommunity(votes: readonly string[]): string | null {
+  const near = votes.map((v) => v.trim()).filter(Boolean).slice(0, 10);
+  if (near.length < 3) return null;
+  const counts = new Map<string, number>();
+  for (const v of near) counts.set(v, (counts.get(v) ?? 0) + 1);
+  let best: string | null = null;
+  let bestN = 0;
+  for (const [v, n] of counts) {
+    if (n > bestN) {
+      best = v;
+      bestN = n;
+    }
+  }
+  return bestN / near.length > 0.5 ? best : null;
+}
+
+export interface NearbySale {
+  id: string;
+  address: string;
+  closePrice: number;
+  soldDateMs: number;
+  subType: string | null;
+  beds: number | null;
+  baths: number | null;
+  brokerage: string | null;
+}
+
+/** Map a raw sold sub-type onto the four home types, or null for anything else. */
+export function homeTypeOf(subType: string | null | undefined): HomeType | null {
+  const s = (subType ?? "").toLowerCase();
+  if (!s) return null;
+  if (s.includes("semi")) return "Semi-Detached";
+  if (s.includes("town") || s.includes("row")) return "Townhouse";
+  if (s.includes("condo") || s.includes("apartment") || s.includes("co-op") || s.includes("co-ownership")) return "Condo Apartment";
+  if (s.includes("detached")) return "Detached";
+  return null;
+}
+
+/**
+ * The nearby sales to show: same home type, bedrooms within one when known, newest first.
+ * The subject's own address is dropped (an owner does not need their own sale as a comp).
+ * Returns at most `max`; fewer, or none, when there are not that many like it.
+ */
+export function comparableSales(
+  sales: readonly NearbySale[],
+  home: { address: string; subType: HomeType; beds: number | null },
+  max = 3
+): NearbySale[] {
+  const own = parseAddress(home.address);
+  const isOwn = (address: string) => {
+    const p = parseAddress(address);
+    return !!own.streetNumber && p.streetNumber === own.streetNumber && p.unit === own.unit && streetNamesMatch(p.streetName, own.streetName);
+  };
+  return sales
+    .filter((s) => s.closePrice > 0 && homeTypeOf(s.subType) === home.subType)
+    .filter((s) => home.beds == null || s.beds == null || Math.abs(s.beds - home.beds) <= 1)
+    .filter((s) => !isOwn(s.address))
+    .sort((a, b) => b.soldDateMs - a.soldDateMs)
+    .slice(0, max);
+}
+
+/** "3 bd · 2 ba" from whatever is known. */
+export function bedsBaths(beds: number | null, baths: number | null): string {
+  const parts: string[] = [];
+  if (beds != null) parts.push(`${beds} bd`);
+  if (baths != null) parts.push(`${baths} ba`);
+  return parts.join(" · ");
+}
+
+/** "Detached, 3 bedrooms" / "Condo apartment" for the section header. */
+export function homeLabel(h: { subType: HomeType; beds: number | null }): string {
+  const t = h.subType === "Condo Apartment" ? "Condo apartment" : h.subType === "Semi-Detached" ? "Semi-detached" : h.subType;
+  return h.beds == null ? t : `${t}, ${h.beds} ${h.beds === 1 ? "bedroom" : "bedrooms"}`;
+}
