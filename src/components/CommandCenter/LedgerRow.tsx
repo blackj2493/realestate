@@ -28,6 +28,7 @@ import {
 } from "@/lib/metrics/rentTier";
 import type { CohortRanker } from "./cohortPercentiles";
 import { shownCut } from "@/lib/listings/plausibleCuts";
+import { knownListingDays, knownMarketDays } from "@/lib/listings/listingCardData";
 
 interface LedgerRowProps {
   property: ListingDocument;
@@ -112,8 +113,8 @@ function ColumnValue({ doc, col, isAuthed, ranker }: { doc: ListingDocument; col
             🔒
           </span>
         );
-      const shown = doc.DaysOnMarket ?? doc.calculatedDOM ?? null;
-      const dom = doc.TrueDom ?? doc.calculatedDOM ?? doc.DaysOnMarket ?? 0;
+      const shown = knownListingDays(doc) ?? doc.DaysOnMarket ?? null;
+      const dom = knownMarketDays(doc) ?? doc.DaysOnMarket ?? 0;
       const color = dom > 90 ? "text-rose-700 dark:text-rose-400" : dom > 45 ? "text-cyan-700 dark:text-cyan-400" : dom >= 14 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground";
       // Relisted: the board reset the clock. Strike the shown figure, keep True DOM (#4).
       const relisted = doc.TrueDom != null && shown != null && doc.TrueDom - shown >= RELIST_GAP_DAYS;

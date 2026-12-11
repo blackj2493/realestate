@@ -6,6 +6,7 @@
 import { cn } from '@/lib/utils';
 import { sanitizeOriginalListPrice } from '@/lib/listing/originalListPrice';
 import { detectDistress } from '@/lib/listings/distressSignals';
+import { knownListingDays } from "@/lib/listings/listingCardData";
 
 // Badge variants based on the design spec
 export type BadgeVariant = 
@@ -120,6 +121,7 @@ export function detectPropertyBadges(property: {
   ListPrice?: number;
   OriginalListPrice?: number;
   calculatedDOM?: number;
+  EntryTimestamp?: number;
   DaysOnMarket?: number;
   SchoolZone?: boolean;
   // Phase 2: Multi-Unit Status
@@ -177,8 +179,10 @@ export function detectPropertyBadges(property: {
   }
 
   // New listing badge (fresh on market < 7 days)
-  const dom = property.calculatedDOM || property.DaysOnMarket || 0;
-  if (dom <= 7) {
+  // Listing age now, not the frozen calculatedDOM (0 for 14k docs = "NEW" on stale homes).
+  // Unknown age → no badge.
+  const dom = knownListingDays(property) ?? property.DaysOnMarket ?? null;
+  if (dom != null && dom <= 7) {
     badges.push({ variant: 'new-listing', label: 'NEW' });
   }
 

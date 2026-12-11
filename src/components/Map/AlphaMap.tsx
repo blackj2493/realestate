@@ -38,6 +38,7 @@ import {
 import { useZoningLayers, type ZoningHover } from "./useZoningLayers";
 import { useChildCareCentreLayers, MIN_CENTRE_ZOOM, type ChildCareHover } from "./useChildCareCentreLayers";
 import { ZONING_SOURCES } from "@/lib/zoning/attribution";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 interface AlphaMapProps {
   properties: ListingDocument[];
@@ -338,7 +339,7 @@ export default function AlphaMap({
     const lo = domCenter - DOM_WINDOW_HALF;
     const hi = domCenter + DOM_WINDOW_HALF;
     return mapData.filter((d) => {
-      const dom = d.TrueDom ?? d.calculatedDOM ?? 0;
+      const dom = knownMarketDays(d) ?? 0;
       return dom >= lo && dom <= hi;
     });
   }, [mapData, timelineActive, domCenter]);

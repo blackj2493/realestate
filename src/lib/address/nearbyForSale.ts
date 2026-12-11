@@ -22,6 +22,7 @@ import { isPartialUnitRental, IN_HOME_UNIT_LABEL } from "@/lib/listings/inHomeUn
 import { MONTHLY_RENT_BAND } from "@/lib/metrics/sanityBand";
 import { shownCut } from "@/lib/listings/plausibleCuts";
 import { ttlMemo } from "@/lib/cache/memo";
+import { knownListingDays } from "@/lib/listings/listingCardData";
 
 /** Sub-types with no dwelling to rent — excluded from the lease queries. A land lease
  *  is quoted per year or as a price, which is how $238,000/mo reached a rent tile. */
@@ -502,7 +503,11 @@ function toListing(d: Record<string, unknown>, dist: number | undefined): Nearby
   const entry = typeof d.EntryTimestamp === "number" ? d.EntryTimestamp : 0;
   // EntryTimestamp is epoch ms; tolerate a seconds-scale value defensively.
   const entryMs = entry > 1e12 ? entry : entry > 0 ? entry * 1000 : null;
-  const dom = typeof d.calculatedDOM === "number" && d.calculatedDOM >= 0 ? d.calculatedDOM : null;
+  // Listing age at request time; calculatedDOM is frozen at first sync (follow-up to #762).
+  const dom = knownListingDays({
+    EntryTimestamp: entryMs,
+    calculatedDOM: typeof d.calculatedDOM === "number" && d.calculatedDOM >= 0 ? d.calculatedDOM : null,
+  });
   const split = bedSplit(d as BedCountsRaw);
   return {
     id: String(d.id ?? ""),

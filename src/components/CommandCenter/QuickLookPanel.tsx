@@ -55,6 +55,7 @@ import WatchButton from "@/components/watchlist/WatchButton";
 import type { SalePriceEstimate } from "@/lib/avm/salePrice";
 import type { AVMResult } from "@/lib/avm/types";
 import type { DealScoreResult } from "@/lib/dealScore/computeDealScore";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 interface QuickLookPanelProps {
   property: ListingDocument;
@@ -153,7 +154,7 @@ export default function QuickLookPanel({ property, onClose }: QuickLookPanelProp
     ? []
     : detectPropertyBadges(property as Parameters<typeof detectPropertyBadges>[0]).slice(0, 3);
 
-  const dom = property.TrueDom ?? property.calculatedDOM ?? property.DaysOnMarket ?? 0;
+  const dom = knownMarketDays(property) ?? property.DaysOnMarket ?? 0;
   const domColor = dom > 45 ? "text-emerald-700 dark:text-emerald-400" : dom >= 14 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground";
   const yieldEst = grossYieldOrNull(property.gross_yield_est);
   const capRate = capRateOrNull(property.cap_rate_est);

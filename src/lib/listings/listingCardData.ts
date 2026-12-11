@@ -24,6 +24,29 @@ export function marketDays(doc: Pick<ListingDocument, "TrueDom" | "EntryTimestam
   return Math.max(doc.TrueDom ?? 0, listingDays(doc, now) ?? 0);
 }
 
+/** The fields the day counts read, loose enough for any doc shape in the app. */
+export interface DayFields {
+  TrueDom?: number | null;
+  EntryTimestamp?: number | null;
+  calculatedDOM?: number | null;
+}
+
+/**
+ * marketDays for callers that used `TrueDom ?? calculatedDOM ?? fallback`: null (so the
+ * caller's own fallback applies) when the doc carries none of the three fields. Every
+ * reader of the frozen `calculatedDOM` goes through this or listingDays (follow-up to #762).
+ */
+export function knownMarketDays(doc: DayFields, now = Date.now()): number | null {
+  const hasEntry = doc.EntryTimestamp != null && doc.EntryTimestamp > 0;
+  if (doc.TrueDom == null && !hasEntry && doc.calculatedDOM == null) return null;
+  return marketDays(doc as Pick<ListingDocument, "TrueDom" | "EntryTimestamp" | "calculatedDOM">, now);
+}
+
+/** listingDays for loose doc shapes; null when neither field is present. */
+export function knownListingDays(doc: DayFields, now = Date.now()): number | null {
+  return listingDays(doc as Pick<ListingDocument, "EntryTimestamp" | "calculatedDOM">, now) ?? null;
+}
+
 /**
  * Map a Typesense ListingDocument → PropertyCardData for the server-rendered hub grids.
  * Shared by the city hubs and the investor hubs. Brokerage (ListOfficeName) is carried
