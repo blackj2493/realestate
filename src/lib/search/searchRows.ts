@@ -20,6 +20,7 @@
 
 import { formatRegionParts } from "@/lib/regions/formatRegionLabel";
 import type { AddressRecordResponse } from "./types";
+import { knownListingDays, knownMarketDays } from "@/lib/listings/listingCardData";
 
 // ── Sections ────────────────────────────────────────────────────────────────
 
@@ -171,12 +172,12 @@ export interface ListingFacts {
  * for sale".
  */
 export function trueDomOf(d: ListingFacts): number | null {
-  return d.TrueDom ?? d.calculatedDOM ?? d.DaysOnMarket ?? null;
+  return knownMarketDays(d) ?? d.DaysOnMarket ?? null;
 }
 
 /** The visible age of the CURRENT campaign — what every other portal shows. */
 export function currentDomOf(d: ListingFacts): number | null {
-  return d.calculatedDOM ?? d.DaysOnMarket ?? null;
+  return knownListingDays(d) ?? d.DaysOnMarket ?? null;
 }
 
 /**

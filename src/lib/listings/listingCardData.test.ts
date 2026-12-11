@@ -40,3 +40,25 @@ describe("marketDays", () => {
     expect(marketDays({}, now)).toBe(0);
   });
 });
+
+describe("knownMarketDays / knownListingDays (follow-up to #762)", () => {
+  const now = Date.UTC(2026, 11, 11);
+  const daysAgo = (d: number) => now - d * 86_400_000;
+
+  it("ignores a frozen calculatedDOM when the listing date is known", async () => {
+    const { knownMarketDays, knownListingDays } = await import("./listingCardData");
+    expect(knownListingDays({ EntryTimestamp: daysAgo(101), calculatedDOM: 0 }, now)).toBe(101);
+    expect(knownMarketDays({ EntryTimestamp: daysAgo(101), calculatedDOM: 0 }, now)).toBe(101);
+    // Days across relists win when higher than the current listing's age.
+    expect(knownMarketDays({ TrueDom: 300, EntryTimestamp: daysAgo(40), calculatedDOM: 5 }, now)).toBe(300);
+    // A stale TrueDom loses to the listing's own age.
+    expect(knownMarketDays({ TrueDom: 893, EntryTimestamp: daysAgo(1018) }, now)).toBe(1018);
+  });
+
+  it("returns null when nothing is known, so the caller's fallback applies", async () => {
+    const { knownMarketDays, knownListingDays } = await import("./listingCardData");
+    expect(knownMarketDays({}, now)).toBeNull();
+    expect(knownListingDays({}, now)).toBeNull();
+    expect(knownMarketDays({ calculatedDOM: 12 }, now)).toBe(12);
+  });
+});

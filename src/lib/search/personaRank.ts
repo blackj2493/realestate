@@ -8,6 +8,7 @@
 import type { ListingDocument } from "@/lib/typesense/client";
 import type { PersonaType } from "@/lib/personas/personaConfig";
 import { capRateOrNull, grossYieldOrNull } from "@/lib/metrics/sanityBand";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export type BadgeTone = "drop" | "stale" | "dom" | "cap" | "yield" | "carry" | "lot" | "zoning";
 
@@ -28,7 +29,7 @@ const moneyK = (n: number) => (n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${Mat
 function flipperScore(d: ListingDocument): { score: number; badges: RankBadge[] } {
   const badges: RankBadge[] = [];
   const drop = d.TotalPriceDrop ?? 0;
-  const dom = d.TrueDom ?? d.calculatedDOM ?? 0;
+  const dom = knownMarketDays(d) ?? 0;
   if (drop > 0) {
     const pct = d.OriginalListPrice && d.OriginalListPrice > 0 ? (drop / d.OriginalListPrice) * 100 : 0;
     badges.push({ label: pct >= 1 ? `▼ ${pct.toFixed(0)}% drop` : `▼ ${moneyK(drop)}`, tone: "drop" });
@@ -66,7 +67,7 @@ function homebuyerScore(d: ListingDocument): { score: number; badges: RankBadge[
   const badges: RankBadge[] = [];
   const school = d.BestSchoolScoreNearby ?? Math.max(d.BestElementaryScore ?? 0, d.BestSecondaryScore ?? 0);
   if (school > 0) badges.push({ label: `school ${school.toFixed(1)}`, tone: "cap" });
-  const dom = d.TrueDom ?? d.calculatedDOM ?? 0;
+  const dom = knownMarketDays(d) ?? 0;
   if (dom > 0) badges.push({ label: `${dom}d DOM`, tone: "dom" });
   const score = clamp01(school / 10) * 0.7 + clamp01(1 - dom / 180) * 0.3;
   return { score, badges };

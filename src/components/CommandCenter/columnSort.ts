@@ -15,6 +15,7 @@ import { monthlyCashflow } from "@/lib/metrics/liveCashflow";
 import type { SharedDealInputs } from "@/lib/finance/dealInputs";
 import { getAlphaFlag } from "@/lib/personas/getAlphaFlag";
 import { shownCut } from "@/lib/listings/plausibleCuts";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export type SortDir = "asc" | "desc";
 
@@ -186,7 +187,7 @@ export function columnSortValue(
     case "address":
       return doc.UnparsedAddress ?? doc.City ?? "";
     case "trueDom":
-      return doc.TrueDom ?? doc.calculatedDOM ?? doc.DaysOnMarket ?? null;
+      return knownMarketDays(doc) ?? doc.DaysOnMarket ?? null;
     case "capRate":
       return capRateOrNull(doc.cap_rate_est);
     case "yield":

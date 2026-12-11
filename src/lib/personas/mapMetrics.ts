@@ -19,6 +19,7 @@ import {
 } from "./personaConfig";
 import { capRateOrNull } from "@/lib/metrics/sanityBand";
 import { shownCut } from "@/lib/listings/plausibleCuts";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export interface MapMetricDef extends MapColorConfig {
   id: string;
@@ -69,7 +70,7 @@ export const MAP_METRICS: MapMetricDef[] = [
     id: "trueDom",
     label: "True DOM",
     field: "TrueDom",
-    metric: (d: ListingDocument) => d.TrueDom ?? d.calculatedDOM ?? 0,
+    metric: (d: ListingDocument) => knownMarketDays(d) ?? 0,
     domain: [0, 180],
     range: DOM_RANGE,
     legendLow: "Fresh",

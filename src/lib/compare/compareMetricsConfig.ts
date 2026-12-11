@@ -17,6 +17,7 @@ import { winnerIndices, bestValue, type WinnerDirection } from "./winner";
 import { rowIsIdentical } from "./diff";
 import { capRateOrNull } from "@/lib/metrics/sanityBand";
 import { rentTierConfidence, rentSpreadTooWide, readRentDispersion } from "@/lib/metrics/rentTier";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export type CompareGroupId =
   | "valuationDeal"
@@ -102,7 +103,7 @@ const fmtDays = (v: number) => `${v} days`;
 
 // ── Derived getters ───────────────────────────────────────────────────────────
 const domOf = (l: ListingDocument): number | null =>
-  l.TrueDom ?? l.calculatedDOM ?? l.DaysOnMarket ?? null;
+  knownMarketDays(l) ?? l.DaysOnMarket ?? null;
 
 const priceDropPct = (l: ListingDocument): number | null => {
   if (!l.OriginalListPrice || !l.ListPrice || l.OriginalListPrice <= l.ListPrice) return null;

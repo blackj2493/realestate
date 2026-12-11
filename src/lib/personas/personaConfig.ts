@@ -29,6 +29,7 @@ import type { ListingDocument } from "@/lib/typesense/client";
 import { CAP_RATE_BAND, capRateOrNull, grossYieldOrNull } from "@/lib/metrics/sanityBand";
 import { breakEvenCapRate } from "@/lib/metrics/liveCashflow";
 import type { GlossaryKey } from "@/lib/glossary";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export type PersonaType = "smart" | "cashflow" | "flippers" | "builders";
 
@@ -515,7 +516,7 @@ export const PERSONA_CONFIG: Record<PersonaType, PersonaDef> = {
       { type: "carryCost", header: "Carry Cost", width: "w-24", align: "right" },
       { type: "alphaFlag", header: "Alpha Flag", width: "w-32", align: "right" },
     ],
-    mapColor: { metric: (d) => d.TrueDom ?? d.calculatedDOM ?? 0, domain: [0, 180], range: DOM_RANGE, legendLow: "Fresh", legendHigh: "Stale", label: "True DOM", format: (v) => `${Math.round(v)}d` },
+    mapColor: { metric: (d) => knownMarketDays(d) ?? 0, domain: [0, 180], range: DOM_RANGE, legendLow: "Fresh", legendHigh: "Stale", label: "True DOM", format: (v) => `${Math.round(v)}d` },
   },
 
   // ----- Builders & Developers -----

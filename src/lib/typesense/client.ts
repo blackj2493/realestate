@@ -548,12 +548,14 @@ export async function searchListings(
     filterParts.push(`BedroomsTotal:<=${filters.maxBedrooms}`);
   }
   
-  // Days on Market (calculatedDOM)
+  // Days on market = days since the current listing went up. Filtered on EntryTimestamp
+  // (ms), not calculatedDOM, which is frozen at first sync (follow-up to #762).
+  const DAY_MS = 86_400_000;
   if (filters.minDOM !== undefined) {
-    filterParts.push(`calculatedDOM:>=${filters.minDOM}`);
+    filterParts.push(`EntryTimestamp:<=${Date.now() - filters.minDOM * DAY_MS}`);
   }
   if (filters.maxDOM !== undefined) {
-    filterParts.push(`calculatedDOM:<=${filters.maxDOM}`);
+    filterParts.push(`EntryTimestamp:>=${Date.now() - (filters.maxDOM + 1) * DAY_MS}`);
   }
   
   // True DOM (Phase 4)

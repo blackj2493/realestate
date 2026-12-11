@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchListings, SearchFilters } from "@/lib/typesense/client";
 import { loadPostalCodes, getCoordinates, getCityCenter } from "@/lib/postalCodes";
+import { knownListingDays } from "@/lib/listings/listingCardData";
 
 export const dynamic = "force-dynamic";
 
@@ -144,7 +145,8 @@ export async function GET(request: NextRequest) {
         BedroomsTotal: p.BedroomsTotal || 0,
         BathroomsTotalInteger: p.BathroomsTotalInteger || 0,
         BuildingAreaTotal: p.BuildingAreaTotal,
-        DaysOnMarket: p.calculatedDOM || 0,
+        // Days since the current listing went up, at request time (calculatedDOM is frozen at first sync).
+        DaysOnMarket: knownListingDays(p) ?? 0,
         ListOfficeName: p.ListOfficeName,
         photoUrl: p.thumbnailUrl || null,
         primaryImageUrl: (p as { primaryImageUrl?: string }).primaryImageUrl || p.thumbnailUrl || null,

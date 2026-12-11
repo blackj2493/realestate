@@ -22,6 +22,7 @@
 import { computeDealScore, PERSONA_WEIGHTS, type DealScoreResult, type DealPersona } from "./computeDealScore";
 import type { ListingDocument } from "@/lib/typesense/client";
 import { capRateOrNull } from "@/lib/metrics/sanityBand";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 /**
  * The VOW-derived scoring inputs for one listing, as returned by
@@ -75,7 +76,7 @@ export function dealScoreFromDocument(
   inputs?: DealInputs | DocumentDealScoreEstimate | null,
   persona: DealPersona = "smart"
 ): DealScoreResult {
-  const dom = doc.TrueDom ?? doc.calculatedDOM ?? doc.DaysOnMarket;
+  const dom = knownMarketDays(doc) ?? doc.DaysOnMarket;
   const capRate = capRateOrNull(doc.cap_rate_est);
 
   const estimatedValue = inputs?.estimatedValue ?? null;

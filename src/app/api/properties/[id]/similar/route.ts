@@ -31,6 +31,7 @@ import {
   type AttrDelta,
   type DeltaInput,
 } from "@/lib/property/similarListings";
+import { knownListingDays } from "@/lib/listings/listingCardData";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ const SOLD_WINDOW_DAYS = 180;
 // still returns stored fields, and commercial listings (unlike houses) fill it, so
 // commercial comps can score on area (commercial-gap Phase 1).
 const FORSALE_FIELDS =
-  "id,ListPrice,UnparsedAddress,City,CityRegion,PropertySubType,BedroomsTotal,BedroomsAboveGrade,BedroomsBelowGrade,BathroomsTotalInteger,ParkingTotal,CoveredSpaces,BuildingAreaTotal,ListOfficeName,primaryImageUrl,RawImages,calculatedDOM";
+  "id,ListPrice,UnparsedAddress,City,CityRegion,PropertySubType,BedroomsTotal,BedroomsAboveGrade,BedroomsBelowGrade,BathroomsTotalInteger,ParkingTotal,CoveredSpaces,BuildingAreaTotal,ListOfficeName,primaryImageUrl,RawImages,calculatedDOM,EntryTimestamp";
 
 const TYPESENSE_HOST = "9uyapwh6e5qmvl34p-1.a1.typesense.net";
 const TYPESENSE_PORT = 443;
@@ -168,7 +169,10 @@ function toForSaleCard(r: RankedSimilar<Doc>, subject: DeltaInput): SimilarForSa
     propertySubType: (d.PropertySubType as string) || null,
     brokerage: (d.ListOfficeName as string) || null,
     thumb: (d.primaryImageUrl as string) || imgs[0] || null,
-    daysOnMarket: Number.isFinite(Number(d.calculatedDOM)) ? Number(d.calculatedDOM) : null,
+    daysOnMarket: knownListingDays({
+      EntryTimestamp: Number.isFinite(Number(d.EntryTimestamp)) ? Number(d.EntryTimestamp) : null,
+      calculatedDOM: Number.isFinite(Number(d.calculatedDOM)) ? Number(d.calculatedDOM) : null,
+    }),
     why: r.why,
     // For-Sale comps list-vs-list, so price delta is a clean comparison → include it.
     deltas: buildAttrDeltas(subject, { beds, baths, price, area: 0 }, { includePrice: true }),

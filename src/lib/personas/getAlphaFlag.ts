@@ -11,6 +11,7 @@
 
 import type { ListingDocument } from "@/lib/typesense/client";
 import { detectDistress } from "@/lib/listings/distressSignals";
+import { knownMarketDays } from "@/lib/listings/listingCardData";
 
 export type AlphaFlagVariant =
   | "forcedSale"
@@ -60,7 +61,7 @@ export function getAlphaFlag(d: ListingDocument, isAuthed: boolean = true): Alph
   // surfaces honestly as a lot observation, never a "density-ready" zoning claim.
   if (d.is_density_ready) return { label: "SURPLUS PARKING", variant: "lot" };
   if (isAuthed && d.IsStale) return { label: "STALE", variant: "stale" };
-  if (isAuthed && (d.TrueDom ?? d.calculatedDOM ?? 999) <= 7) return { label: "NEW", variant: "new" };
+  if (isAuthed && (knownMarketDays(d) ?? 999) <= 7) return { label: "NEW", variant: "new" };
   return { label: "—", variant: "none" };
 }
 
