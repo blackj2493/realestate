@@ -146,3 +146,35 @@ describe("StreetLedgerCard — the anonymous gate", () => {
     expect(render({ isConsumer: true, gated: gated([]), publicLedger: null })).toBe("");
   });
 });
+
+describe("StreetLedgerCard home details (owner request 2026-12-11)", () => {
+  it("shows a photo, one detail line and the brokerage on each row", async () => {
+    const { ledgerDetail } = await import("./StreetLedgerCard");
+    const s = sale({ beds: 4, bedsBelow: 1, baths: 3, sqftMid: 2750, style: "2-Storey", brokerage: "X Realty Inc.", photo: "https://img.example/1.jpg" });
+    expect(ledgerDetail(s).replace(/\u00a0/g, " ")).toBe("Detached · 4+1 bd · 3 ba · ~2,750 sf");
+    const html = renderToStaticMarkup(
+      React.createElement(StreetLedgerCard, { isConsumer: true, gated: gated([s]), publicLedger: null })
+    );
+    expect(html).toContain('src="https://img.example/1.jpg"');
+    expect(html).toContain("X Realty Inc.");
+  });
+
+  it("leaves out missing facts, renders no image without a photo, and never drops the brokerage line", async () => {
+    const { ledgerDetail } = await import("./StreetLedgerCard");
+    const s = sale({ subType: "Att/Row/Townhouse" });
+    expect(ledgerDetail(s)).toBe("Townhouse");
+    const html = renderToStaticMarkup(
+      React.createElement(StreetLedgerCard, { isConsumer: true, gated: gated([s]), publicLedger: null })
+    );
+    expect(html).not.toContain("<img");
+    expect(html).toContain("Brokerage unavailable");
+  });
+
+  it("puts no photo or brokerage in the anonymous render", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(StreetLedgerCard, { isConsumer: false, gated: null, publicLedger: { streetLabel: "Cappamore Drive", count: 3 } })
+    );
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("Brokerage");
+  });
+});
