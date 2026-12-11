@@ -4,6 +4,7 @@ import {
   cleanHomeInput,
   comparableSales,
   competitionFor,
+  marketCityFor,
   homeFromRow,
   homeLabel,
   homeTypeOf,
@@ -136,13 +137,36 @@ describe("competitionFor", () => {
   ];
 
   it("uses the biggest slice of the home's type, whole", () => {
-    expect(competitionFor(mix, "Townhouse", 41)).toEqual({ count: 9, medianAsking: 820_000, medianDaysListed: 21, nearest100: false });
+    expect(competitionFor(mix, "Townhouse", 41)).toEqual({ count: 9, medianAsking: 820_000, medianDaysListed: 21, nearest100: false, homes: [] });
     expect(competitionFor(mix, "Detached", 41)?.count).toBe(20);
   });
 
   it("is null when nothing like it is for sale, and flags a sample of the nearest 100", () => {
     expect(competitionFor(mix, "Condo Apartment", 41)).toBeNull();
     expect(competitionFor(mix, "Detached", 340)?.nearest100).toBe(true);
+  });
+});
+
+describe("competitionFor cards", () => {
+  const mix = [{ label: "Detached", count: 3, medianAsking: 900_000, medianDaysListed: 10 }];
+  const l = (id: string, subType: string | null, price = 900_000) => ({
+    id, subType, price, address: `${id} Main St`, beds: 4, baths: 3, dom: 5, imageUrl: null, brokerage: "X Realty",
+  });
+
+  it("keeps the nearest homes of the same type, at most six, without the sub-type field", () => {
+    const listings = [l("a", "Detached"), l("b", "Condo Apartment"), l("c", "Detached", 0), ...["d", "e", "f", "g", "h", "i", "j"].map((id) => l(id, "Detached"))];
+    const homes = competitionFor(mix, "Detached", 3, listings)!.homes;
+    expect(homes.map((h) => h.id)).toEqual(["a", "d", "e", "f", "g", "h"]);
+    expect(homes[0]).not.toHaveProperty("subType");
+    expect(homes[0].brokerage).toBe("X Realty");
+  });
+});
+
+describe("marketCityFor", () => {
+  it("files an OREB area under Ottawa, whatever the geocoder's city", () => {
+    expect(marketCityFor({ city: "Nepean", cityRegion: "7711 - Barrhaven - Half Moon Bay" })).toBe("Ottawa");
+    expect(marketCityFor({ city: "Brampton", cityRegion: "Northwest Brampton" })).toBe("Brampton");
+    expect(marketCityFor({ city: "Hamilton", cityRegion: null })).toBe("Hamilton");
   });
 });
 

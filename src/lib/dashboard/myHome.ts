@@ -111,6 +111,8 @@ export interface NearbySale {
   beds: number | null;
   baths: number | null;
   brokerage: string | null;
+  /** The listing's photo, for the small sold-home cards. */
+  imageUrl?: string | null;
 }
 
 /** Map a raw sold sub-type onto the four home types, or null for anything else. */
@@ -172,23 +174,58 @@ export interface Competition {
   medianAsking: number | null;
   medianDaysListed: number | null;
   nearest100: boolean;
+  /** The nearest homes like it for sale (IDX, public), for the small cards. At most 6. */
+  homes: ForSaleHome[];
 }
+
+export interface ForSaleHome {
+  id: string;
+  address: string;
+  price: number;
+  beds: number | null;
+  baths: number | null;
+  /** Days listed, this campaign. */
+  dom: number | null;
+  imageUrl: string | null;
+  /** Mandatory display (TRREB §6.3(c)). */
+  brokerage: string | null;
+}
+
+export const MAX_FOR_SALE_CARDS = 6;
 
 export function competitionFor(
   typeMix: readonly { label: string; count: number; medianAsking: number | null; medianDaysListed: number | null }[],
   subType: HomeType,
-  totalFound: number
+  totalFound: number,
+  listings: readonly (ForSaleHome & { subType: string | null })[] = []
 ): Competition | null {
   const slice = typeMix
     .filter((t) => homeTypeOf(t.label) === subType && t.count > 0)
     .sort((a, b) => b.count - a.count)[0];
   if (!slice) return null;
+  // `listings` arrive nearest first (all types); keep the ones like this home.
+  const homes = listings
+    .filter((l) => l.price > 0 && homeTypeOf(l.subType) === subType)
+    .slice(0, MAX_FOR_SALE_CARDS)
+    .map(({ id, address, price, beds, baths, dom, imageUrl, brokerage }) => ({ id, address, price, beds, baths, dom, imageUrl, brokerage }));
   return {
     count: slice.count,
     medianAsking: slice.medianAsking,
     medianDaysListed: slice.medianDaysListed,
     nearest100: totalFound > 100,
+    homes,
   };
+}
+
+/** An OREB area ("7711 - Barrhaven - Half Moon Bay") is in Ottawa, whatever the geocoder's city. */
+const OREB_AREA = /^\d{4}\s*-\s*/;
+
+/**
+ * The city to look the home up under in city-level data. The geocoder names Ottawa homes
+ * by former municipality ("Nepean", "Kanata"), which no published table uses.
+ */
+export function marketCityFor(home: { city: string; cityRegion: string | null }): string {
+  return home.cityRegion && OREB_AREA.test(home.cityRegion) ? "Ottawa" : home.city;
 }
 
 /** One city's same-home price change, for the home's type (data/price-change.json). */

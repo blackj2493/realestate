@@ -81,7 +81,8 @@ describe("buildHomeFacts", () => {
     expect(f.forSale).toEqual({ total: 41, radiusKm: 2 });
     expect(f.temperature?.verdict).toBe("balanced");
     expect(vi.mocked(cachedTemperature).mock.calls[0][0]).toBe("Brampton");
-    expect(f.competition).toEqual({ count: 9, medianAsking: 820_000, medianDaysListed: 21, nearest100: false });
+    expect(f.competition).toEqual({ count: 9, medianAsking: 820_000, medianDaysListed: 21, nearest100: false, homes: [] });
+    expect(f.temperatureArea).toBe("Brampton");
     expect(f.priceChange).toMatchObject({ city: "Brampton", slug: "brampton", what: "semi-detached homes and townhouses" });
   });
 
@@ -103,6 +104,20 @@ describe("buildHomeFacts", () => {
     vi.mocked(cachedTemperature).mockRejectedValue(new Error("x"));
     const f = await buildHomeFacts(HOME, { withVow: true });
     expect(f).toMatchObject({ range: null, rangeFailed: true, sales: [], salesFailed: true, forSale: null, competition: null, temperature: null });
+  });
+
+  it("reads the market from the home's area when the geocoder's city has none", async () => {
+    vi.mocked(cachedTemperature).mockImplementation(async (region) =>
+      region === "Nepean"
+        ? { points: [{ month: "2026-11-01", snlr: 40, sales: 3, newListings: 8 }], current: null, verdict: null, trend: null, previousVerdict: null }
+        : { points: [{ month: "2026-11-01", snlr: 50, sales: 100, newListings: 200 }], current: null, verdict: "sellers", trend: null, previousVerdict: null }
+    );
+    const ottawa = { ...HOME, city: "Nepean", cityRegion: "7711 - Barrhaven - Half Moon Bay", subType: "Detached" as const };
+    const f = await buildHomeFacts(ottawa, { withVow: true });
+    expect(f.temperature?.verdict).toBe("sellers");
+    expect(f.temperatureArea).toBe("7711 - Barrhaven - Half Moon Bay");
+    // Price change: the published table has Ottawa, not Nepean.
+    expect(f.priceChange).toMatchObject({ city: "Ottawa", what: "detached homes" });
   });
 
   it("skips the range without an area key", async () => {

@@ -19,6 +19,7 @@ import { getPriceChangeData } from "@/lib/data/priceChange";
 import {
   comparableSales,
   competitionFor,
+  marketCityFor,
   pickCommunity,
   priceChangeFor,
   type Competition,
@@ -85,6 +86,8 @@ export interface HomeFacts {
   priceChange: HomePriceChange | null;
   /** The home's city market (migration 183). null when it failed or has no rows. */
   temperature: MarketTemperature | null;
+  /** The region `temperature` is for: the city, or the home's area when the city has no rows. */
+  temperatureArea?: string;
 }
 
 /**
@@ -96,11 +99,11 @@ export async function buildHomeFacts(home: OwnerHome, opts: { withVow: boolean; 
   const nearbyP = getNearbyForSale(home.lat, home.lng, { radiusKm: FOR_SALE_RADIUS_KM }).catch(() => null);
   const forSaleP = nearbyP.then((r) => (r ? { total: r.totalFound, radiusKm: r.radiusKm } : null));
   const competitionP = nearbyP
-    .then((r) => (r ? competitionFor(r.typeMix ?? [], home.subType, r.totalFound) : null))
+    .then((r) => (r ? competitionFor(r.typeMix ?? [], home.subType, r.totalFound, r.listings ?? []) : null))
     .catch(() => null);
   let priceChange: HomePriceChange | null = null;
   try {
-    priceChange = priceChangeFor(getPriceChangeData().cities, home.city, home.subType);
+    priceChange = priceChangeFor(getPriceChangeData().cities, marketCityFor(home), home.subType);
   } catch (e) {
     console.warn("[myHome] price change failed:", (e as Error)?.message ?? e);
   }
@@ -123,9 +126,18 @@ export async function buildHomeFacts(home: OwnerHome, opts: { withVow: boolean; 
   const salesP: Promise<NearbySale[] | typeof FAILED> = getSoldNearGated(home.lat, home.lng, { maxEvents: 50, eventWindowDays: 90 }).then((r) =>
     r ? comparableSales(r.events, home) : FAILED
   );
-  const tempP = cachedTemperature(home.city, temperatureFrom(nowMs)).catch((e) => {
-    console.warn("[myHome] temperature failed:", (e as Error)?.message ?? e);
-    return null;
+  // The geocoder's city ("Nepean") is often not a market region; the home's area is.
+  const readTemp = (region: string) =>
+    cachedTemperature(region, temperatureFrom(nowMs))
+      .then((t) => (t && t.points.length > 0 ? { t, region } : null))
+      .catch((e) => {
+        console.warn("[myHome] temperature failed:", (e as Error)?.message ?? e);
+        return null;
+      });
+  // A city with rows but too few sales for a verdict ("Nepean") also falls back to the area.
+  const tempP = readTemp(home.city).then(async (hit) => {
+    if (hit?.t.verdict || !home.cityRegion) return hit;
+    return (await readTemp(home.cityRegion)) ?? hit;
   });
 
   const [range, sales, forSale, competition, temperature] = await Promise.all([rangeP, salesP, forSaleP, competitionP, tempP]);
@@ -135,8 +147,9 @@ export async function buildHomeFacts(home: OwnerHome, opts: { withVow: boolean; 
     forSale,
     competition,
     priceChange,
-    temperature: temperature && temperature.points.length > 0 ? temperature : null,
+    temperature: temperature?.t ?? null,
   };
+  if (temperature) facts.temperatureArea = temperature.region;
   if (range === FAILED) facts.rangeFailed = true;
   if (sales === FAILED) facts.salesFailed = true;
   return facts;
