@@ -13,6 +13,7 @@ import Link from "next/link";
 import { ChevronRight, Lock } from "lucide-react";
 import SignInLink from "@/components/auth/SignInLink";
 import { ledgerRowHref } from "@/lib/address/streetLedger";
+import { shortSubType } from "@/lib/listings/shortSubType";
 import type { LedgerSale, StreetLedgerGated, StreetLedgerPublic } from "@/lib/address/streetLedger";
 
 const MAX_DOTS = 10;
@@ -33,12 +34,6 @@ function fmtDate(dateISO: string): string {
 /** Street-level move vs the previous (older) recorded sale — an insight neither
  *  HouseSigma nor Realtor.ca surface inline. Different homes, so it's labelled as a
  *  street trajectory, never a same-home appreciation figure. */
-const SHORT_TYPE: Record<string, string> = {
-  "Att/Row/Townhouse": "Townhouse",
-  "Semi-Detached": "Semi",
-  "Condo Apartment": "Condo",
-  "Condo Townhouse": "Condo town",
-};
 
 /**
  * One short line about the home: "Detached · 4+1 bd · 3 ba · ~2,750 sq ft". The size is the
@@ -46,7 +41,8 @@ const SHORT_TYPE: Record<string, string> = {
  */
 export function ledgerDetail(s: LedgerSale): string {
   const parts: string[] = [];
-  if (s.subType) parts.push(SHORT_TYPE[s.subType] ?? s.subType);
+  const type = shortSubType(s.subType);
+  if (type) parts.push(type);
   if (s.beds != null && s.beds > 0) parts.push(`${s.beds}${s.bedsBelow ? `+${s.bedsBelow}` : ""} bd`);
   if (s.baths != null && s.baths > 0) parts.push(`${s.baths} ba`);
   if (s.sqftMid != null && s.sqftMid > 0) parts.push(`~${(Math.round(s.sqftMid / 50) * 50).toLocaleString("en-CA")} sf`);
