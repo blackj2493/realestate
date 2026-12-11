@@ -33,6 +33,7 @@ import {
   addressesMatch,
   classifyDisposition,
   parseAddress,
+  pickBrokerage,
   resolveDealType,
   vaultTransaction,
   type Disposition,
@@ -120,8 +121,8 @@ async function fetchSoldMap(
  */
 async function fetchSoldByAddress(
   candidates: Array<{ key: string; address: string | null }>
-): Promise<Map<string, SoldDealType>> {
-  const out = new Map<string, SoldDealType>();
+): Promise<Map<string, { dealType: SoldDealType; brokerage: string | null }>> {
+  const out = new Map<string, { dealType: SoldDealType; brokerage: string | null }>();
   const usable = candidates
     .map((c) => ({ ...c, parsed: parseAddress(c.address) }))
     .filter((c) => c.parsed.streetNumber && c.parsed.streetName);
@@ -131,21 +132,24 @@ async function fetchSoldByAddress(
     collection: SOLD_LISTINGS_COLLECTION,
     q: `${c.parsed.streetNumber} ${c.parsed.streetName}`.trim(),
     query_by: "UnparsedAddress",
-    include_fields: "id,DealType,UnparsedAddress,PurchaseContractDate",
+    // ListOfficeName: the brokerage of the matched record (public, TRREB §6.3(c)).
+    include_fields: "id,DealType,UnparsedAddress,PurchaseContractDate,ListOfficeName",
     per_page: 25,
   }));
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const res: any = await getAdminClient().multiSearch.perform({ searches } as any);
   const results: Array<{
-    hits?: Array<{ document: { DealType?: unknown; UnparsedAddress?: string; PurchaseContractDate?: number } }>;
+    hits?: Array<{
+      document: { DealType?: unknown; UnparsedAddress?: string; PurchaseContractDate?: number; ListOfficeName?: string };
+    }>;
   }> = res?.results ?? [];
 
   usable.forEach((c, i) => {
     // Prefer a real transaction (sold/leased) over any de-list at the same address, and
     // only then the most recent — so a terminated DUPLICATE campaign dated after the sale
     // can't mask it. Within the same class, newest wins.
-    let best: { dealType: SoldDealType; date: number; isTxn: boolean } | null = null;
+    let best: { dealType: SoldDealType; date: number; isTxn: boolean; brokerage: string | null } | null = null;
     for (const h of results[i]?.hits ?? []) {
       const d = h.document;
       if (!addressesMatch(c.parsed, parseAddress(d.UnparsedAddress))) continue;
@@ -157,10 +161,10 @@ async function fetchSoldByAddress(
         (isTxn && !best.isTxn) ||
         (isTxn === best.isTxn && date > best.date)
       ) {
-        best = { dealType, date, isTxn };
+        best = { dealType, date, isTxn, brokerage: d.ListOfficeName ?? null };
       }
     }
-    if (best) out.set(c.key, best.dealType);
+    if (best) out.set(c.key, { dealType: best.dealType, brokerage: best.brokerage });
   });
 
   return out;
@@ -176,23 +180,29 @@ async function fetchSoldByAddress(
  * role; only the disposition KIND ("sold"/"leased") crosses to the client — no VOW
  * numbers — so this stays compliant with gateListingStatus (same as sold_listings).
  */
-async function fetchVaultDeals(keys: string[]): Promise<Map<string, "sold" | "leased">> {
-  const out = new Map<string, "sold" | "leased">();
-  if (!keys.length) return out;
+async function fetchVaultDeals(
+  keys: string[]
+): Promise<{ deals: Map<string, "sold" | "leased">; brokerage: Map<string, string> }> {
+  const deals = new Map<string, "sold" | "leased">();
+  // The saved listing's own office (public ListOfficeName), for EVERY key found, so an
+  // off-market card can name its brokerage even when no sold_listings record has it.
+  const brokerage = new Map<string, string>();
+  if (!keys.length) return { deals, brokerage };
   try {
     const { data } = await getServiceRoleClient()
       .from("listings")
-      .select("listing_key, status:full_payload->>MlsStatus")
+      .select("listing_key, status:full_payload->>MlsStatus, office:full_payload->>ListOfficeName")
       .in("listing_key", keys);
-    for (const row of (data ?? []) as Array<{ listing_key: string; status: string | null }>) {
+    for (const row of (data ?? []) as Array<{ listing_key: string; status: string | null; office: string | null }>) {
       const txn = vaultTransaction(row.status);
-      if (txn) out.set(row.listing_key, txn);
+      if (txn) deals.set(row.listing_key, txn);
+      if (row.office) brokerage.set(row.listing_key, row.office);
     }
   } catch (e) {
     // Best-effort fallback — never fail the route (or the dashboard) over the vault read.
     console.error("[watchlist/dispositions] vault", e instanceof Error ? e.message : e);
   }
-  return out;
+  return { deals, brokerage };
 }
 
 // Relist detection now lives in @/lib/watchlist/relistLookup (findRelists) so the
@@ -224,7 +234,7 @@ export async function POST(req: NextRequest) {
     if (items.size === 0) return NextResponse.json({ dispositions: {} });
 
     const keys = [...items.keys()];
-    const [soldMap, vaultMap] = await Promise.all([
+    const [soldMap, vault] = await Promise.all([
       fetchSoldMap(keys),
       fetchVaultDeals(keys),
     ]);
@@ -245,8 +255,8 @@ export async function POST(req: NextRequest) {
     const dealTypeFor = (key: string): SoldDealType =>
       resolveDealType({
         exact: soldMap.get(key)?.dealType ?? null,
-        vault: vaultMap.get(key) ?? null,
-        addr: addrSoldMap.get(key) ?? null,
+        vault: vault.deals.get(key) ?? null,
+        addr: addrSoldMap.get(key)?.dealType ?? null,
       });
 
     // Only listings that did NOT confirm a sale/lease can be a relist; resolve those.
@@ -268,10 +278,13 @@ export async function POST(req: NextRequest) {
         relist: relistMap.get(key) ?? null,
       });
       // TRREB §6.3(c): attach the listing brokerage (public office name, not a VOW number) so
-      // off-market cards can show attribution. Relist → the new active doc's office; otherwise
-      // the sold_listings record's office.
-      const brokerage =
-        disp.kind === "relisted" ? disp.brokerage ?? null : soldMap.get(key)?.brokerage ?? null;
+      // off-market cards can show attribution. Order and reasons: pickBrokerage.
+      const brokerage = pickBrokerage(disp.kind, {
+        relist: disp.kind === "relisted" ? disp.brokerage : null,
+        exact: soldMap.get(key)?.brokerage,
+        vault: vault.brokerage.get(key),
+        addr: addrSoldMap.get(key)?.brokerage,
+      });
       dispositions[key] = gate({ ...disp, brokerage }, isConsumer);
     }
 

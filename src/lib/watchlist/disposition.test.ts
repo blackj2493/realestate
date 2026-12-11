@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  pickBrokerage,
   addressesMatch,
   classifyDisposition,
   parseAddress,
@@ -367,5 +368,27 @@ describe("streetNamesMatchPrefix", () => {
 
   it("empty inputs never match", () => {
     expect(streetNamesMatchPrefix("", "via toscana")).toBe(false);
+  });
+});
+
+describe("pickBrokerage", () => {
+  const all = { relist: "NEW OFFICE", exact: "SOLD RECORD", vault: "SAVED LISTING", addr: "SAME ADDRESS" };
+
+  it("a relisted card uses only the new listing's office", () => {
+    expect(pickBrokerage("relisted", all)).toBe("NEW OFFICE");
+    expect(pickBrokerage("relisted", { ...all, relist: null })).toBeNull();
+  });
+
+  it("otherwise prefers the saved MLS#'s sold record, then the vault, then the address match", () => {
+    for (const kind of ["sold", "leased", "off-market"] as const) {
+      expect(pickBrokerage(kind, all)).toBe("SOLD RECORD");
+      expect(pickBrokerage(kind, { ...all, exact: null })).toBe("SAVED LISTING");
+      expect(pickBrokerage(kind, { ...all, exact: null, vault: undefined })).toBe("SAME ADDRESS");
+    }
+  });
+
+  it("treats blank strings as missing and trims", () => {
+    expect(pickBrokerage("sold", { exact: "  ", vault: "", addr: " RE/MAX X " })).toBe("RE/MAX X");
+    expect(pickBrokerage("sold", {})).toBeNull();
   });
 });
