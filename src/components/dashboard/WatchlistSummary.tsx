@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { WatchlistRollup } from "@/lib/watchlist/useWatchlistSnapshot";
+import type { PersonaType } from "@/lib/personas/personaConfig";
 import InfoDot from "@/components/ui/InfoDot";
 import { Readout, ReadoutCell } from "@/components/daylight/primitives";
 
@@ -10,41 +12,62 @@ function compactPrice(n: number): string {
   return `$${Math.round(n)}`;
 }
 
-/**
- * At-a-glance characterization of the SAVED set — what you're watching, not a
- * portfolio of holdings. No sum metrics (you're not buying all of them).
- *
- * Rendered as a Daylight "readout" (graticule instrument strip) in light; reverts
- * to the current gapped tiles in dark. Value colours are semantic in both themes.
- */
-export default function WatchlistSummary({ rollup }: { rollup: WatchlistRollup }) {
-  if (rollup.count === 0) return null;
+/** Personas that buy to rent or resell: they read yield and the deal score. */
+const INVESTOR: ReadonlySet<PersonaType> = new Set<PersonaType>(["cashflow", "flippers", "builders"]);
 
-  const dash = "—";
+type Tile = { key: string; label: ReactNode; value: string; tone?: "up" | "sig" };
+
+/**
+ * At-a-glance characterization of the saved homes STILL FOR SALE — what you're watching,
+ * not a portfolio of holdings. No sum metrics (you're not buying all of them).
+ *
+ * The tiles follow the persona. A homebuyer reads how many are for sale, their prices,
+ * and what moved; cap rate and deal score are investor numbers and only investors see
+ * them. A tile with no value is left out rather than shown as "—" (owner feedback
+ * 2026-12-11: an empty "Best deal score" read as broken).
+ */
+export default function WatchlistSummary({ rollup, persona }: { rollup: WatchlistRollup; persona: PersonaType }) {
+  if (rollup.forSale === 0) return null;
+
   const range =
     rollup.minPrice == null || rollup.maxPrice == null
-      ? dash
+      ? null
       : rollup.minPrice === rollup.maxPrice
         ? compactPrice(rollup.minPrice)
         : `${compactPrice(rollup.minPrice)}–${compactPrice(rollup.maxPrice)}`;
-  const cap = rollup.avgCapRate != null ? `${rollup.avgCapRate.toFixed(1)}%` : dash;
-  const best = rollup.bestDeal ? `${rollup.bestDeal.grade} · ${rollup.bestDeal.score}` : dash;
 
-  return (
-    <Readout cols={4}>
-      <ReadoutCell label="Saved" value={rollup.count.toLocaleString()} />
-      <ReadoutCell label="Price Range" value={range} />
-      <ReadoutCell
-        label={
+  const tiles: Tile[] = [{ key: "forSale", label: "For sale", value: rollup.forSale.toLocaleString() }];
+  if (range) tiles.push({ key: "range", label: "Price range", value: range });
+
+  if (INVESTOR.has(persona)) {
+    if (rollup.avgCapRate != null) {
+      tiles.push({
+        key: "cap",
+        label: (
           <>
-            Avg Cap Rate
+            Avg cap rate
             <InfoDot term="capRate" />
           </>
-        }
-        value={cap}
-        tone="up"
-      />
-      <ReadoutCell label="Best Deal Score" value={best} tone="sig" />
+        ),
+        value: `${rollup.avgCapRate.toFixed(1)}%`,
+        tone: "up",
+      });
+    }
+    if (rollup.bestDeal) {
+      tiles.push({ key: "deal", label: "Best deal score", value: `${rollup.bestDeal.grade} · ${rollup.bestDeal.score}`, tone: "sig" });
+    }
+  }
+  const moves: Tile[] = [
+    { key: "drops", label: "Price drops", value: rollup.priceDrops.toLocaleString(), tone: rollup.priceDrops > 0 ? "up" : undefined },
+    { key: "stale", label: "Going stale", value: rollup.goingStale.toLocaleString() },
+  ];
+  for (const m of moves) if (tiles.length < 4) tiles.push(m);
+
+  return (
+    <Readout cols={tiles.length === 3 ? 3 : 4}>
+      {tiles.map((t) => (
+        <ReadoutCell key={t.key} label={t.label} value={t.value} tone={t.tone} />
+      ))}
     </Readout>
   );
 }

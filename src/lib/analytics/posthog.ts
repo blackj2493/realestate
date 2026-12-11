@@ -258,6 +258,7 @@ export type AnalyticsEvents = {
   'dashboard_my_home_dismissed': Record<string, never>;
   'dashboard_my_home_viewed': { range: boolean; sales: number; locked: boolean };
   'dashboard_my_home_street_clicked': Record<string, never>;
+  'dashboard_my_home_plan_opened': Record<string, never>;
 };
 
 /** Capture a typed product event. No-ops when analytics is unconfigured. */

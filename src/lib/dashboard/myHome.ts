@@ -160,3 +160,70 @@ export function homeLabel(h: { subType: HomeType; beds: number | null }): string
   const t = h.subType === "Condo Apartment" ? "Condo apartment" : h.subType === "Semi-Detached" ? "Semi-detached" : h.subType;
   return h.beds == null ? t : `${t}, ${h.beds} ${h.beds === 1 ? "bedroom" : "bedrooms"}`;
 }
+
+/**
+ * "Your competition": homes like this one for sale near it, from the public IDX actives
+ * (nearbyForSale typeMix). The biggest matching slice is used whole, so the count, the median
+ * ask and the median days come from the same listings. `nearest100` is true when more homes
+ * are for sale in the radius than the 100 nearest the slices are built from.
+ */
+export interface Competition {
+  count: number;
+  medianAsking: number | null;
+  medianDaysListed: number | null;
+  nearest100: boolean;
+}
+
+export function competitionFor(
+  typeMix: readonly { label: string; count: number; medianAsking: number | null; medianDaysListed: number | null }[],
+  subType: HomeType,
+  totalFound: number
+): Competition | null {
+  const slice = typeMix
+    .filter((t) => homeTypeOf(t.label) === subType && t.count > 0)
+    .sort((a, b) => b.count - a.count)[0];
+  if (!slice) return null;
+  return {
+    count: slice.count,
+    medianAsking: slice.medianAsking,
+    medianDaysListed: slice.medianDaysListed,
+    nearest100: totalFound > 100,
+  };
+}
+
+/** One city's same-home price change, for the home's type (data/price-change.json). */
+export interface HomePriceChange {
+  city: string;
+  slug: string;
+  pct: number;
+  significant: boolean;
+  /** "detached homes", "semi-detached homes and townhouses", "condo apartments", "homes". */
+  what: string;
+}
+
+const PRICE_GROUP: Record<HomeType, { key: "detached" | "semiTown" | "condoApt"; what: string }> = {
+  Detached: { key: "detached", what: "detached homes" },
+  "Semi-Detached": { key: "semiTown", what: "semi-detached homes and townhouses" },
+  Townhouse: { key: "semiTown", what: "semi-detached homes and townhouses" },
+  "Condo Apartment": { key: "condoApt", what: "condo apartments" },
+};
+
+type ChangeLike = { pct: number; significant: boolean } | null;
+
+/**
+ * The city's same-home change for this type of home, else for all homes. null when the city
+ * is not one of the published cities (34 in Dec 2026).
+ */
+export function priceChangeFor(
+  cities: readonly { city: string; slug: string; all: ChangeLike; byType: Record<string, ChangeLike> }[],
+  city: string,
+  subType: HomeType
+): HomePriceChange | null {
+  const area = cities.find((c) => c.city.toLowerCase() === city.trim().toLowerCase());
+  if (!area) return null;
+  const group = PRICE_GROUP[subType];
+  const byType = area.byType[group.key];
+  const c = byType ?? area.all;
+  if (!c) return null;
+  return { city: area.city, slug: area.slug, pct: c.pct, significant: c.significant, what: byType ? group.what : "homes" };
+}

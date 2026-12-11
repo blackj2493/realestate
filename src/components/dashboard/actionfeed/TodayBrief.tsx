@@ -15,6 +15,7 @@
  * Rows come from useActionFeed (deterministic, §4: no LLM), one per listing.
  */
 
+import type { SeenEvents } from "@/lib/dashboard/feedEvents";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Plus, RotateCw } from "lucide-react";
@@ -35,6 +36,9 @@ export default function TodayBrief({
   lens,
   persona,
   sinceMs,
+  seen,
+  visitStart,
+  onSeen,
   mode,
   onAddMarkets,
 }: {
@@ -43,11 +47,16 @@ export default function TodayBrief({
   persona: PersonaType;
   /** Cutoff for "new". null until the dashboard has read the last visit. */
   sinceMs: number | null;
+  /** Saved-home events already shown (config.seenEvents); see lib/dashboard/feedEvents. */
+  seen: SeenEvents | undefined;
+  visitStart: number;
+  /** Stores newly seen events. Omitted when signed out. */
+  onSeen?: (next: SeenEvents) => void;
   mode: TodayMode;
   /** Opens the market picker (signed out: the page routes this to sign-up). */
   onAddMarkets: () => void;
 }) {
-  const { items, loading, error, retry, counts } = useActionFeed({ regions, lens, persona, sinceMs });
+  const { items, loading, error, retry, counts } = useActionFeed({ regions, lens, persona, sinceMs, seen, visitStart, onSeen });
   const [expanded, setExpanded] = useState(false);
   // One clock read per mount: the dateline and "since Monday" must agree with each other.
   const [nowMs] = useState(() => Date.now());

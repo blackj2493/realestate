@@ -9,6 +9,9 @@
  *   4. NEW listings in the user's regions since last visit, narrowed by the active
  *      persona's lead-board filter ("new AND relevant to how this user invests")
  *
+ * Saved-home rows are EVENTS, shown on the visit that first saw them and not again
+ * (lib/dashboard/feedEvents): the watchlist below holds the standing state.
+ *
  * Watchlist signals reuse useWatchlistSnapshot() (no new diff logic). New listings
  * reuse fetchNewSinceVisit(). Items are normalized to one shape, de-duplicated to one
  * row per listing (lib/dashboard/today), and sorted by
@@ -25,6 +28,7 @@ import { PERSONA_DASHBOARD } from "@/lib/dashboard/personaDashboard";
 import type { PersonaType } from "@/lib/personas/personaConfig";
 import type { MarketActivityLens } from "@/lib/dashboard/config";
 import { countNewListings, dedupeByListing, type TodayCounts } from "@/lib/dashboard/today";
+import { freshEvents, type SeenEvents } from "@/lib/dashboard/feedEvents";
 
 export type FeedKind =
   | "WATCH_SOLD"
@@ -81,15 +85,24 @@ export function useActionFeed({
   lens,
   persona,
   sinceMs,
+  seen,
+  visitStart,
+  onSeen,
   maxItems = 50,
 }: {
   regions: string[];
   lens: MarketActivityLens;
   persona: PersonaType;
   sinceMs: number | null;
+  /** Stored saved-home events (config.seenEvents). undefined = never tracked yet. */
+  seen: SeenEvents | undefined;
+  /** This visit's start (epoch ms): events first seen now carry it. */
+  visitStart: number;
+  /** Store the updated record. Omitted (signed out): nothing is stored, nothing is shown. */
+  onSeen?: (next: SeenEvents) => void;
   maxItems?: number;
 }): ActionFeedResult {
-  const { changes, loading: watchLoading } = useWatchlistSnapshot();
+  const { changes, loading: watchLoading, settled } = useWatchlistSnapshot();
 
   const [newItems, setNewItems] = useState<FeedItem[]>([]);
   const [newLoading, setNewLoading] = useState(false);
@@ -158,8 +171,10 @@ export function useActionFeed({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [regionsKey, sinceMs, persona, lens, attempt]);
 
-  const items = useMemo(() => {
-    const watch: FeedItem[] = [];
+  // Every saved-home event, keyed (see feedEvents). A home whose disposition is still
+  // unknown has no event yet: "left the market" is not news until we know what happened.
+  const events = useMemo(() => {
+    const watch: (FeedItem & { eventKey: string })[] = [];
     for (const c of changes) {
       const base = {
         listingKey: c.item.listing_key,
@@ -179,6 +194,7 @@ export function useActionFeed({
           // Point the card at the NEW active listing (new MLS#, current ask).
           watch.push({
             ...base,
+            eventKey: `${c.item.listing_key}|relisted|${disp.newKey}`,
             listingKey: disp.newKey,
             address: disp.newAddress ?? base.address,
             price: disp.newPrice ?? base.price,
@@ -192,17 +208,19 @@ export function useActionFeed({
           const sold = disp.kind === "sold";
           watch.push({
             ...base,
+            eventKey: `${c.item.listing_key}|${disp.kind}`,
             kind: sold ? "WATCH_SOLD" : "WATCH_LEASED",
             priority: 1,
             rank: 0,
             headline: sold ? "Sold since you saved it" : "Leased since you saved it",
             chipText: sold ? "Sold" : "Leased",
           });
-        } else {
-          // Terminated/Expired/Suspended, an unexplained vanish, or still resolving.
-          const reason = disp?.kind === "off-market" ? disp.reason : "gone";
+        } else if (disp?.kind === "off-market") {
+          // Terminated/Expired/Suspended, or an unexplained vanish.
+          const reason = disp.reason;
           watch.push({
             ...base,
+            eventKey: `${c.item.listing_key}|off|${reason}`,
             kind: "WATCH_OFF_MARKET",
             priority: 1,
             rank: 0,
@@ -217,6 +235,7 @@ export function useActionFeed({
         const drop = Math.abs(c.priceDeltaSinceSave);
         watch.push({
           ...base,
+          eventKey: `${c.item.listing_key}|drop|${base.price ?? ""}`,
           kind: "WATCH_PRICE_DROP",
           priority: 2,
           rank: drop,
@@ -226,6 +245,7 @@ export function useActionFeed({
       } else if (c.isStale) {
         watch.push({
           ...base,
+          eventKey: `${c.item.listing_key}|stale`,
           kind: "WATCH_STALE",
           priority: 3,
           rank: c.trueDom ?? 0,
@@ -234,22 +254,41 @@ export function useActionFeed({
         });
       }
     }
+    return watch;
+  }, [changes]);
+
+  const eventKeys = useMemo(() => events.map((e) => e.eventKey).sort(), [events]);
+  const record = useMemo(
+    () => (onSeen ? freshEvents(eventKeys, seen, visitStart) : null),
+    [eventKeys, seen, visitStart, onSeen]
+  );
+
+  // Store newly seen events once the watchlist is fully resolved: before that, `changes`
+  // is partial and would drop keys for homes still loading.
+  useEffect(() => {
+    if (settled && record?.changed && onSeen) onSeen(record.next);
+  }, [settled, record, onSeen]);
+
+  const items = useMemo(() => {
+    // Until settled, a partial watchlist would show events that are not new; show none.
+    const watch: FeedItem[] = settled && record ? events.filter((e) => record.fresh.has(e.eventKey)) : [];
 
     // Saved homes win: a key on the watchlist is never also shown as "new" (the effect
     // filters most, and this catches a watchlist that loaded after the fetch landed).
-    const watchSet = new Set(watch.map((w) => w.listingKey));
-    const fresh = dedupeByListing(newItems.filter((n) => !watchSet.has(n.listingKey)));
+    // Every saved key counts here, not just this visit's events: an old sale on the
+    // watchlist is still not "new in your market".
+    const fresh = dedupeByListing(newItems.filter((n) => !watchKeys.has(n.listingKey)));
     return {
       all: dedupeByListing([...watch, ...fresh]).sort((a, b) => (a.priority - b.priority) || (b.rank - a.rank)),
       updates: dedupeByListing(watch).length,
       freshShown: fresh.length,
     };
-  }, [changes, newItems]);
+  }, [events, record, settled, newItems, watchKeys]);
 
   const newCount = countNewListings(pages, items.freshShown);
   return {
     items: items.all.slice(0, maxItems),
-    loading: watchLoading || newLoading,
+    loading: watchLoading || newLoading || (!!onSeen && !settled),
     error: newError,
     retry: () => setAttempt((n) => n + 1),
     counts: { updates: items.updates, newListings: newCount.count, newIsFloor: newCount.isFloor },

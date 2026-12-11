@@ -58,7 +58,14 @@ describe("buildHomeFacts", () => {
   const range = { rung: "community" as const, n: 22, p10: 700_000, p25: 735_000, p50: 760_000, p75: 790_000, p90: 820_000 };
 
   beforeEach(() => {
-    vi.mocked(getNearbyForSale).mockResolvedValue({ totalFound: 41, radiusKm: 2 } as never);
+    vi.mocked(getNearbyForSale).mockResolvedValue({
+      totalFound: 41,
+      radiusKm: 2,
+      typeMix: [
+        { label: "Detached", count: 20, medianAsking: 1_100_000, medianDaysListed: 30 },
+        { label: "Att/Row/Townhouse", count: 9, medianAsking: 820_000, medianDaysListed: 21 },
+      ],
+    } as never);
     vi.mocked(cachedRange).mockResolvedValue(range);
     vi.mocked(getSoldNearGated).mockResolvedValue({
       events: [{ id: "a", address: "23 Circus Cres", closePrice: 777_000, soldDateMs: 1, subType: "Att/Row/Townhouse", beds: 3, baths: 3, brokerage: "X Realty", imageUrl: null, lat: null, lng: null }],
@@ -74,11 +81,16 @@ describe("buildHomeFacts", () => {
     expect(f.forSale).toEqual({ total: 41, radiusKm: 2 });
     expect(f.temperature?.verdict).toBe("balanced");
     expect(vi.mocked(cachedTemperature).mock.calls[0][0]).toBe("Brampton");
+    expect(f.competition).toEqual({ count: 9, medianAsking: 820_000, medianDaysListed: 21, nearest100: false });
+    expect(f.priceChange).toMatchObject({ city: "Brampton", slug: "brampton", what: "semi-detached homes and townhouses" });
   });
 
   it("reads no VOW data for a non-consumer", async () => {
     const f = await buildHomeFacts(HOME, { withVow: false });
-    expect(f).toEqual({ range: null, sales: [], forSale: { total: 41, radiusKm: 2 }, temperature: null });
+    expect(f).toMatchObject({ range: null, sales: [], forSale: { total: 41, radiusKm: 2 }, temperature: null });
+    // Both are public (IDX actives, a published aggregate), so a non-consumer gets them too.
+    expect(f.competition?.count).toBe(9);
+    expect(f.priceChange?.city).toBe("Brampton");
     expect(cachedRange).not.toHaveBeenCalled();
     expect(getSoldNearGated).not.toHaveBeenCalled();
     expect(cachedTemperature).not.toHaveBeenCalled();
@@ -90,7 +102,7 @@ describe("buildHomeFacts", () => {
     vi.mocked(getNearbyForSale).mockRejectedValue(new Error("ts down"));
     vi.mocked(cachedTemperature).mockRejectedValue(new Error("x"));
     const f = await buildHomeFacts(HOME, { withVow: true });
-    expect(f).toMatchObject({ range: null, rangeFailed: true, sales: [], salesFailed: true, forSale: null, temperature: null });
+    expect(f).toMatchObject({ range: null, rangeFailed: true, sales: [], salesFailed: true, forSale: null, competition: null, temperature: null });
   });
 
   it("skips the range without an area key", async () => {

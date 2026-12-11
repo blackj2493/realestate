@@ -52,7 +52,10 @@ export interface WatchlistChange {
  */
 export interface WatchlistRollup {
   count: number;
-  minPrice: number | null; // price band you're watching
+  /** Saved homes still for sale (active, or relisted under a new MLS#). */
+  forSale: number;
+  minPrice: number | null; // price band of the homes still for sale
+
   maxPrice: number | null;
   avgCapRate: number | null; // yield quality of what you tend to save
   avgCapRateSample: number; // n listings with a real cap estimate (§7 honesty)
@@ -72,6 +75,12 @@ export interface WatchlistSnapshot {
   changes: WatchlistChange[];
   rollup: WatchlistRollup;
   loading: boolean;
+  /**
+   * Every saved home is resolved: live docs loaded, and every off-market home's disposition
+   * answered (or failed). Only then is `changes` the full truth; anything that RECORDS from
+   * it (the Today brief's seen events) waits for this.
+   */
+  settled: boolean;
 }
 
 export function useWatchlistSnapshot(): WatchlistSnapshot {
@@ -166,6 +175,8 @@ export function useWatchlistSnapshot(): WatchlistSnapshot {
   const offMarketSig = useMemo(() => JSON.stringify(offMarketItems), [offMarketItems]);
 
   const [dispositions, setDispositions] = useState<Record<string, Disposition>>({});
+  // The off-market signature whose disposition fetch has finished (success or failure).
+  const [resolvedSig, setResolvedSig] = useState<string | null>(null);
 
   useEffect(() => {
     if (offMarketItems.length === 0) {
@@ -184,6 +195,9 @@ export function useWatchlistSnapshot(): WatchlistSnapshot {
       })
       .catch(() => {
         /* keep generic "off-market" on failure — never worse than before this layer */
+      })
+      .finally(() => {
+        if (alive) setResolvedSig(offMarketSig);
       });
     return () => {
       alive = false;
@@ -211,10 +225,15 @@ export function useWatchlistSnapshot(): WatchlistSnapshot {
     let relisted = 0;
     let offMarket = 0;
     let goingStale = 0;
+    let forSale = 0;
     let bestDeal: WatchlistRollup["bestDeal"] = null;
 
     for (const c of changes) {
-      const price = c.current?.ListPrice ?? c.item.list_price;
+      // The band is what you could still buy: a sold home's old ask is not part of it.
+      const relist = c.disposition?.kind === "relisted" ? c.disposition : null;
+      const live = !c.offMarket || relist !== null;
+      if (live) forSale += 1;
+      const price = !live ? null : relist ? (relist.newPrice ?? null) : (c.current?.ListPrice ?? c.item.list_price);
       if (price != null && price > 0) {
         minPrice = minPrice == null ? price : Math.min(minPrice, price);
         maxPrice = maxPrice == null ? price : Math.max(maxPrice, price);
@@ -250,6 +269,7 @@ export function useWatchlistSnapshot(): WatchlistSnapshot {
 
     return {
       count: changes.length,
+      forSale,
       minPrice,
       maxPrice,
       avgCapRate: capN ? capSum / capN : null,
@@ -264,5 +284,7 @@ export function useWatchlistSnapshot(): WatchlistSnapshot {
     };
   }, [changes]);
 
-  return { changes, rollup, loading: loading || !loaded };
+  const settled =
+    loaded && hydrated && !loading && (offMarketItems.length === 0 || resolvedSig === offMarketSig);
+  return { changes, rollup, loading: loading || !loaded, settled };
 }
