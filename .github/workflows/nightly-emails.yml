@@ -11,13 +11,24 @@ name: Nightly Emails
 #   sync, not on a guessed offset. This fires the moment the data is actually fresh,
 #   whatever time that turns out to be, and never waits on a step that is not its concern.
 #
-#   BACKSTOP — an independent 06:47 UTC cron (02:47 Toronto). If the sync's own schedule is
-#   dropped by GitHub (it was, on 2026-08-28) or the sync fails, subscribers still get
-#   their nightly email instead of silently missing a day. Safe to double-fire: every
+#   BACKSTOP — an independent 06:47 UTC cron (01:47 Toronto in winter, 02:47 in summer). If
+#   the sync's own schedule is dropped by GitHub (it was, on 2026-08-28) or the sync fails,
+#   subscribers still get their nightly email instead of silently missing a day. Every
 #   sender is watermark-based (watchlist.list_price, market_bubbles.notify_since,
 #   listing_alerts.last_notified_at, address_watches.last_listing_key) and advances the
-#   watermark only after a successful send, so a second run the same night finds nothing
-#   new and mails nobody twice.
+#   watermark only after a successful send, so a second run never re-sends the SAME events.
+#
+#   THE BACKSTOP IS GATED (job `gate`, 2026-12-10). GitHub started this cron 12-17 hours
+#   late on 2026-12-07..10 (15:12, 14:02, 16:42, 18:31 Toronto). Watermarks stop a repeat of
+#   the same events, but a run that late finds the price changes that arrived DURING THE
+#   DAY, so it mailed a second "tonight" digest in the afternoon or evening: 14 digests +
+#   2 onboarding emails on 2026-12-10, after the primary run had already sent 123. A
+#   scheduled run now sends only when BOTH hold:
+#     1. the primary (workflow_run) send job has NOT succeeded in the last 20 hours, and
+#     2. it is before 09:00 in Toronto.
+#   A missed night past 09:00 is left to the next primary run: the watermarks carry every
+#   unsent event forward, so a day's events arrive a day late rather than at 6 pm.
+#   workflow_dispatch is never gated (an operator chose to send).
 #
 # Minutes are deliberately off the top of the hour — GitHub defers `schedule` under load
 # and :00 is the most contended minute. See the WHY block in daily-sync.yml.
@@ -31,6 +42,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the gate reads this workflow's own past runs
 
 # One send at a time. The workflow_run trigger and the backstop cron can collide on a very
 # late sync; queue the second rather than run two senders against the same watermarks.
@@ -41,14 +53,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Decides whether a SCHEDULED (backstop) run may send. See the header: a late backstop
+  # mailed a second digest in the evening. Non-schedule events always pass.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      send: ${{ steps.decide.outputs.send }}
+    steps:
+      - name: Decide
+        id: decide
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          if [ "$EVENT" != "schedule" ]; then
+            say "Event '$EVENT' is not the backstop cron: send."
+            echo "send=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          # 1. Did the primary send job already succeed in the last 20 hours?
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          primary_ok=false
+          for id in $(gh api "repos/$REPO/actions/workflows/nightly-emails.yml/runs?event=workflow_run&created=>=$since&per_page=20" \
+                        --jq '.workflow_runs[].id'); do
+            [ "$id" = "$RUN_ID" ] && continue
+            ok=$(gh api "repos/$REPO/actions/runs/$id/jobs" \
+                   --jq '[.jobs[] | select(.name == "send" and .conclusion == "success")] | length')
+            if [ "${ok:-0}" -gt 0 ]; then primary_ok=true; say "Primary run $id sent successfully since $since."; break; fi
+          done
+
+          # 2. Is it still night in Toronto? (10# forces base 10: "08" and "09" are not octal.)
+          hour=$((10#$(TZ=America/Toronto date +%H)))
+          say "Toronto time now: $(TZ=America/Toronto date '+%Y-%m-%d %H:%M %Z')."
+
+          if [ "$primary_ok" = "true" ]; then
+            say "Backstop SKIPPED: the primary run already sent tonight's emails."
+            echo "send=false" >> "$GITHUB_OUTPUT"
+          elif [ "$hour" -ge 9 ]; then
+            say "Backstop SKIPPED: GitHub started it after 09:00 Toronto. The next primary run sends the carried-over events."
+            echo "send=false" >> "$GITHUB_OUTPUT"
+          else
+            say "Backstop SENDS: no primary send in the last 20 hours, and it is before 09:00 Toronto."
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          fi
+
   send:
+    needs: gate
     # `workflow_run` fires on EVERY completion, including failure and cancellation — only
     # ride a sync that actually succeeded. The schedule/dispatch triggers carry no
-    # workflow_run payload, so the first arm lets them through unconditionally; that is
-    # what makes the backstop work when the sync fails outright.
+    # workflow_run payload, so the first arm lets them through; the gate job above then
+    # decides whether a scheduled backstop may send (it still does when the sync failed
+    # outright and it is before 09:00 Toronto).
     if: >-
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success'
+      needs.gate.outputs.send == 'true' && (
+        github.event_name != 'workflow_run' ||
+        github.event.workflow_run.conclusion == 'success'
+      )
     runs-on: ubuntu-latest
     env:
       SUMMARY_FILE: nightly-emails.log
