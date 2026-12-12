@@ -69,8 +69,12 @@ export interface LedgerSale {
   beds?: number | null;
   bedsBelow?: number | null;
   baths?: number | null;
-  /** living_area_range: the MIDPOINT of TRREB's sqft band (2750 = "2500-3000"). */
-  sqftMid?: number | null;
+  /** covered_spaces: garage spaces as the listing states them (0, 1, 1.5, 2...). The
+   *  size band is not carried: it is a 500 sq ft range, not a measurement. */
+  garage?: number | null;
+  /** raw GarageType ("None", "Attached", "Underground"...). Only "None" lets a 0 read as
+   *  "no garage": about 1 in 6 freehold rows with 0 spaces still name a garage type. */
+  garageType?: string | null;
   /** "2-Storey", "Bungalow", ... */
   style?: string | null;
   /** Listing brokerage — mandatory with listing details (TRREB §6.3(c)). */
@@ -195,7 +199,7 @@ const fetchLedger = unstable_cache(
         .from("raw_vow_sold")
         .select(
           "listing_key, unparsed_address, city, city_region, close_price, purchase_contract_date, property_sub_type, " +
-            "bedrooms_above_grade, bedrooms_below_grade, bathrooms_total_integer, living_area_range, architectural_style"
+            "bedrooms_above_grade, bedrooms_below_grade, bathrooms_total_integer, covered_spaces, architectural_style"
         )
         .ilike("unparsed_address", `%${safeToken}%`)
         .eq("transaction_type", SALE_TRANSACTION_TYPE)
@@ -235,7 +239,8 @@ const fetchLedger = unstable_cache(
           beds: num(r.bedrooms_above_grade),
           bedsBelow: num(r.bedrooms_below_grade),
           baths: num(r.bathrooms_total_integer),
-          sqftMid: num(r.living_area_range),
+          garage: num(r.covered_spaces),
+          garageType: null,
           style: str(r.architectural_style),
           brokerage: null,
           photo: null,
@@ -262,8 +267,9 @@ const fetchLedger = unstable_cache(
               "internet_display:raw_payload->>InternetEntireListingDisplayYN, " +
               "internet_address_display:raw_payload->>InternetAddressDisplayYN, " +
               // Same detoast as the two flags above (one raw_payload read per row), so
-              // the brokerage costs nothing extra.
-              "office:raw_payload->>ListOfficeName"
+              // the brokerage and the garage type cost nothing extra.
+              "office:raw_payload->>ListOfficeName, " +
+              "garage_type:raw_payload->>GarageType"
           )
           .in(
             "listing_key",
@@ -279,9 +285,10 @@ const fetchLedger = unstable_cache(
         flags = res.data as unknown as Array<Record<string, unknown>>;
       }
       const office = new Map(flags.map((f) => [String(f.listing_key ?? ""), str(f.office)]));
+      const garageType = new Map(flags.map((f) => [String(f.listing_key ?? ""), str(f.garage_type)]));
       const sales = keepDisplayable(candidates, flags)
         .slice(0, MAX_SALES)
-        .map((c) => ({ ...c, brokerage: office.get(c.listingKey) ?? null }));
+        .map((c) => ({ ...c, brokerage: office.get(c.listingKey) ?? null, garageType: garageType.get(c.listingKey) ?? null }));
 
       // First photo, for the rows the card shows only (photos is a TOASTed jsonb array:
       // read it by primary key for at most CARD_PHOTOS rows, never in the scan).
@@ -305,9 +312,9 @@ const fetchLedger = unstable_cache(
       return null;
     }
   },
-  // v2: rows carry beds/baths/size/style/brokerage/photo. A new key so 6h-old cached
-  // entries without them are not served to the new card.
-  ["street-ledger", "v2"],
+  // v3: rows carry the garage in place of the size band. A new key so 6h-old cached
+  // entries without it are not served to the new card.
+  ["street-ledger", "v3"],
   { revalidate: CACHE_SECONDS }
 );
 

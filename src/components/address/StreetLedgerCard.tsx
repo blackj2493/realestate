@@ -35,17 +35,37 @@ function fmtDate(dateISO: string): string {
  *  HouseSigma nor Realtor.ca surface inline. Different homes, so it's labelled as a
  *  street trajectory, never a same-home appreciation figure. */
 
+/** More baths than this over the bedroom count is a data entry error ("3 bd · 10 ba"). */
+const MAX_EXTRA_BATHS = 4;
+
+/** "2-car garage" (freehold) or "1 garage spot" (condo). A 0 reads as "no garage" only
+ *  when the listing's GarageType also says "None"; otherwise the fact is left out. */
+export function garageLabel(s: LedgerSale): string | null {
+  const n = s.garage;
+  if (n == null || !Number.isFinite(n) || n < 0) return null;
+  const condo = /condo/i.test(s.subType ?? "");
+  if (n === 0) {
+    if ((s.garageType ?? "").trim().toLowerCase() !== "none") return null;
+    return condo ? "no garage spot" : "no garage";
+  }
+  return condo ? `${n} garage ${n === 1 ? "spot" : "spots"}` : `${n}-car garage`;
+}
+
 /**
- * One short line about the home: "Detached · 4+1 bd · 3 ba · ~2,750 sq ft". The size is the
- * midpoint of TRREB's band, so it says "~". Missing facts are left out. Exported for tests.
+ * One short line about the home: "Detached · 4+1 bd · 3 ba · 2-car garage". Every fact is
+ * stated in the listing (no size band). Missing or impossible facts are left out.
+ * Exported for tests.
  */
 export function ledgerDetail(s: LedgerSale): string {
   const parts: string[] = [];
   const type = shortSubType(s.subType);
   if (type) parts.push(type);
-  if (s.beds != null && s.beds > 0) parts.push(`${s.beds}${s.bedsBelow ? `+${s.bedsBelow}` : ""} bd`);
-  if (s.baths != null && s.baths > 0) parts.push(`${s.baths} ba`);
-  if (s.sqftMid != null && s.sqftMid > 0) parts.push(`~${(Math.round(s.sqftMid / 50) * 50).toLocaleString("en-CA")} sf`);
+  const beds = s.beds != null && s.beds > 0 ? s.beds : null;
+  if (beds != null) parts.push(`${beds}${s.bedsBelow ? `+${s.bedsBelow}` : ""} bd`);
+  const bathCap = beds != null ? beds + (s.bedsBelow ?? 0) + MAX_EXTRA_BATHS : Infinity;
+  if (s.baths != null && s.baths > 0 && s.baths <= bathCap) parts.push(`${s.baths} ba`);
+  const garage = garageLabel(s);
+  if (garage) parts.push(garage);
   // A no-break space inside each fact, so "2 ba" never splits across lines.
   return parts.map((p) => p.replace(/ /g, "\u00a0")).join(" · ");
 }
@@ -119,7 +139,7 @@ export default function StreetLedgerCard({
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-foreground group-hover:underline">{s.address}</p>
+                  <p className="break-words text-sm font-semibold text-foreground group-hover:underline">{s.address}</p>
                   {ledgerDetail(s) && <p className="text-[11px] leading-snug text-muted-foreground">{ledgerDetail(s)}</p>}
                   {/* TRREB §6.3(c): the listing brokerage with the listing details. */}
                   <p className="break-words text-[10px] leading-snug text-muted-foreground">
