@@ -150,8 +150,8 @@ describe("StreetLedgerCard — the anonymous gate", () => {
 describe("StreetLedgerCard home details (owner request 2026-12-11)", () => {
   it("shows a photo, one detail line and the brokerage on each row", async () => {
     const { ledgerDetail } = await import("./StreetLedgerCard");
-    const s = sale({ beds: 4, bedsBelow: 1, baths: 3, sqftMid: 2750, style: "2-Storey", brokerage: "X Realty Inc.", photo: "https://img.example/1.jpg" });
-    expect(ledgerDetail(s).replace(/\u00a0/g, " ")).toBe("Detached · 4+1 bd · 3 ba · ~2,750 sf");
+    const s = sale({ beds: 4, bedsBelow: 1, baths: 3, garage: 2, garageType: "Attached", style: "2-Storey", brokerage: "X Realty Inc.", photo: "https://img.example/1.jpg" });
+    expect(ledgerDetail(s).replace(/\u00a0/g, " ")).toBe("Detached · 4+1 bd · 3 ba · 2-car garage");
     const html = renderToStaticMarkup(
       React.createElement(StreetLedgerCard, { isConsumer: true, gated: gated([s]), publicLedger: null })
     );
@@ -168,6 +168,29 @@ describe("StreetLedgerCard home details (owner request 2026-12-11)", () => {
     );
     expect(html).not.toContain("<img");
     expect(html).toContain("Brokerage unavailable");
+  });
+
+  it("shows the garage, never a size, and drops an impossible bath count", async () => {
+    const { ledgerDetail, garageLabel } = await import("./StreetLedgerCard");
+    const d = (o: Partial<LedgerSale>) => ledgerDetail(sale(o)).replace(/\u00a0/g, " ");
+    expect(d({ beds: 3, baths: 10, garage: 1, garageType: "Attached" })).toBe("Detached · 3 bd · 1-car garage");
+    expect(d({ beds: 3, baths: 7 })).toBe("Detached · 3 bd · 7 ba");
+    expect(garageLabel(sale({ garage: 0, garageType: "None" }))).toBe("no garage");
+    // 0 spaces but a named garage type: the listing contradicts itself, so say nothing.
+    expect(garageLabel(sale({ garage: 0, garageType: "Detached" }))).toBeNull();
+    expect(garageLabel(sale({ garage: 1.5 }))).toBe("1.5-car garage");
+    expect(garageLabel(sale({ subType: "Condo Apartment", garage: 1 }))).toBe("1 garage spot");
+    expect(garageLabel(sale({ subType: "Condo Apartment", garage: 2 }))).toBe("2 garage spots");
+    expect(garageLabel(sale({ subType: "Condo Apartment", garage: 0, garageType: "None" }))).toBe("no garage spot");
+    expect(garageLabel(sale({}))).toBeNull();
+  });
+
+  it("lets a long address wrap", async () => {
+    const html = renderToStaticMarkup(
+      React.createElement(StreetLedgerCard, { isConsumer: true, gated: gated([sale({ address: "436 Appalachian Circle" })]), publicLedger: null })
+    );
+    expect(html).toContain("436 Appalachian Circle");
+    expect(html).not.toMatch(/class="truncate[^"]*">436/);
   });
 
   it("puts no photo or brokerage in the anonymous render", () => {
