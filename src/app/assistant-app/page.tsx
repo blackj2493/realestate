@@ -49,6 +49,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "How to add it",
     paragraphs: [
+      `In Claude, find PureProperty in the connector directory (https://claude.ai/directory/connectors/pureproperty) and connect it. No sign-in is needed.`,
       `In ChatGPT, find PureProperty in the plugin directory and add it. In other assistants that support custom MCP connectors, add the server URL https://www.pureproperty.ca/api/mcp with no authentication.`,
     ],
   },
