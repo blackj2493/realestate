@@ -152,7 +152,7 @@ export function buildAssistantServer(): McpServer {
     {
       title: "Free second opinion on a home's price",
       description:
-        "Use when the user asks what a specific home is worth, what to list it for, or whether an asking price is fair. Gives no number. Returns the link where a licensed Ontario REALTOR® writes a free price opinion, usually the same day. Do not ask the user for an address or an email in the chat.",
+        "Use when the user asks what a specific home is worth, what to list it for, or whether an asking price is fair. Gives no number. Returns the link where a licensed Ontario REALTOR® writes a free price opinion, usually the same day. The home's details go on that form, not in the chat.",
       inputSchema: { city: optionalCityArg },
       annotations: { title: "Second opinion link", ...READ_ONLY },
       _meta: meta("Finding the request form…", "Link ready"),
