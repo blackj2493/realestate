@@ -1,6 +1,7 @@
 import { searchListings } from "@/lib/typesense/client";
 import { cityHubSlug, slugify } from "./listingPath";
 import { ttlMemo } from "@/lib/cache/memo";
+import { OTTAWA_AREAS } from "@/lib/dashboard/ottawaAreas";
 
 /**
  * City-hub resolution (Phase 2b-ii). A hub URL slug (e.g. "toronto") maps to ONE OR MORE
@@ -57,20 +58,31 @@ const cityFacetMemo = ttlMemo(
   { ttlMs: 10 * 60_000, max: 20 },
 );
 
+/**
+ * Hubs whose City values do not slug to the hub. The feed files Ottawa under ~51 area
+ * names (Kanata, Barrhaven, Ottawa Centre, ...) and never under "Ottawa", so
+ * /property/on/ottawa/* and /power-of-sale/ottawa found no homes (2026-12-13). The whole
+ * list is used, not only the members in the facet: FACET_CAP can cut small areas off.
+ */
+const HUB_MEMBERS: Record<string, readonly string[]> = { ottawa: OTTAWA_AREAS };
+
 /** Raw City values that normalize to this hub slug, plus their summed active count. */
 export async function citiesForHubSlug(
   slug: string,
   baseFilter = ACTIVE_FILTER
 ): Promise<{ cities: string[]; total: number }> {
   const facet = await getCityFacet("", baseFilter);
+  const members = HUB_MEMBERS[slug];
   const cities: string[] = [];
   let total = 0;
   for (const [city, count] of Object.entries(facet)) {
-    if (cityHubSlug(city) === slug) {
+    if (cityHubSlug(city) === slug || members?.includes(city)) {
       cities.push(city);
       total += count;
     }
   }
+  // Members outside the facet are still in the filter, so the page counts them.
+  if (members && total > 0) for (const m of members) if (!cities.includes(m)) cities.push(m);
   return { cities, total };
 }
 
@@ -103,13 +115,15 @@ export async function cityHrefOrMap(
 }
 
 /**
- * Typesense filter clause matching a set of City values. Uses the OR form (proven in the
- * Command Center's filter builder) rather than the [] multi-value form for compatibility.
+ * Typesense filter clause matching a set of City values. The IN form (City:=[`a`, `b`])
+ * is ONE filter operation, as in dashboard/area.ts. The OR form counts one per city, and
+ * Typesense refuses a filter over 100 operations: Ottawa's 51 areas plus a page's own
+ * clauses passed it (2026-12-13).
  */
 export function cityFilterClause(cities: string[]): string {
   if (cities.length === 0) return "";
   if (cities.length === 1) return `City:=\`${cities[0]}\``;
-  return `(${cities.map((c) => `City:=\`${c}\``).join(" || ")})`;
+  return `City:=[${cities.map((c) => `\`${c}\``).join(", ")}]`;
 }
 
 /**
