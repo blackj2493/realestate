@@ -27,6 +27,7 @@ import { getTaxData } from "@/lib/data/propertyTax";
 import { getSchoolData } from "@/lib/data/schoolPrices";
 import { getSoldData } from "@/lib/data/soldPrices";
 import { getBestTimeData } from "@/lib/data/bestTimeToSell";
+import { affordabilityPath, getAffordData } from "@/lib/data/affordability";
 import { reportPath } from "@/lib/data/reportPaths";
 import { EDITIONS } from "@/lib/data/reportEditions";
 
@@ -63,7 +64,9 @@ export function nightlyPaths(): string[] {
   const openHouses = [openHousesPath(), ...STUDY_CITIES.map((c) => openHousesPath(c.slug))];
   const ltt = [landTransferTaxPath(), ...lttCities().map((c) => landTransferTaxPath(c.slug))];
   const tax = ["/data/property-tax", ...getTaxData().cities.map((c) => `/data/property-tax/${c.slug}`)];
-  return [...new Set([...hubs, ...data, ...reports, ...outlook, ...homeValue, ...pos, ...notSelling, ...dom, ...basement, ...priceChange, ...condo, ...openHouses, ...ltt, ...tax, "/data/good-time-to-buy", ...[...OUTLOOK_CITIES, ...getCityMarkets().cities].map((c) => `/data/good-time-to-buy/${c.slug}`), ...[...OUTLOOK_CITIES, ...getCityMarkets().cities].map((c) => `/data/rent-vs-buy/${c.slug}`), "/data/school-catchment-prices", ...getSchoolData().cities.map((c) => `/data/school-catchment-prices/${c.slug}`), "/data/sold-prices", ...getSoldData().cities.map((c) => `/data/sold-prices/${c.slug}`), "/data/best-time-to-sell", ...getBestTimeData().cities.map((c) => `/data/best-time-to-sell/${c.slug}`)])];
+  // "How much house can I afford in {city}": 31 of its city pages were never crawled by Google (2026-12-13).
+  const afford = [affordabilityPath(), ...getAffordData().cities.map((c) => affordabilityPath(c.slug))];
+  return [...new Set([...hubs, ...data, ...reports, ...outlook, ...homeValue, ...pos, ...notSelling, ...dom, ...basement, ...priceChange, ...condo, ...openHouses, ...ltt, ...tax, ...afford, "/data/good-time-to-buy", ...[...OUTLOOK_CITIES, ...getCityMarkets().cities].map((c) => `/data/good-time-to-buy/${c.slug}`), ...[...OUTLOOK_CITIES, ...getCityMarkets().cities].map((c) => `/data/rent-vs-buy/${c.slug}`), "/data/school-catchment-prices", ...getSchoolData().cities.map((c) => `/data/school-catchment-prices/${c.slug}`), "/data/sold-prices", ...getSoldData().cities.map((c) => `/data/sold-prices/${c.slug}`), "/data/best-time-to-sell", ...getBestTimeData().cities.map((c) => `/data/best-time-to-sell/${c.slug}`)])];
 }
 
 /** The listing page path: the stored canonical, else the legacy key path (same fallback as the sitemap). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOME_VALUE_CITIES, homeValueCityBySlug, homeValueFaqs, homeValuePath } from "./content";
+import { HOME_VALUE_CITIES, homeValueCityBySlug, homeValueFaqs, homeValuePath, ontarioCityPrices } from "./content";
 import type { CityFacts } from "@/lib/data/cityFacts";
 
 const facts = {
@@ -38,5 +38,49 @@ describe("home value content", () => {
   it("still answers without facts (the Ontario page)", () => {
     const faqs = homeValueFaqs("Ontario", null);
     expect(faqs.every((f) => f.a.length > 20)).toBe(true);
+  });
+});
+
+describe("ontarioCityPrices (the /home-value answer)", () => {
+  const f = (month: string, price: number, days: number | null = 20): CityFacts => ({
+    city: "x",
+    facts: [
+      { id: "price", text: "t", measure: { name: `Median sale price, all home types, ${month}`, value: price, unitText: "CAD" } },
+      ...(days == null ? [] : [{ id: "days_to_sell" as const, text: "t", measure: { name: "Days", value: days, unitText: "days" } }]),
+    ],
+    faqs: [],
+    updatedLabel: "December 12, 2026",
+    updatedIso: "2026-12-12",
+    summary: null,
+  });
+
+  it("states the range of city medians in one month, most expensive first", () => {
+    const r = ontarioCityPrices([
+      { city: "Toronto", slug: "toronto", facts: f("November 2026", 1_000_000) },
+      { city: "Oshawa", slug: "oshawa", facts: f("November 2026", 700_000, null) },
+      { city: "Oakville", slug: "oakville", facts: f("November 2026", 1_400_000) },
+      { city: "Late", slug: "late", facts: f("October 2026", 2_000_000) },
+      { city: "None", slug: "none", facts: null },
+    ])!;
+    expect(r.rows.map((x) => x.city)).toEqual(["Oakville", "Toronto", "Oshawa"]);
+    expect(r.rows[2].daysToSell).toBeNull();
+    expect(r.month).toBe("November 2026");
+    expect(r.answer).toBe(
+      "There is no single price for an Ontario home. In November 2026, the median sale price of all home types in Ontario's largest markets ranged from $700,000 in Oshawa to $1,400,000 in Oakville (3 cities). A home's own value depends on the homes most like it that sold nearby.",
+    );
+    expect(r.updatedIso).toBe("2026-12-12");
+  });
+
+  it("gives no answer with fewer than 3 cities in the same month", () => {
+    expect(ontarioCityPrices([
+      { city: "A", slug: "a", facts: f("November 2026", 1) },
+      { city: "B", slug: "b", facts: f("November 2026", 2) },
+      { city: "C", slug: "c", facts: f("October 2026", 3) },
+    ])).toBeNull();
+  });
+
+  it("puts the range in the Ontario FAQ answer when there is no city price", () => {
+    const a = homeValueFaqs("Ontario", null, "In November 2026, the range.")[0].a;
+    expect(a).toContain("In November 2026, the range.");
   });
 });
