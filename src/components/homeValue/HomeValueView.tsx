@@ -17,13 +17,14 @@ import CityMarketFacts from "@/components/seo/CityMarketFacts";
 import HubFaq from "@/components/seo/HubFaq";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import type { CityFacts } from "@/lib/data/cityFacts";
-import { ENGINE_BACKTEST, HOME_VALUE_CITIES, homeValueFaqs, homeValuePath } from "@/lib/homeValue/content";
+import { ENGINE_BACKTEST, HOME_VALUE_CITIES, homeValueFaqs, homeValuePath, type OntarioPrices } from "@/lib/homeValue/content";
 
 export default function HomeValueView({
   city,
   slug,
   facts,
   weekly = false,
+  ontarioPrices = null,
   canonical,
 }: {
   city: string | null;
@@ -31,10 +32,12 @@ export default function HomeValueView({
   facts: CityFacts | null;
   /** The facts come from the weekly extra-city build, not the nightly board. */
   weekly?: boolean;
+  /** The Ontario page only: each board city's median sale price, and the answer sentence. */
+  ontarioPrices?: OntarioPrices | null;
   canonical: string;
 }) {
   const place = city ?? "Ontario";
-  const faqs = homeValueFaqs(place, facts);
+  const faqs = homeValueFaqs(place, facts, ontarioPrices?.range ?? null);
   const others = HOME_VALUE_CITIES.filter((c) => c.slug !== slug);
   // Three market figures for the stat cards (the full sentences are in CityMarketFacts below).
   const m = (id: string) => facts?.facts.find((f) => f.id === id)?.measure ?? null;
@@ -74,6 +77,7 @@ export default function HomeValueView({
               Free price opinion · {place}
             </p>
             <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl">How much is my house worth in {place}?</h1>
+            {ontarioPrices && <p className="mt-3 text-base leading-relaxed text-foreground">{ontarioPrices.answer}</p>}
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               Get a free written price opinion for your home, based on real sales {city ? `in ${city}` : "near you"} and checked by a person.
               No automated guess, and no calls unless you ask.
@@ -98,6 +102,38 @@ export default function HomeValueView({
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               {place} market, MLS® data updated <time dateTime={facts.updatedIso}>{facts.updatedLabel}</time>. A city figure is not the price of your home.
+            </p>
+          </section>
+        )}
+
+        {ontarioPrices && (
+          <section className="mt-4 rounded-2xl border border-border bg-card/60 p-5" aria-labelledby="ontario-prices">
+            <h2 id="ontario-prices" className="text-lg font-semibold">Median sale price by city, {ontarioPrices.month}</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                    <th scope="col" className="py-2 pr-4 font-medium">City</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-medium">Median sale price</th>
+                    <th scope="col" className="py-2 text-right font-medium">Days to sell</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ontarioPrices.rows.map((r) => (
+                    <tr key={r.slug} className="border-b border-border/60 last:border-0">
+                      <th scope="row" className="py-2 pr-4 text-left font-normal">
+                        <Link href={homeValuePath(r.slug)} className="underline underline-offset-2 hover:text-foreground">{r.city}</Link>
+                      </th>
+                      <td className="py-2 pr-4 text-right tabular-nums">${Math.round(r.price).toLocaleString("en-CA")}</td>
+                      <td className="py-2 text-right tabular-nums">{r.daysToSell != null ? `${r.daysToSell} days` : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              All home types, MLS® sales in {ontarioPrices.month}; days to sell is the median for homes sold in the last 12 months. Data updated{" "}
+              <time dateTime={ontarioPrices.updatedIso}>{ontarioPrices.updatedLabel}</time>. A city median is not the price of your home.
             </p>
           </section>
         )}
