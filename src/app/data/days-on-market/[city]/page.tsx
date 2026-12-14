@@ -25,6 +25,9 @@ import { Clock, Timer } from "lucide-react";
 import HubFaq from "@/components/seo/HubFaq";
 import { CiteBox, HeaderCard, RequestCards, StatCard } from "@/components/dataPage/parts";
 import MonthColumns from "@/components/dataPage/MonthColumns";
+import ChartEmbed from "@/components/data/ChartEmbed";
+import { bestMonthModel, daysToSellModel } from "@/lib/embed/chartModels";
+import { chartSnippet } from "@/lib/embed/snippet";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import { ogImageUrl } from "@/lib/og/ogImageUrl";
@@ -125,6 +128,9 @@ export default async function DaysOnMarketCityPage({ params }: { params: Promise
   const bucketMax = buckets ? Math.max(...buckets.map((b) => b.count), 1) : 1;
   const bucketTotal = buckets ? buckets.reduce((a, b) => a + b.count, 0) : 0;
   const rankMax = st?.rank ? Math.max(...st.rank.cities.map((c) => c.days)) * 1.15 : 1;
+  // Same models as /embed/chart/{days-to-sell,best-month}/{slug}.png: a control shows only when its chart does.
+  const rankChart = daysToSellModel(city, slug, data);
+  const monthChart = bestMonthModel(city, slug, data);
   const citation = data ? `PureProperty, "${data.title}", updated ${data.updatedLabel}, ${canonical.replace(/^https?:\/\/(www\.)?/, "")}` : "";
 
   const breadcrumb = {
@@ -312,6 +318,7 @@ export default async function DaysOnMarketCityPage({ params }: { params: Promise
                     );
                   })}
                 </ul>
+                {rankChart && <ChartEmbed snippet={chartSnippet("days-to-sell", city, slug, rankChart.period)} />}
               </section>
             )}
 
@@ -344,6 +351,7 @@ export default async function DaysOnMarketCityPage({ params }: { params: Promise
                 <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
                   All home types, each calendar month counted over the last 2 years. The busiest months have the most buyers. This chart counts sales, not prices: the price of one home depends on the home and on the market at the time, not on the month alone.
                 </p>
+                {monthChart && <ChartEmbed snippet={chartSnippet("best-month", city, slug, monthChart.period)} />}
               </section>
             )}
 

@@ -18,6 +18,7 @@ import { getSoldData, soldPricesPath } from "@/lib/data/soldPrices";
 import { getBestTimeData, bestTimeToSellPath } from "@/lib/data/bestTimeToSell";
 import { reportPath } from "@/lib/data/reportPaths";
 import { EDITIONS, latestEdition } from "@/lib/data/reportEditions";
+import { EMBED_LANDING_PATH } from "@/lib/embed/charts";
 
 /**
  * /data/sitemap.xml — the data desk's own sitemap, split out of the root one.
@@ -60,6 +61,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/data/for-journalists`, changeFrequency: "monthly", priority: 0.6 },
     // How every data page is built; the cite box on each page links here.
     { url: `${SITE_URL}/data/methodology`, changeFrequency: "monthly", priority: 0.6 },
+    // Embeddable city charts (2026-12-14): the page the partner outreach emails link to.
+    // Board-backed charts that redraw nightly, so "now" is a true lastmod.
+    { url: `${SITE_URL}${EMBED_LANDING_PATH}`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
     ...LIVE_TRACKERS.map((t) => ({
       url: `${SITE_URL}/data/${t.slug}`,
       lastModified: now,
