@@ -257,6 +257,19 @@ jobs:
           SUPABASE_FETCH_TIMEOUT_MS: '180000'
         run: npx tsx scripts/admin/refresh-community-facts.ts --apply
 
+      # Address peer facts (migration 186): what homes like each /address page sold for, per
+      # community x type x beds, community x type and FSA x type, in one grouped pass over
+      # raw_vow_sold (~2s). Additive — continue-on-error; a miss leaves last night's facts,
+      # and every figure carries its own window date.
+      - name: Refresh Address Peer Facts
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_FETCH_TIMEOUT_MS: '180000'
+        run: npx tsx scripts/admin/refresh-address-peer-facts.ts --apply
+
       # Power-of-sale flags + stats (migration 164): re-flag the last 45 days of sales from
       # PublicRemarks (~15-20s), then rebuild pos_market_stats from flat columns (~7s).
       # Additive — continue-on-error; a miss leaves last night's stats, dated.
