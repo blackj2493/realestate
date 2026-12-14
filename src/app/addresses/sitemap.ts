@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSoldSitemapShard } from "@/lib/sold/soldByKey";
-import { buildAddressPath } from "@/lib/listings/listingPath";
+import { buildAddressPath, extractListingKey } from "@/lib/listings/listingPath";
 import { ADDRESS_SITEMAP_SHARDS, SHARD_URLS, addressSitemapWindowStart } from "@/lib/sold/addressSitemapShards";
 
 /**
@@ -89,6 +89,10 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
     // what made this sitemap the address tree's only crawl path (see buildAddressPath).
     const path = buildAddressPath(e);
     if (!path) continue;
+    // Emit only a URL the page can resolve back to THIS record. The page reads the key
+    // off the slug tail (extractListingKey) and 404s / noindexes when that fails, so a
+    // key it cannot parse would be a declared URL that can never index.
+    if (extractListingKey(path.slice(path.lastIndexOf("/") + 1)) !== e.id) continue;
     out.push({ url: `${SITE_URL}${path}`, changeFrequency: "monthly", priority: 0.5 });
   }
   return out;
