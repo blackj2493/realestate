@@ -56,3 +56,33 @@ export const LISTING_SITEMAP_CAPACITY = LISTING_SHARD_URLS * LISTING_SITEMAP_SHA
  * "leased", "sold conditional", "sold conditional escape" — is excluded.
  */
 export const LISTING_ACTIVE_STATUSES = ["new", "price change", "extension"] as const;
+
+/**
+ * Margin added to the live count before robots.txt decides how many shards to name.
+ *
+ * robots.txt is re-rendered hourly, the shards on request. Listings that arrive in
+ * between land at the END of the keyset only by chance, but a count sitting right on a
+ * 20,000 boundary would otherwise leave the next shard unnamed for up to an hour while it
+ * already holds URLs. Naming one shard early costs one empty file; naming it late costs
+ * those listings their discovery.
+ */
+export const LISTING_SHARD_DECLARE_MARGIN = 1_000;
+
+/**
+ * How many listing shards robots.txt should NAME, given the live eligible count.
+ *
+ * WHY NOT ALWAYS LISTING_SITEMAP_SHARDS. The route keeps rendering all eight — capacity is
+ * sized for the seasonal peak (104,889 in Sept 2026) and must not shrink in winter. But an
+ * empty <urlset> that robots.txt names is a file Google fetches and reports as "Missing
+ * XML tag" (2026-12-13: shards 5-7 empty at 86,287 listings). So robots.txt names only
+ * the shards the data reaches, and the route still serves the rest as valid empty files:
+ * a named shard is never a 404, and a shard that fills up gets named within the hour.
+ *
+ * A null count (the query failed) names every shard — the pre-2026-12-14 behaviour. An
+ * unnamed shard that holds listings is the silent failure; an extra empty one is not.
+ */
+export function listingShardsToDeclare(eligible: number | null): number {
+  if (eligible === null || !Number.isFinite(eligible) || eligible < 0) return LISTING_SITEMAP_SHARDS;
+  const needed = Math.ceil((eligible + LISTING_SHARD_DECLARE_MARGIN) / LISTING_SHARD_URLS);
+  return Math.min(LISTING_SITEMAP_SHARDS, Math.max(1, needed));
+}

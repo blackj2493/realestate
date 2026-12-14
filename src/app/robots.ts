@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SLOWED_CRAWLERS } from "@/lib/seo/trainingCrawlers";
 import { ADDRESS_SITEMAP_SHARDS } from "@/lib/sold/addressSitemapShards";
-import { LISTING_SITEMAP_SHARDS } from "@/lib/listings/listingSitemapShards";
+import { listingShardsToDeclare } from "@/lib/listings/listingSitemapShards";
+import { countListingSitemapRows } from "@/lib/listings/listingSitemapCount";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
 
@@ -17,7 +18,14 @@ const DISALLOW = ["/api/", "/dashboard", "/login", "/register", "/apply", "/shar
 export { SLOWED_CRAWLERS };
 export const CRAWL_DELAY_SECONDS = 2;
 
-export default function robots(): MetadataRoute.Robots {
+/**
+ * Hourly, because the number of listing shards named below follows the live listing count
+ * (see listingShardsToDeclare). A failed count names every shard.
+ */
+export const revalidate = 3600;
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const listingShards = listingShardsToDeclare(await countListingSitemapRows());
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
@@ -33,11 +41,14 @@ export default function robots(): MetadataRoute.Robots {
     // declaring it here gets it crawled, but only a submitted sitemap gets a coverage row.
     // Listings are sharded too, and for the harder reason: /sitemap.xml had reached
     // 47,646 of the 50,000 cap, where Google rejects the WHOLE file and every hub in it
-    // goes undiscovered with a green build. Same one-module-two-importers rule as above.
+    // goes undiscovered with a green build. Same one-module-two-importers rule as above,
+    // with one difference: only the shards the live count reaches are NAMED. The route
+    // still renders all of them, so a named shard is never a 404 — but an empty one that
+    // robots.txt names shows in Search Console as "Missing XML tag" (2026-12-13).
     sitemap: [
       `${SITE_URL}/sitemap.xml`,
       `${SITE_URL}/data/sitemap.xml`,
-      ...Array.from({ length: LISTING_SITEMAP_SHARDS }, (_, i) => `${SITE_URL}/listings/sitemap/${i}.xml`),
+      ...Array.from({ length: listingShards }, (_, i) => `${SITE_URL}/listings/sitemap/${i}.xml`),
       ...Array.from({ length: ADDRESS_SITEMAP_SHARDS }, (_, i) => `${SITE_URL}/addresses/sitemap/${i}.xml`),
     ],
     host: SITE_URL,
