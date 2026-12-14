@@ -10,7 +10,7 @@ import {
 
 describe("addressSitemapWindowStart", () => {
   it("returns a bare date, not a timestamp", () => {
-    expect(addressSitemapWindowStart(new Date("2026-09-02T18:30:00Z"))).toBe("2025-09-02");
+    expect(addressSitemapWindowStart(new Date("2026-09-02T18:30:00Z"))).toBe("2026-03-02");
   });
 
   it("walks back exactly ADDRESS_SITEMAP_WINDOW_MONTHS", () => {
@@ -25,10 +25,15 @@ describe("shard geometry", () => {
     expect(SHARD_URLS).toBeLessThanOrEqual(50_000);
   });
 
-  it("covers the measured 12-month population (122,866 sales on 2026-09-02)", () => {
+  it("declares a 6-month window (narrowed from 12 after GSC showed ~13% indexed)", () => {
+    expect(ADDRESS_SITEMAP_WINDOW_MONTHS).toBe(6);
+  });
+
+  it("covers the busiest measured 6-month window (76,352 sales, Apr-Sep 2026)", () => {
     // Undersizing silently truncates the tail: the last shard fills and the rest of the
-    // window is simply never declared, with nothing to signal it.
-    expect(ADDRESS_SITEMAP_SHARDS * SHARD_URLS).toBeGreaterThan(122_866);
+    // window is simply never declared, with nothing to signal it. The window rolls with
+    // the season, so size against the peak, not today's 69,864 (2026-12-14).
+    expect(ADDRESS_SITEMAP_SHARDS * SHARD_URLS).toBeGreaterThan(76_352);
   });
 });
 

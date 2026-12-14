@@ -48,6 +48,17 @@ describe("/addresses/sitemap/{n}.xml", () => {
   });
 
   it.each([
+    ["a key with no board letter", "12801884"],
+    ["a key too short for the page's parser", "E123"],
+    ["a lowercase key (the page looks up the UPPERCASE key)", "e12801884"],
+  ])("drops %s — the page could only 404 or noindex that URL", async (_label, id) => {
+    vi.mocked(getSoldSitemapShard).mockResolvedValue([entry({ id }), entry()]);
+
+    const rows = await sitemap({ id: 0 });
+    expect(rows.map((r) => r.url)).toEqual(["https://www.pureproperty.ca/address/on/oshawa/2545-simcoe-street-ph20-E12801884"]);
+  });
+
+  it.each([
     ["a plain number", 3],
     ["a numeric string", "3"],
     ["the raw URL segment", "3.xml"],

@@ -125,7 +125,7 @@ function archiveLocation(address: string, postalCol: string | null): [number, nu
  *  /address page still gets its schools / walkability / nearby-homes context. */
 async function getSoldArchivePublicByKey(key: string): Promise<SoldPublic | null> {
   try {
-    const { data } = await getServiceRoleClient()
+    const { data, error } = await getServiceRoleClient()
       .from("raw_vow_sold")
       .select(
         "listing_key, unparsed_address, city, city_region, postal_code, photos, mls_status:raw_payload->>MlsStatus, txn_type:raw_payload->>TransactionType, " +
@@ -137,6 +137,9 @@ async function getSoldArchivePublicByKey(key: string): Promise<SoldPublic | null
       )
       .eq("listing_key", key)
       .maybeSingle();
+    // A failed read is not "no such record". Say which one it was in the logs: both end
+    // in null here, but only one of them means the page should not exist.
+    if (error) console.error(`[soldByKey] archive public-by-key read failed for "${key}": ${error.message}`);
     const row = data as Record<string, unknown> | null;
     if (!row?.listing_key) return null;
     // Either switch removes this page — it exists to publish an address.
@@ -299,8 +302,15 @@ async function searchSoldPublicByKey(key: string): Promise<SoldPublic | null> {
       dealKind: deriveDealKind(d.DealType),
     };
   } catch (err) {
-    console.error(`[soldByKey] public fetch failed for "${key}":`, err);
-    return null;
+    // A Typesense ERROR is not a cache miss, but it used to end the same way as a key
+    // that does not exist: null → notFound(). That made a live, sitemapped sale render as
+    // a 404 (or, when only generateMetadata's call failed, as a 200 with noindex) every
+    // time the cluster was slow — exactly when crawlers load it hardest (2026-11-24).
+    // Search Console reported both kinds against the address sitemap (2026-12-13).
+    // raw_vow_sold is the record of truth for this page and the very table the sitemap
+    // reads, so ask it before giving up.
+    console.error(`[soldByKey] public fetch failed for "${key}", trying the archive:`, err);
+    return await getSoldArchivePublicByKey(key);
   }
 }
 
