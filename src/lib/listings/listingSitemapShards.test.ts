@@ -4,6 +4,8 @@ import {
   LISTING_SHARD_URLS,
   LISTING_SITEMAP_CAPACITY,
   LISTING_SITEMAP_SHARDS,
+  LISTING_SHARD_DECLARE_MARGIN,
+  listingShardsToDeclare,
 } from "./listingSitemapShards";
 
 /** Measured against production 2026-09-24:
@@ -35,5 +37,27 @@ describe("listing sitemap shard geometry", () => {
 
   it("derives capacity from the two constants rather than restating it", () => {
     expect(LISTING_SITEMAP_CAPACITY).toBe(LISTING_SHARD_URLS * LISTING_SITEMAP_SHARDS);
+  });
+});
+
+describe("listingShardsToDeclare", () => {
+  it("names every shard when the count is unknown", () => {
+    expect(listingShardsToDeclare(null)).toBe(LISTING_SITEMAP_SHARDS);
+    expect(listingShardsToDeclare(Number.NaN)).toBe(LISTING_SITEMAP_SHARDS);
+    expect(listingShardsToDeclare(-1)).toBe(LISTING_SITEMAP_SHARDS);
+  });
+
+  it("names the shards the data reaches (86,287 on 2026-12-13 -> 0-4)", () => {
+    expect(listingShardsToDeclare(86_287)).toBe(5);
+  });
+
+  it("names the next shard early when the count is within the margin of a boundary", () => {
+    expect(listingShardsToDeclare(LISTING_SHARD_URLS * 4 - LISTING_SHARD_DECLARE_MARGIN + 1)).toBe(5);
+    expect(listingShardsToDeclare(LISTING_SHARD_URLS * 4 - LISTING_SHARD_DECLARE_MARGIN - 1)).toBe(4);
+  });
+
+  it("always names at least one shard and never more than the route renders", () => {
+    expect(listingShardsToDeclare(0)).toBe(1);
+    expect(listingShardsToDeclare(10_000_000)).toBe(LISTING_SITEMAP_SHARDS);
   });
 });

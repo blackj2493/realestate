@@ -1,11 +1,20 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+const countMock = vi.fn<() => Promise<number | null>>();
+vi.mock("@/lib/listings/listingSitemapCount", () => ({ countListingSitemapRows: () => countMock() }));
+
 import robots, { SLOWED_CRAWLERS } from "./robots";
 import { ADDRESS_SITEMAP_SHARDS } from "@/lib/sold/addressSitemapShards";
 import { LISTING_SITEMAP_SHARDS } from "@/lib/listings/listingSitemapShards";
 
 describe("robots.txt", () => {
-  it("names EVERY address sitemap shard", () => {
-    const { sitemap } = robots();
+  beforeEach(() => {
+    countMock.mockReset();
+    countMock.mockResolvedValue(null);
+  });
+
+  it("names EVERY address sitemap shard", async () => {
+    const { sitemap } = (await robots());
     const declared = (sitemap as string[]).filter((u) => u.includes("/addresses/sitemap/"));
     // A shard the route renders but robots.txt omits is a file Google never fetches.
     expect(declared).toHaveLength(ADDRESS_SITEMAP_SHARDS);
@@ -14,8 +23,8 @@ describe("robots.txt", () => {
     }
   });
 
-  it("names EVERY listing sitemap shard", () => {
-    const { sitemap } = robots();
+  it("names EVERY listing sitemap shard when the live count is unavailable", async () => {
+    const { sitemap } = (await robots());
     const declared = (sitemap as string[]).filter((u) => u.includes("/listings/sitemap/"));
     // Same invariant as the address shards, and the same one module feeds both sides.
     // A shard robots.txt omits is a file Google never fetches; one it names that the
@@ -26,19 +35,19 @@ describe("robots.txt", () => {
     }
   });
 
-  it("declares the /data desk sitemap, which Search Console reports on separately", () => {
-    const { sitemap } = robots();
+  it("declares the /data desk sitemap, which Search Console reports on separately", async () => {
+    const { sitemap } = (await robots());
     expect(sitemap as string[]).toContain("https://www.pureproperty.ca/data/sitemap.xml");
   });
 
-  it("no longer points at the single unsharded file that no longer exists", () => {
-    const { sitemap } = robots();
+  it("no longer points at the single unsharded file that no longer exists", async () => {
+    const { sitemap } = (await robots());
     expect(sitemap as string[]).not.toContain("https://www.pureproperty.ca/addresses/sitemap.xml");
     expect(sitemap as string[]).toContain("https://www.pureproperty.ca/sitemap.xml");
   });
 
-  it("slows the bulk AI-training crawlers but keeps the same disallow list", () => {
-    const rules = robots().rules as { userAgent: string | string[]; disallow?: string[]; crawlDelay?: number }[];
+  it("slows the bulk AI-training crawlers but keeps the same disallow list", async () => {
+    const rules = (await robots()).rules as { userAgent: string | string[]; disallow?: string[]; crawlDelay?: number }[];
     const star = rules.find((r) => r.userAgent === "*")!;
     const slowed = rules.find((r) => Array.isArray(r.userAgent) && r.userAgent.includes("ClaudeBot"))!;
     expect(slowed.crawlDelay).toBeGreaterThan(0);
@@ -51,5 +60,19 @@ describe("robots.txt", () => {
     for (const ua of ["Claude-SearchBot", "Claude-User", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Googlebot"]) {
       expect(SLOWED_CRAWLERS).not.toContain(ua);
     }
+  });
+
+  it("names only the listing shards the live count reaches", async () => {
+    // 2026-12-13: 86,287 eligible listings filled shards 0-4; 5-7 were empty files that
+    // robots.txt named and Search Console reported as "Missing XML tag".
+    countMock.mockResolvedValue(86_287);
+    const declared = ((await robots()).sitemap as string[]).filter((u) => u.includes("/listings/sitemap/"));
+    expect(declared).toEqual([0, 1, 2, 3, 4].map((i) => `https://www.pureproperty.ca/listings/sitemap/${i}.xml`));
+  });
+
+  it("names every listing shard when the count says they are all needed", async () => {
+    countMock.mockResolvedValue(LISTING_SITEMAP_SHARDS * 20_000);
+    const declared = ((await robots()).sitemap as string[]).filter((u) => u.includes("/listings/sitemap/"));
+    expect(declared).toHaveLength(LISTING_SITEMAP_SHARDS);
   });
 });
