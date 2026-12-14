@@ -51,6 +51,8 @@ import { getConsumer } from "@/lib/auth/requireConsumer";
 import { assignSchools } from "@/lib/schools/nearestSchools";
 import { assignAmenities, NO_AMENITY_KM } from "@/lib/amenities/nearestAmenities";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
+import PeerFactsSection from "@/components/address/PeerFactsSection";
+import { loadPeerFacts } from "@/lib/address/peerFacts";
 import { sanitizeOriginalListPrice } from "@/lib/listing/originalListPrice";
 import { metaDescription } from "@/lib/seo/metaDescription";
 
@@ -319,9 +321,14 @@ export default async function AddressPage({
   // tree internal depth, so a crawler that reaches one address page reaches its
   // neighbours instead of dead-ending. Public fields only — see SoldAddressLinks.
   // NOT streamed: this is the crawl path, and it belongs in the first HTML flush.
-  const nearbySold = pub.location
-    ? await getRecentSoldPublicNearPoint(pub.location[0], pub.location[1], NEARBY_SOLD_KM, pub.id, NEARBY_SOLD_MAX)
-    : [];
+  // Peer facts are read in parallel with the nearby links: one memoized row read on a small
+  // precomputed table, so the first flush waits on whichever is slower, not on both.
+  const [nearbySold, peer] = await Promise.all([
+    pub.location
+      ? getRecentSoldPublicNearPoint(pub.location[0], pub.location[1], NEARBY_SOLD_KM, pub.id, NEARBY_SOLD_MAX)
+      : Promise.resolve([]),
+    loadPeerFacts(pub, isConsumer),
+  ]);
 
   // PUBLIC structured data — postal address only, NO sale information.
   const jsonLd = {
@@ -408,6 +415,18 @@ export default async function AddressPage({
              No price and no photo URL is fetched or rendered on this path. */
           <AnonLocked hasPhoto={pub.hasPhoto} dealKind={pub.dealKind} />
         )}
+
+        {/* Homes like this one — sold-market aggregates for the peer group (consumer) or the
+            community by home type (anonymous; no row marked as this home's). In the first
+            flush: this is the page's main unique content for crawlers. */}
+        <PeerFactsSection
+          group={peer.group}
+          community={peer.community}
+          communityName={pub.cityRegion || ""}
+          citySlug={studyCitySlugForFeedCity(pub.city)}
+          canonical={canonical}
+          isConsumer={isConsumer}
+        />
 
         {/* Area insights — local market snapshot + nearby homes for sale/rent, so a visitor
             who hit an off-market home has somewhere to continue. Streamed (its Typesense +
