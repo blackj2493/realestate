@@ -26,6 +26,9 @@ import { daysOnMarketPath } from "@/lib/seo/cityTopics";
 import CityTopicLinks from "@/components/seo/CityTopicLinks";
 import MonthlyMarketCharts from "@/components/data/MonthlyMarketCharts";
 import BankForecasts from "@/components/data/BankForecasts";
+import ChartEmbed from "@/components/data/ChartEmbed";
+import { medianPriceModel } from "@/lib/embed/chartModels";
+import { chartSnippet } from "@/lib/embed/snippet";
 import ListingComplianceNotice from "@/components/legal/ListingComplianceNotice";
 import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { metaDescription } from "@/lib/seo/metaDescription";
@@ -99,6 +102,8 @@ export default async function HousingMarketCityPage({ params }: { params: Promis
   const hub = `/property/on/${slug}`;
   const others = allCities().filter((c) => c.slug !== slug);
   const st = outlook?.stats;
+  // Same model as /embed/chart/median-price/{slug}.png, so the control shows only when the chart does.
+  const priceChart = medianPriceModel(city, slug, outlook);
   const citation = outlook ? `PureProperty, "${outlook.title}", updated ${outlook.updatedLabel}, ${canonical.replace(/^https?:\/\/(www\.)?/, "")}` : "";
 
   const breadcrumb = {
@@ -219,6 +224,7 @@ export default async function HousingMarketCityPage({ params }: { params: Promis
             <BankForecasts year={outlook.year} city={city} />
 
             <MonthlyMarketCharts city={city} points={outlook.series} />
+            {priceChart && <ChartEmbed snippet={chartSnippet("median-price", city, slug, priceChart.period)} label="Embed the price chart" />}
 
             {outlook.table.length > 0 && (
               <section className="mt-8 rounded-2xl border border-border bg-card/40 p-5 sm:p-6" aria-labelledby="monthly">

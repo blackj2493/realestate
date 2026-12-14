@@ -189,8 +189,9 @@ export default function ForJournalistsPage() {
             in both the frame and the caption link.
           </p>
           <p className={P}>
-            <strong>If your CMS strips iframes</strong> — many do — email us and we&apos;ll send a dated PNG
-            of the same chart. All we ask is the same credit line under it, linking to the tracker.
+            <strong>If your CMS strips iframes</strong> — many do — use a{" "}
+            <Link href="/data/embed" className="underline hover:text-foreground">city chart image</Link> instead:
+            a plain PNG that updates itself, with the same credit line under it.
           </p>
         </section>
 
