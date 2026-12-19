@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-12-18",
-  "dataAsOf": "2026-12-18T04:21:39.826+00:00",
+  "generatedForDateUtc": "2026-12-19",
+  "dataAsOf": "2026-12-19T04:10:23.332+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -9,26 +9,26 @@
       "region": "Oakville",
       "headline": "33% of active Oakville listings have cut their asking price",
       "figure": "33%",
-      "sampleN": 845,
+      "sampleN": 832,
       "sourceUrl": "https://www.pureproperty.ca/data/price-cuts",
       "whySurprising": "Highest price-cut share of the 15 markets tracked today.",
-      "context": "typical reduction 9.0%"
+      "context": "typical reduction 9.1%"
     },
     {
       "kind": "days_on_market",
       "region": "Oakville",
-      "headline": "The typical active Oakville listing has now sat 87 days",
-      "figure": "87 days",
-      "sampleN": 845,
+      "headline": "The typical active Oakville listing has now sat 88 days",
+      "figure": "88 days",
+      "sampleN": 832,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
     {
       "kind": "inventory",
       "region": "Burlington",
-      "headline": "Burlington is sitting at 3.0 months of supply",
-      "figure": "3.0 months of supply",
-      "sampleN": 594,
+      "headline": "Burlington is sitting at 2.9 months of supply",
+      "figure": "2.9 months of supply",
+      "sampleN": 585,
       "sourceUrl": "https://www.pureproperty.ca/data/market-temperature",
       "whySurprising": "Least inventory of the 15 markets tracked today — ≈4–6 months is balanced, and below that tilts hard toward sellers."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 3107,
+      "sampleN": 3055,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
