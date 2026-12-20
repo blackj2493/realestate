@@ -1,5 +1,5 @@
 {
-  "generatedForDateUtc": "2026-12-19",
+  "generatedForDateUtc": "2026-12-20",
   "dataAsOf": "2026-12-19T04:10:23.332+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
