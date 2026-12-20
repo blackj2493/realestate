@@ -1,0 +1,336 @@
+{
+ "edition": "2026-12",
+ "label": "December 2026",
+ "title": "Ontario Housing Market Report: December 2026",
+ "publishedAt": "2026-12-20T11:18:41.743Z",
+ "dataAsOf": "2026-12-19T04:10:23.332Z",
+ "span": "September to November 2026",
+ "lastMonth": "November 2026",
+ "summary": "From December 2025 to November 2026, Ontario homes sold for 6.6% less than similar homes in the same areas a year earlier. In the last 12 months, 76% of homes sold in the 15 cities in this report sold for less than their first asking price.",
+ "findings": [
+  {
+   "id": "same_home",
+   "audience": "Owners",
+   "title": "Homes sell for less than a year ago",
+   "text": "From December 2025 to November 2026, Ontario homes sold for 6.6% less than similar homes in the same areas a year earlier. Condo apartments: −8.9%; detached houses: −5.5%. The drop is getting smaller: −8.2% in Q1 2026, −6.2% in Q3 2026."
+  },
+  {
+   "id": "room",
+   "audience": "Buyers",
+   "title": "Buyers have room to negotiate",
+   "text": "In the last 12 months, 76% of homes sold in the 15 cities in this report sold for less than their first asking price. Of the homes for sale there now, 28% have cut their price."
+  },
+  {
+   "id": "sales",
+   "audience": "Sellers",
+   "title": "More homes are selling",
+   "text": "Home sales in the 15 cities in this report were 11% higher from September to November 2026 than in the same months a year earlier. The change ranged from +24% in Burlington to −7% in Oakville."
+  },
+  {
+   "id": "city_prices",
+   "audience": "Sellers",
+   "title": "The median price fell in 14 of 15 cities",
+   "text": "From September to November 2026, the median sale price was lower than a year earlier in 14 of 15 cities. The largest drop was in Markham (−9.4%, to $1,027,000); Oakville rose 2.9%. Medians move with the mix of homes sold."
+  },
+  {
+   "id": "power_of_sale",
+   "audience": "Owners",
+   "title": "More sales are power of sale",
+   "text": "From September to November 2026, 0.48% of Ontario home sales were power of sale, up from 0.32% a year earlier. That is still a small share of the market."
+  }
+ ],
+ "sameHome": {
+  "window": "December 2025 to November 2026",
+  "earlierWindow": "December 2024 to November 2025",
+  "pct": -6.6,
+  "lo": -6.9,
+  "hi": -6.4,
+  "significant": true,
+  "shareDownPct": 86,
+  "detachedPct": -5.5,
+  "condoAptPct": -8.9,
+  "quarters": [
+   {
+    "label": "Q3 2025",
+    "pct": -6.2
+   },
+   {
+    "label": "Q4 2025",
+    "pct": -7.7
+   },
+   {
+    "label": "Q1 2026",
+    "pct": -8.2
+   },
+   {
+    "label": "Q2 2026",
+    "pct": -6.7
+   },
+   {
+    "label": "Q3 2026",
+    "pct": -6.2
+   }
+  ]
+ },
+ "combined": {
+  "cities": 15,
+  "sales3m": 16734,
+  "salesBefore": 15046,
+  "salesYoYPct": 11.2,
+  "underAskPct": 76.2,
+  "cutPct": 28.4,
+  "forSale": 23634
+ },
+ "pos": {
+  "from": "September",
+  "to": "November 2026",
+  "sharePct": 0.48,
+  "prevSharePct": 0.32,
+  "pos": 164,
+  "sales": 34274
+ },
+ "cities": [
+  {
+   "city": "Toronto",
+   "slug": "toronto",
+   "medianPrice": 824214,
+   "priceYoYPct": -2.3,
+   "sales3m": 5966,
+   "salesYoYPct": 14,
+   "saleToAskPct": 98.4,
+   "medianDom": 21,
+   "cutPct": 27,
+   "underAskPct": 73,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Ottawa",
+   "slug": "ottawa",
+   "medianPrice": 631472,
+   "priceYoYPct": -1.4,
+   "sales3m": 2587,
+   "salesYoYPct": 13.4,
+   "saleToAskPct": 97.3,
+   "medianDom": 24,
+   "cutPct": 28,
+   "underAskPct": 79,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Mississauga",
+   "slug": "mississauga",
+   "medianPrice": 851291,
+   "priceYoYPct": -3.6,
+   "sales3m": 1388,
+   "salesYoYPct": 17.1,
+   "saleToAskPct": 97.1,
+   "medianDom": 24,
+   "cutPct": 30,
+   "underAskPct": 81,
+   "marketType": "buyer's market"
+  },
+  {
+   "city": "Brampton",
+   "slug": "brampton",
+   "medianPrice": 806783,
+   "priceYoYPct": -6.3,
+   "sales3m": 1171,
+   "salesYoYPct": 11.6,
+   "saleToAskPct": 97.5,
+   "medianDom": 22,
+   "cutPct": 31,
+   "underAskPct": 78,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Hamilton",
+   "slug": "hamilton",
+   "medianPrice": 655240,
+   "priceYoYPct": -6.9,
+   "sales3m": 1122,
+   "salesYoYPct": 8.8,
+   "saleToAskPct": 96.7,
+   "medianDom": 28,
+   "cutPct": 27,
+   "underAskPct": 85,
+   "marketType": "buyer's market"
+  },
+  {
+   "city": "Markham",
+   "slug": "markham",
+   "medianPrice": 1027138,
+   "priceYoYPct": -9.4,
+   "sales3m": 710,
+   "salesYoYPct": 13.2,
+   "saleToAskPct": 98.8,
+   "medianDom": 21,
+   "cutPct": 26,
+   "underAskPct": 66,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Vaughan",
+   "slug": "vaughan",
+   "medianPrice": 1100423,
+   "priceYoYPct": -1,
+   "sales3m": 672,
+   "salesYoYPct": 6.3,
+   "saleToAskPct": 97.4,
+   "medianDom": 23,
+   "cutPct": 27,
+   "underAskPct": 78,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Burlington",
+   "slug": "burlington",
+   "medianPrice": 873121,
+   "priceYoYPct": -6.7,
+   "sales3m": 557,
+   "salesYoYPct": 23.8,
+   "saleToAskPct": 97.2,
+   "medianDom": 22,
+   "cutPct": 30,
+   "underAskPct": 82,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Oakville",
+   "slug": "oakville",
+   "medianPrice": 1213258,
+   "priceYoYPct": 2.9,
+   "sales3m": 519,
+   "salesYoYPct": -6.5,
+   "saleToAskPct": 96,
+   "medianDom": 24,
+   "cutPct": 33,
+   "underAskPct": 85,
+   "marketType": "buyer's market"
+  },
+  {
+   "city": "Richmond Hill",
+   "slug": "richmond-hill",
+   "medianPrice": 1123223,
+   "priceYoYPct": -1.5,
+   "sales3m": 484,
+   "salesYoYPct": 9,
+   "saleToAskPct": 98.2,
+   "medianDom": 24,
+   "cutPct": 31,
+   "underAskPct": 68,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Oshawa",
+   "slug": "oshawa",
+   "medianPrice": 642310,
+   "priceYoYPct": -8.5,
+   "sales3m": 413,
+   "salesYoYPct": -2.4,
+   "saleToAskPct": 98.3,
+   "medianDom": 19,
+   "cutPct": 32,
+   "underAskPct": 71,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Milton",
+   "slug": "milton",
+   "medianPrice": 876688,
+   "priceYoYPct": -6.8,
+   "sales3m": 351,
+   "salesYoYPct": 2.6,
+   "saleToAskPct": 97.3,
+   "medianDom": 21,
+   "cutPct": 31,
+   "underAskPct": 78,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Whitby",
+   "slug": "whitby",
+   "medianPrice": 819339,
+   "priceYoYPct": -5.7,
+   "sales3m": 310,
+   "salesYoYPct": 0.6,
+   "saleToAskPct": 98.3,
+   "medianDom": 16,
+   "cutPct": 29,
+   "underAskPct": 70,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Pickering",
+   "slug": "pickering",
+   "medianPrice": 802266,
+   "priceYoYPct": -7.3,
+   "sales3m": 270,
+   "salesYoYPct": 3.4,
+   "saleToAskPct": 98.5,
+   "medianDom": 19,
+   "cutPct": 31,
+   "underAskPct": 68,
+   "marketType": "balanced market"
+  },
+  {
+   "city": "Ajax",
+   "slug": "ajax",
+   "medianPrice": 778699,
+   "priceYoYPct": -8.3,
+   "sales3m": 214,
+   "salesYoYPct": -3.6,
+   "saleToAskPct": 98.4,
+   "medianDom": 17,
+   "cutPct": 27,
+   "underAskPct": 67,
+   "marketType": "balanced market"
+  }
+ ],
+ "forecasts": {
+  "year": 2027,
+  "forecasts": [
+   {
+    "source": "Desjardins",
+    "report": "Canadian Housing Outlook",
+    "url": "https://www.desjardins.com/en/savings-investment/economic-studies/canada-housing-outlook-november-16-2026.html",
+    "published": "2026-11-16",
+    "year": 2027,
+    "pricePct": 2.3,
+    "salesPct": 4.6
+   },
+   {
+    "source": "CREA",
+    "report": "Resale housing market forecast",
+    "url": "https://www.globenewswire.com/news-release/2026/10/16/3382342/0/en/crea-revises-resale-housing-market-forecast.html",
+    "published": "2026-10-16",
+    "year": 2027,
+    "pricePct": 0.7,
+    "salesPct": 5.3
+   },
+   {
+    "source": "TD Economics",
+    "report": "Provincial Resale Market Outlook",
+    "url": "https://economics.td.com/ca-provincial-housing-outlook",
+    "published": "2026-09-29",
+    "year": 2027,
+    "pricePct": 0.6,
+    "salesPct": 7.4
+   },
+   {
+    "source": "RBC Economics",
+    "report": "Mid-year outlook for Canada's housing market",
+    "url": "https://www.rbc.com/en/economics/canadian-analysis/canadian-housing/special-housing-reports/mid-year-outlook-for-canadas-housing-market-between-correction-and-recovery/",
+    "published": "2026-09-01",
+    "year": 2027,
+    "pricePct": 0.7,
+    "priceMeasure": "the RPS home price index",
+    "salesPct": 8.2
+   }
+  ],
+  "priceLow": 0.6,
+  "priceHigh": 2.3,
+  "salesLow": 4.6,
+  "salesHigh": 8.2,
+  "publishedSpan": "September to November 2026"
+ }
+}
