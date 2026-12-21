@@ -45,11 +45,20 @@ async function resolveCoords(listingId: string): Promise<[number, number] | null
   return null;
 }
 
-export default async function TypicalRents({ listingId, salesFirst = true }: { listingId: string; salesFirst?: boolean }) {
+export default async function TypicalRents({
+  listingId,
+  salesFirst = true,
+  anonymous = false,
+}: {
+  listingId: string;
+  salesFirst?: boolean;
+  /** The cached anonymous listing route: render the public view without reading the session. */
+  anonymous?: boolean;
+}) {
   const coords = await resolveCoords(listingId);
   if (!coords) return null;
   // Adaptive radius (2 km → 5 km when thin) on all paths.
-  const { isConsumer } = await getConsumer();
+  const { isConsumer } = anonymous ? { isConsumer: false } : await getConsumer();
   const [rents, prices] = await Promise.all([
     getBestTypicalRents(coords[0], coords[1], isConsumer),
     getBestTypicalPrices(coords[0], coords[1], isConsumer),

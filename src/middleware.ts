@@ -3,6 +3,7 @@ import { updateSession } from '@/lib/supabase/middleware';
 import { extractListingKey } from '@/lib/listings/listingPath';
 import { decideHost, parseAllowedHosts } from '@/lib/security/allowedHosts';
 import { SHED_RETRY_AFTER_S, shouldShedCrawler } from '@/lib/seo/trainingCrawlers';
+import { anonCacheRewrite, isAnonCachePath } from '@/lib/cache/anonPageCache';
 
 // NOTE: this file MUST live at src/middleware.ts (NOT the project root). The app is
 // under src/, so Next.js only picks up middleware from src/ — a root middleware.ts is
@@ -52,6 +53,26 @@ export async function middleware(request: NextRequest) {
   // API routes get the host gate and nothing else — they read cookies directly and must
   // not go through updateSession or the listing-URL rewrites below.
   if (request.nextUrl.pathname.startsWith('/api')) return stamp(NextResponse.next());
+
+  // The cached anonymous copies (/anon/...) are reached ONLY through the rewrite below.
+  // A direct request gets a 404, so the copies never appear as duplicate URLs.
+  if (isAnonCachePath(request.nextUrl.pathname)) return stamp(new NextResponse(null, { status: 404 }));
+
+  // Anonymous page cache (src/lib/cache/anonPageCache.ts): a listing or keyed address page
+  // requested with no auth cookie and no query string is served from one shared ISR copy,
+  // not a fresh server render. Crawlers make most of these requests. No session exists to
+  // refresh, so updateSession is skipped too.
+  const anonTarget = anonCacheRewrite({
+    method: request.method,
+    pathname: request.nextUrl.pathname,
+    paramNames: [...request.nextUrl.searchParams.keys()],
+    cookieNames: request.cookies.getAll().map((c) => c.name),
+  });
+  if (anonTarget) {
+    const url = request.nextUrl.clone();
+    url.pathname = anonTarget;
+    return stamp(NextResponse.rewrite(url));
+  }
 
   // Phase 1c — descriptive listing URLs. /property/{prov}/{city}/{address}-{KEY}
   // rewrites INTERNALLY to the existing /properties/{KEY} route: the URL bar stays

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const countMock = vi.fn<() => Promise<number | null>>();
 vi.mock("@/lib/listings/listingSitemapCount", () => ({ countListingSitemapRows: () => countMock() }));
 
-import robots, { SLOWED_CRAWLERS } from "./robots";
+import robots, { SLOWED_CRAWLERS, BLOCKED_CRAWLERS } from "./robots";
 import { ADDRESS_SITEMAP_SHARDS } from "@/lib/sold/addressSitemapShards";
 import { LISTING_SITEMAP_SHARDS } from "@/lib/listings/listingSitemapShards";
 
@@ -74,5 +74,22 @@ describe("robots.txt", () => {
     countMock.mockResolvedValue(LISTING_SITEMAP_SHARDS * 20_000);
     const declared = ((await robots()).sitemap as string[]).filter((u) => u.includes("/listings/sitemap/"));
     expect(declared).toHaveLength(LISTING_SITEMAP_SHARDS);
+  });
+
+  it("blocks only crawlers with no Ontario value, and keeps every search and AI search agent", async () => {
+    const rules = (await robots()).rules as { userAgent: string | string[]; disallow?: string | string[] }[];
+    const blocked = rules.find((r) => Array.isArray(r.userAgent) && r.userAgent.includes("Baiduspider"))!;
+    expect(blocked.disallow).toBe("/");
+    for (const ua of ["Googlebot", "bingbot", "Bingbot", "Claude-SearchBot", "Claude-User", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "GPTBot"]) {
+      expect(BLOCKED_CRAWLERS).not.toContain(ua);
+    }
+  });
+
+  it("hides the cached anonymous copies from every crawler", async () => {
+    const rules = (await robots()).rules as { userAgent: string | string[]; disallow?: string | string[] }[];
+    for (const r of rules) {
+      const d = Array.isArray(r.disallow) ? r.disallow : [r.disallow];
+      expect(d.includes("/anon/") || d.includes("/")).toBe(true);
+    }
   });
 });
