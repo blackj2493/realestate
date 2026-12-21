@@ -6,7 +6,19 @@ import { countListingSitemapRows } from "@/lib/listings/listingSitemapCount";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
 
-const DISALLOW = ["/api/", "/dashboard", "/login", "/register", "/apply", "/share/"];
+// /anon/ holds the cached anonymous copies (src/lib/cache/anonPageCache.ts). They are reached
+// only through a middleware rewrite and 404 when requested directly; listed here as well so
+// no crawler ever spends a request on them.
+const DISALLOW = ["/api/", "/dashboard", "/login", "/register", "/apply", "/share/", "/anon/"];
+
+/**
+ * Crawlers BLOCKED from the whole site (2026-12-21, Vercel cost). Each sent thousands of
+ * full page renders a day (12 h on 2026-12-21: Baiduspider 4.3K, YandexBot 2.7K, SE Ranking
+ * 0.9K) and none serves Ontario home buyers: Baidu and Yandex are the China and Russia
+ * search engines, SE Ranking is an SEO tool. Google, Bing and every AI search agent keep
+ * full access. All three document that they obey robots.txt.
+ */
+export const BLOCKED_CRAWLERS = ["Baiduspider", "YandexBot", "Yandex", "SERankingBacklinksBot"];
 
 /**
  * Bulk AI-training crawlers, slowed — not blocked (src/lib/seo/trainingCrawlers.ts has the
@@ -30,6 +42,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
       { userAgent: SLOWED_CRAWLERS, allow: "/", disallow: DISALLOW, crawlDelay: CRAWL_DELAY_SECONDS },
+      { userAgent: BLOCKED_CRAWLERS, disallow: "/" },
     ],
     // The /address tree is sharded (generateSitemaps in app/addresses/sitemap.ts) —
     // the protocol caps one file at 50,000 URLs. Every shard has to be named here or
