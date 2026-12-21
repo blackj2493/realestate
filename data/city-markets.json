@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T12:28:13.783Z",
+ "generatedAt": "2026-12-21T12:28:46.771Z",
  "cities": [
   {
    "city": "London",
@@ -146,72 +146,72 @@
     {
      "month": "2026-11",
      "medianPrice": 515000,
-     "sales": 331,
+     "sales": 333,
      "soldToList": 96.5
     }
    ],
-   "sales90": 1013,
-   "soldToListPct": 96.5,
-   "pctOverAsking": 10.4,
-   "soldCount12m": 4188,
+   "sales90": 983,
+   "soldToListPct": 96.6,
+   "pctOverAsking": 10.7,
+   "soldCount12m": 4197,
    "soldMedianDom": 26,
    "soldP25Dom": 13,
    "soldP75Dom": 52,
-   "trueDom": 88,
-   "medianNaiveDom": 55,
+   "trueDom": 89,
+   "medianNaiveDom": 59,
    "domBuckets": {
-    "d0_14": 117,
-    "d15_30": 133,
-    "d31_60": 355,
-    "d61_90": 279,
-    "d90plus": 812
+    "d0_14": 113,
+    "d15_30": 110,
+    "d31_60": 318,
+    "d61_90": 278,
+    "d90plus": 801
    },
-   "underAskShare": 0.816,
+   "underAskShare": 0.817,
    "askGapMedian": -3.3,
-   "activeCount": 1696,
-   "cutCount": 543,
-   "medianCutPct": 8,
+   "activeCount": 1621,
+   "cutCount": 497,
+   "medianCutPct": 8.1,
    "medianCutAmt": 50000,
-   "monthsOfSupply": 4.6,
+   "monthsOfSupply": 4.4,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1573,
-     "medianPrice": 237500,
-     "grossYieldPct": 7.95,
-     "rentSample": 265,
-     "priceSample": 132
+     "typicalRent": 1576,
+     "medianPrice": 241000,
+     "grossYieldPct": 7.85,
+     "rentSample": 261,
+     "priceSample": 130
     },
     {
      "beds": 2,
-     "typicalRent": 2079,
-     "medianPrice": 463750,
-     "grossYieldPct": 5.38,
-     "rentSample": 507,
-     "priceSample": 924
+     "typicalRent": 2081,
+     "medianPrice": 462475,
+     "grossYieldPct": 5.4,
+     "rentSample": 505,
+     "priceSample": 922
     },
     {
      "beds": 3,
-     "typicalRent": 2546,
+     "typicalRent": 2535,
      "medianPrice": 535000,
-     "grossYieldPct": 5.71,
-     "rentSample": 782,
-     "priceSample": 2199
+     "grossYieldPct": 5.69,
+     "rentSample": 785,
+     "priceSample": 2209
     },
     {
      "beds": 4,
-     "typicalRent": 3025,
-     "medianPrice": 790004,
-     "grossYieldPct": 4.59,
-     "rentSample": 231,
-     "priceSample": 756
+     "typicalRent": 3027,
+     "medianPrice": 789950,
+     "grossYieldPct": 4.6,
+     "rentSample": 233,
+     "priceSample": 760
     },
     {
      "beds": 5,
      "typicalRent": 3827,
-     "medianPrice": 809000,
-     "grossYieldPct": 5.68,
+     "medianPrice": 810000,
+     "grossYieldPct": 5.67,
      "rentSample": 22,
      "priceSample": 115
     }
@@ -356,7 +356,7 @@
     {
      "month": "2026-10",
      "medianPrice": 660000,
-     "sales": 157,
+     "sales": 156,
      "soldToList": 100.3
     },
     {
@@ -366,54 +366,54 @@
      "soldToList": 99.1
     }
    ],
-   "sales90": 432,
-   "soldToListPct": 100.2,
-   "pctOverAsking": 37.4,
+   "sales90": 406,
+   "soldToListPct": 100,
+   "pctOverAsking": 35.3,
    "soldCount12m": 1702,
-   "soldMedianDom": 19,
+   "soldMedianDom": 20,
    "soldP25Dom": 11,
    "soldP75Dom": 38,
-   "trueDom": 73,
-   "medianNaiveDom": 51,
+   "trueDom": 80,
+   "medianNaiveDom": 54,
    "domBuckets": {
-    "d0_14": 50,
-    "d15_30": 49,
-    "d31_60": 132,
-    "d61_90": 86,
-    "d90plus": 209
+    "d0_14": 31,
+    "d15_30": 52,
+    "d31_60": 107,
+    "d61_90": 96,
+    "d90plus": 218
    },
-   "underAskShare": 0.569,
-   "askGapMedian": -1.2,
-   "activeCount": 526,
-   "cutCount": 148,
-   "medianCutPct": 7.8,
-   "medianCutAmt": 50000,
-   "monthsOfSupply": 3.4,
+   "underAskShare": 0.572,
+   "askGapMedian": -1.3,
+   "activeCount": 504,
+   "cutCount": 133,
+   "medianCutPct": 8.1,
+   "medianCutAmt": 50999,
+   "monthsOfSupply": 3.3,
    "temperature": "hot",
    "rentalRows": [
     {
      "beds": 1,
      "typicalRent": 1713,
-     "medianPrice": 322000,
-     "grossYieldPct": 6.38,
-     "rentSample": 528,
-     "priceSample": 99
+     "medianPrice": 321000,
+     "grossYieldPct": 6.4,
+     "rentSample": 530,
+     "priceSample": 100
     },
     {
      "beds": 2,
      "typicalRent": 2148,
-     "medianPrice": 464750,
+     "medianPrice": 464499,
      "grossYieldPct": 5.55,
-     "rentSample": 368,
-     "priceSample": 280
+     "rentSample": 369,
+     "priceSample": 283
     },
     {
      "beds": 3,
-     "typicalRent": 2759,
-     "medianPrice": 670050,
-     "grossYieldPct": 4.94,
-     "rentSample": 364,
-     "priceSample": 982
+     "typicalRent": 2755,
+     "medianPrice": 672000,
+     "grossYieldPct": 4.92,
+     "rentSample": 366,
+     "priceSample": 977
     },
     {
      "beds": 4,
@@ -421,15 +421,15 @@
      "medianPrice": 873000,
      "grossYieldPct": 4.46,
      "rentSample": 107,
-     "priceSample": 293
+     "priceSample": 295
     },
     {
      "beds": 5,
      "typicalRent": 3750,
-     "medianPrice": 1090000,
-     "grossYieldPct": 4.13,
+     "medianPrice": 1057500,
+     "grossYieldPct": 4.26,
      "rentSample": 3,
-     "priceSample": 29
+     "priceSample": 28
     }
    ]
   },
@@ -582,68 +582,68 @@
      "soldToList": 97.8
     }
    ],
-   "sales90": 407,
-   "soldToListPct": 97.3,
-   "pctOverAsking": 9.8,
-   "soldCount12m": 1719,
+   "sales90": 406,
+   "soldToListPct": 97.1,
+   "pctOverAsking": 9.1,
+   "soldCount12m": 1724,
    "soldMedianDom": 26,
    "soldP25Dom": 14,
    "soldP75Dom": 49,
-   "trueDom": 80,
-   "medianNaiveDom": 44,
+   "trueDom": 86,
+   "medianNaiveDom": 48,
    "domBuckets": {
-    "d0_14": 86,
-    "d15_30": 83,
-    "d31_60": 158,
-    "d61_90": 143,
+    "d0_14": 60,
+    "d15_30": 84,
+    "d31_60": 141,
+    "d61_90": 129,
     "d90plus": 366
    },
-   "underAskShare": 0.868,
+   "underAskShare": 0.87,
    "askGapMedian": -3.3,
-   "activeCount": 836,
-   "cutCount": 311,
-   "medianCutPct": 7.2,
+   "activeCount": 780,
+   "cutCount": 291,
+   "medianCutPct": 7.1,
    "medianCutAmt": 50000,
-   "monthsOfSupply": 5.5,
+   "monthsOfSupply": 5.1,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1938,
+     "typicalRent": 1945,
      "medianPrice": 375000,
-     "grossYieldPct": 6.2,
-     "rentSample": 293,
-     "priceSample": 71
+     "grossYieldPct": 6.22,
+     "rentSample": 299,
+     "priceSample": 72
     },
     {
      "beds": 2,
-     "typicalRent": 2273,
-     "medianPrice": 586000,
-     "grossYieldPct": 4.65,
-     "rentSample": 383,
-     "priceSample": 366
+     "typicalRent": 2274,
+     "medianPrice": 588500,
+     "grossYieldPct": 4.64,
+     "rentSample": 381,
+     "priceSample": 370
     },
     {
      "beds": 3,
-     "typicalRent": 2632,
-     "medianPrice": 628500,
-     "grossYieldPct": 5.03,
-     "rentSample": 534,
-     "priceSample": 900
+     "typicalRent": 2629,
+     "medianPrice": 626000,
+     "grossYieldPct": 5.04,
+     "rentSample": 532,
+     "priceSample": 898
     },
     {
      "beds": 4,
-     "typicalRent": 3017,
-     "medianPrice": 807500,
-     "grossYieldPct": 4.48,
-     "rentSample": 221,
-     "priceSample": 342
+     "typicalRent": 3065,
+     "medianPrice": 802500,
+     "grossYieldPct": 4.58,
+     "rentSample": 245,
+     "priceSample": 345
     },
     {
      "beds": 5,
      "typicalRent": 3375,
-     "medianPrice": 890000,
-     "grossYieldPct": 4.55,
+     "medianPrice": 860000,
+     "grossYieldPct": 4.71,
      "rentSample": 12,
      "priceSample": 25
     }
@@ -798,62 +798,62 @@
      "soldToList": 97.5
     }
    ],
-   "sales90": 335,
-   "soldToListPct": 97.2,
-   "pctOverAsking": 9.3,
-   "soldCount12m": 1403,
+   "sales90": 330,
+   "soldToListPct": 97.3,
+   "pctOverAsking": 9.7,
+   "soldCount12m": 1411,
    "soldMedianDom": 25,
    "soldP25Dom": 13,
    "soldP75Dom": 50,
-   "trueDom": 76,
-   "medianNaiveDom": 45,
+   "trueDom": 79,
+   "medianNaiveDom": 48,
    "domBuckets": {
     "d0_14": 40,
-    "d15_30": 47,
-    "d31_60": 96,
-    "d61_90": 92,
+    "d15_30": 37,
+    "d31_60": 90,
+    "d61_90": 81,
     "d90plus": 187
    },
-   "underAskShare": 0.808,
+   "underAskShare": 0.806,
    "askGapMedian": -3.1,
-   "activeCount": 462,
-   "cutCount": 158,
-   "medianCutPct": 7.1,
+   "activeCount": 435,
+   "cutCount": 141,
+   "medianCutPct": 6.7,
    "medianCutAmt": 50000,
-   "monthsOfSupply": 3.6,
+   "monthsOfSupply": 3.4,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 2042,
-     "medianPrice": 434000,
-     "grossYieldPct": 5.65,
-     "rentSample": 165,
-     "priceSample": 74
+     "typicalRent": 2041,
+     "medianPrice": 430000,
+     "grossYieldPct": 5.7,
+     "rentSample": 161,
+     "priceSample": 73
     },
     {
      "beds": 2,
-     "typicalRent": 2428,
-     "medianPrice": 580000,
-     "grossYieldPct": 5.02,
-     "rentSample": 240,
-     "priceSample": 281
+     "typicalRent": 2418,
+     "medianPrice": 584000,
+     "grossYieldPct": 4.97,
+     "rentSample": 242,
+     "priceSample": 287
     },
     {
      "beds": 3,
-     "typicalRent": 2978,
+     "typicalRent": 2974,
      "medianPrice": 735000,
      "grossYieldPct": 4.86,
      "rentSample": 203,
-     "priceSample": 795
+     "priceSample": 796
     },
     {
      "beds": 4,
      "typicalRent": 3438,
-     "medianPrice": 993750,
-     "grossYieldPct": 4.15,
+     "medianPrice": 991250,
+     "grossYieldPct": 4.16,
      "rentSample": 24,
-     "priceSample": 206
+     "priceSample": 208
     },
     {
      "beds": 5,
@@ -861,7 +861,7 @@
      "medianPrice": 990000,
      "grossYieldPct": 4.85,
      "rentSample": 3,
-     "priceSample": 31
+     "priceSample": 30
     }
    ]
   },
@@ -1014,62 +1014,62 @@
      "soldToList": 96.2
     }
    ],
-   "sales90": 319,
+   "sales90": 308,
    "soldToListPct": 96.4,
-   "pctOverAsking": 7.8,
-   "soldCount12m": 1467,
+   "pctOverAsking": 7.5,
+   "soldCount12m": 1464,
    "soldMedianDom": 23,
    "soldP25Dom": 13,
-   "soldP75Dom": 48,
-   "trueDom": 82,
-   "medianNaiveDom": 54,
+   "soldP75Dom": 47,
+   "trueDom": 83,
+   "medianNaiveDom": 55,
    "domBuckets": {
-    "d0_14": 41,
-    "d15_30": 61,
-    "d31_60": 98,
-    "d61_90": 87,
-    "d90plus": 230
+    "d0_14": 35,
+    "d15_30": 48,
+    "d31_60": 102,
+    "d61_90": 83,
+    "d90plus": 231
    },
-   "underAskShare": 0.848,
+   "underAskShare": 0.849,
    "askGapMedian": -3.1,
-   "activeCount": 517,
-   "cutCount": 162,
-   "medianCutPct": 7.7,
-   "medianCutAmt": 47800,
-   "monthsOfSupply": 4.4,
+   "activeCount": 499,
+   "cutCount": 148,
+   "medianCutPct": 7.5,
+   "medianCutAmt": 46000,
+   "monthsOfSupply": 4.3,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1812,
-     "medianPrice": 280500,
+     "typicalRent": 1810,
+     "medianPrice": 280250,
      "grossYieldPct": 7.75,
-     "rentSample": 41,
-     "priceSample": 47
+     "rentSample": 40,
+     "priceSample": 46
     },
     {
      "beds": 2,
      "typicalRent": 2162,
-     "medianPrice": 500000,
-     "grossYieldPct": 5.19,
+     "medianPrice": 496250,
+     "grossYieldPct": 5.23,
      "rentSample": 28,
-     "priceSample": 295
+     "priceSample": 294
     },
     {
      "beds": 3,
-     "typicalRent": 2771,
+     "typicalRent": 2815,
      "medianPrice": 570000,
-     "grossYieldPct": 5.83,
-     "rentSample": 57,
-     "priceSample": 805
+     "grossYieldPct": 5.93,
+     "rentSample": 63,
+     "priceSample": 803
     },
     {
      "beds": 4,
      "typicalRent": 3300,
-     "medianPrice": 777000,
-     "grossYieldPct": 5.1,
+     "medianPrice": 779000,
+     "grossYieldPct": 5.08,
      "rentSample": 8,
-     "priceSample": 238
+     "priceSample": 237
     }
    ]
   },
@@ -1222,70 +1222,70 @@
      "soldToList": 95.3
     }
    ],
-   "sales90": 325,
-   "soldToListPct": 95.3,
-   "pctOverAsking": 4.9,
-   "soldCount12m": 1423,
+   "sales90": 319,
+   "soldToListPct": 95.4,
+   "pctOverAsking": 5.3,
+   "soldCount12m": 1426,
    "soldMedianDom": 27,
    "soldP25Dom": 13,
    "soldP75Dom": 53,
-   "trueDom": 79,
-   "medianNaiveDom": 53,
+   "trueDom": 83,
+   "medianNaiveDom": 58,
    "domBuckets": {
-    "d0_14": 46,
-    "d15_30": 54,
-    "d31_60": 118,
-    "d61_90": 97,
-    "d90plus": 251
+    "d0_14": 40,
+    "d15_30": 51,
+    "d31_60": 109,
+    "d61_90": 88,
+    "d90plus": 247
    },
-   "underAskShare": 0.873,
+   "underAskShare": 0.874,
    "askGapMedian": -3.9,
-   "activeCount": 566,
-   "cutCount": 163,
-   "medianCutPct": 7.7,
-   "medianCutAmt": 50000,
-   "monthsOfSupply": 4.9,
+   "activeCount": 535,
+   "cutCount": 154,
+   "medianCutPct": 8.3,
+   "medianCutAmt": 50046,
+   "monthsOfSupply": 4.6,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1730,
+     "typicalRent": 1724,
      "medianPrice": 303500,
-     "grossYieldPct": 6.84,
-     "rentSample": 137,
+     "grossYieldPct": 6.82,
+     "rentSample": 140,
      "priceSample": 54
     },
     {
      "beds": 2,
-     "typicalRent": 2238,
-     "medianPrice": 445000,
-     "grossYieldPct": 6.04,
-     "rentSample": 224,
-     "priceSample": 404
+     "typicalRent": 2232,
+     "medianPrice": 447000,
+     "grossYieldPct": 5.99,
+     "rentSample": 225,
+     "priceSample": 406
     },
     {
      "beds": 3,
-     "typicalRent": 2595,
+     "typicalRent": 2594,
      "medianPrice": 555000,
      "grossYieldPct": 5.61,
-     "rentSample": 273,
-     "priceSample": 784
+     "rentSample": 279,
+     "priceSample": 786
     },
     {
      "beds": 4,
      "typicalRent": 3498,
-     "medianPrice": 715000,
-     "grossYieldPct": 5.87,
+     "medianPrice": 710000,
+     "grossYieldPct": 5.91,
      "rentSample": 19,
-     "priceSample": 137
+     "priceSample": 135
     },
     {
      "beds": 5,
      "typicalRent": 3150,
-     "medianPrice": 657000,
-     "grossYieldPct": 5.75,
+     "medianPrice": 653500,
+     "grossYieldPct": 5.78,
      "rentSample": 3,
-     "priceSample": 27
+     "priceSample": 28
     }
    ]
   },
@@ -1438,29 +1438,29 @@
      "soldToList": 99
     }
    ],
-   "sales90": 278,
+   "sales90": 271,
    "soldToListPct": 98.8,
-   "pctOverAsking": 22.7,
-   "soldCount12m": 1089,
+   "pctOverAsking": 22.2,
+   "soldCount12m": 1099,
    "soldMedianDom": 21,
    "soldP25Dom": 12,
    "soldP75Dom": 42,
-   "trueDom": 67,
-   "medianNaiveDom": 44,
+   "trueDom": 69,
+   "medianNaiveDom": 47,
    "domBuckets": {
-    "d0_14": 51,
-    "d15_30": 37,
-    "d31_60": 57,
-    "d61_90": 53,
-    "d90plus": 108
+    "d0_14": 38,
+    "d15_30": 30,
+    "d31_60": 58,
+    "d61_90": 52,
+    "d90plus": 111
    },
-   "underAskShare": 0.625,
-   "askGapMedian": -1.6,
-   "activeCount": 306,
-   "cutCount": 75,
-   "medianCutPct": 8,
-   "medianCutAmt": 59281,
-   "monthsOfSupply": 3.4,
+   "underAskShare": 0.626,
+   "askGapMedian": -1.7,
+   "activeCount": 289,
+   "cutCount": 69,
+   "medianCutPct": 8.3,
+   "medianCutAmt": 62286,
+   "monthsOfSupply": 3.2,
    "temperature": "balanced",
    "rentalRows": [
     {
@@ -1473,27 +1473,27 @@
     },
     {
      "beds": 2,
-     "typicalRent": 2160,
+     "typicalRent": 2166,
      "medianPrice": 555500,
-     "grossYieldPct": 4.67,
-     "rentSample": 95,
+     "grossYieldPct": 4.68,
+     "rentSample": 98,
      "priceSample": 182
     },
     {
      "beds": 3,
-     "typicalRent": 2669,
-     "medianPrice": 669850,
-     "grossYieldPct": 4.78,
-     "rentSample": 261,
-     "priceSample": 646
+     "typicalRent": 2670,
+     "medianPrice": 666000,
+     "grossYieldPct": 4.81,
+     "rentSample": 260,
+     "priceSample": 655
     },
     {
      "beds": 4,
-     "typicalRent": 3040,
+     "typicalRent": 3012,
      "medianPrice": 865000,
-     "grossYieldPct": 4.22,
-     "rentSample": 62,
-     "priceSample": 186
+     "grossYieldPct": 4.18,
+     "rentSample": 56,
+     "priceSample": 185
     },
     {
      "beds": 5,
@@ -1501,7 +1501,7 @@
      "medianPrice": 970000,
      "grossYieldPct": 4.58,
      "rentSample": 3,
-     "priceSample": 34
+     "priceSample": 36
     }
    ]
   },
@@ -1654,68 +1654,68 @@
      "soldToList": 98.3
     }
    ],
-   "sales90": 203,
-   "soldToListPct": 99.7,
-   "pctOverAsking": 33,
-   "soldCount12m": 901,
+   "sales90": 191,
+   "soldToListPct": 99.4,
+   "pctOverAsking": 30.4,
+   "soldCount12m": 903,
    "soldMedianDom": 21,
    "soldP25Dom": 12,
    "soldP75Dom": 44,
-   "trueDom": 83,
-   "medianNaiveDom": 59,
+   "trueDom": 88,
+   "medianNaiveDom": 66,
    "domBuckets": {
-    "d0_14": 22,
-    "d15_30": 26,
-    "d31_60": 59,
-    "d61_90": 41,
-    "d90plus": 125
+    "d0_14": 24,
+    "d15_30": 21,
+    "d31_60": 44,
+    "d61_90": 51,
+    "d90plus": 124
    },
-   "underAskShare": 0.595,
-   "askGapMedian": -1.6,
-   "activeCount": 273,
-   "cutCount": 56,
-   "medianCutPct": 8.8,
-   "medianCutAmt": 50500,
-   "monthsOfSupply": 3.3,
+   "underAskShare": 0.598,
+   "askGapMedian": -1.7,
+   "activeCount": 264,
+   "cutCount": 53,
+   "medianCutPct": 8.3,
+   "medianCutAmt": 54900,
+   "monthsOfSupply": 3.2,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1786,
-     "medianPrice": 327500,
-     "grossYieldPct": 6.54,
-     "rentSample": 211,
-     "priceSample": 86
+     "typicalRent": 1790,
+     "medianPrice": 325000,
+     "grossYieldPct": 6.61,
+     "rentSample": 216,
+     "priceSample": 87
     },
     {
      "beds": 2,
      "typicalRent": 2227,
      "medianPrice": 480000,
      "grossYieldPct": 5.57,
-     "rentSample": 164,
-     "priceSample": 185
+     "rentSample": 162,
+     "priceSample": 186
     },
     {
      "beds": 3,
-     "typicalRent": 2839,
+     "typicalRent": 2826,
      "medianPrice": 708500,
-     "grossYieldPct": 4.81,
-     "rentSample": 165,
+     "grossYieldPct": 4.79,
+     "rentSample": 166,
      "priceSample": 420
     },
     {
      "beds": 4,
-     "typicalRent": 3085,
+     "typicalRent": 3046,
      "medianPrice": 995000,
-     "grossYieldPct": 3.72,
-     "rentSample": 32,
+     "grossYieldPct": 3.67,
+     "rentSample": 26,
      "priceSample": 159
     },
     {
      "beds": 5,
      "typicalRent": 3790,
-     "medianPrice": 1046500,
-     "grossYieldPct": 4.35,
+     "medianPrice": 1030798,
+     "grossYieldPct": 4.41,
      "rentSample": 8,
      "priceSample": 32
     }
@@ -1870,62 +1870,62 @@
      "soldToList": 96.4
     }
    ],
-   "sales90": 248,
-   "soldToListPct": 96.6,
-   "pctOverAsking": 10.1,
-   "soldCount12m": 948,
+   "sales90": 245,
+   "soldToListPct": 96.7,
+   "pctOverAsking": 11,
+   "soldCount12m": 953,
    "soldMedianDom": 25,
    "soldP25Dom": 13,
-   "soldP75Dom": 49,
-   "trueDom": 83,
-   "medianNaiveDom": 41,
+   "soldP75Dom": 50,
+   "trueDom": 89,
+   "medianNaiveDom": 46,
    "domBuckets": {
-    "d0_14": 36,
+    "d0_14": 24,
     "d15_30": 30,
-    "d31_60": 45,
-    "d61_90": 46,
-    "d90plus": 138
+    "d31_60": 44,
+    "d61_90": 42,
+    "d90plus": 129
    },
-   "underAskShare": 0.844,
-   "askGapMedian": -3.2,
-   "activeCount": 295,
-   "cutCount": 115,
-   "medianCutPct": 7.7,
-   "medianCutAmt": 50000,
-   "monthsOfSupply": 3.7,
+   "underAskShare": 0.846,
+   "askGapMedian": -3.3,
+   "activeCount": 269,
+   "cutCount": 101,
+   "medianCutPct": 8.7,
+   "medianCutAmt": 55000,
+   "monthsOfSupply": 3.4,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1581,
+     "typicalRent": 1606,
      "medianPrice": 532500,
-     "grossYieldPct": 3.56,
-     "rentSample": 41,
+     "grossYieldPct": 3.62,
+     "rentSample": 42,
      "priceSample": 40
     },
     {
      "beds": 2,
-     "typicalRent": 2275,
+     "typicalRent": 2267,
      "medianPrice": 515000,
-     "grossYieldPct": 5.3,
-     "rentSample": 93,
+     "grossYieldPct": 5.28,
+     "rentSample": 90,
      "priceSample": 330
     },
     {
      "beds": 3,
-     "typicalRent": 2702,
-     "medianPrice": 550000,
-     "grossYieldPct": 5.9,
-     "rentSample": 51,
-     "priceSample": 425
+     "typicalRent": 2684,
+     "medianPrice": 549900,
+     "grossYieldPct": 5.86,
+     "rentSample": 50,
+     "priceSample": 431
     },
     {
      "beds": 4,
-     "typicalRent": 3264,
-     "medianPrice": 675000,
-     "grossYieldPct": 5.8,
-     "rentSample": 40,
-     "priceSample": 121
+     "typicalRent": 3267,
+     "medianPrice": 667500,
+     "grossYieldPct": 5.87,
+     "rentSample": 41,
+     "priceSample": 120
     },
     {
      "beds": 5,
@@ -2086,70 +2086,70 @@
      "soldToList": 94.9
     }
    ],
-   "sales90": 264,
-   "soldToListPct": 95.4,
-   "pctOverAsking": 3.8,
-   "soldCount12m": 1002,
-   "soldMedianDom": 32,
+   "sales90": 251,
+   "soldToListPct": 95.3,
+   "pctOverAsking": 3.6,
+   "soldCount12m": 999,
+   "soldMedianDom": 31,
    "soldP25Dom": 15,
    "soldP75Dom": 60,
-   "trueDom": 89,
-   "medianNaiveDom": 57,
+   "trueDom": 94,
+   "medianNaiveDom": 60,
    "domBuckets": {
-    "d0_14": 43,
-    "d15_30": 46,
-    "d31_60": 106,
-    "d61_90": 90,
-    "d90plus": 278
+    "d0_14": 32,
+    "d15_30": 41,
+    "d31_60": 109,
+    "d61_90": 80,
+    "d90plus": 274
    },
-   "underAskShare": 0.879,
+   "underAskShare": 0.88,
    "askGapMedian": -4.6,
-   "activeCount": 563,
-   "cutCount": 180,
-   "medianCutPct": 7.6,
-   "medianCutAmt": 53500,
-   "monthsOfSupply": 5.3,
+   "activeCount": 537,
+   "cutCount": 164,
+   "medianCutPct": 7.2,
+   "medianCutAmt": 50050,
+   "monthsOfSupply": 5.1,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1734,
+     "typicalRent": 1735,
      "medianPrice": 374950,
      "grossYieldPct": 5.55,
-     "rentSample": 57,
+     "rentSample": 58,
      "priceSample": 18
     },
     {
      "beds": 2,
-     "typicalRent": 2068,
-     "medianPrice": 455000,
-     "grossYieldPct": 5.45,
-     "rentSample": 176,
-     "priceSample": 204
+     "typicalRent": 2069,
+     "medianPrice": 460000,
+     "grossYieldPct": 5.4,
+     "rentSample": 177,
+     "priceSample": 206
     },
     {
      "beds": 3,
-     "typicalRent": 2460,
+     "typicalRent": 2462,
      "medianPrice": 555000,
      "grossYieldPct": 5.32,
-     "rentSample": 242,
-     "priceSample": 575
+     "rentSample": 247,
+     "priceSample": 570
     },
     {
      "beds": 4,
-     "typicalRent": 2945,
-     "medianPrice": 727000,
-     "grossYieldPct": 4.86,
+     "typicalRent": 2940,
+     "medianPrice": 723500,
+     "grossYieldPct": 4.88,
      "rentSample": 119,
-     "priceSample": 165
+     "priceSample": 164
     },
     {
      "beds": 5,
      "typicalRent": 3365,
-     "medianPrice": 629500,
-     "grossYieldPct": 6.41,
+     "medianPrice": 644000,
+     "grossYieldPct": 6.27,
      "rentSample": 9,
-     "priceSample": 20
+     "priceSample": 21
     }
    ]
   },
@@ -2302,62 +2302,62 @@
      "soldToList": 96.3
     }
    ],
-   "sales90": 207,
+   "sales90": 195,
    "soldToListPct": 96.7,
    "pctOverAsking": 9.2,
-   "soldCount12m": 770,
+   "soldCount12m": 779,
    "soldMedianDom": 25,
    "soldP25Dom": 13,
    "soldP75Dom": 51,
-   "trueDom": 75,
+   "trueDom": 78,
    "medianNaiveDom": 52,
    "domBuckets": {
-    "d0_14": 25,
-    "d15_30": 24,
-    "d31_60": 73,
-    "d61_90": 44,
-    "d90plus": 117
+    "d0_14": 26,
+    "d15_30": 21,
+    "d31_60": 59,
+    "d61_90": 45,
+    "d90plus": 113
    },
-   "underAskShare": 0.818,
+   "underAskShare": 0.819,
    "askGapMedian": -3.2,
-   "activeCount": 283,
-   "cutCount": 81,
-   "medianCutPct": 8.7,
+   "activeCount": 264,
+   "cutCount": 71,
+   "medianCutPct": 8.8,
    "medianCutAmt": 50000,
-   "monthsOfSupply": 3.7,
+   "monthsOfSupply": 3.5,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1633,
-     "medianPrice": 364950,
-     "grossYieldPct": 5.37,
-     "rentSample": 110,
-     "priceSample": 20
+     "typicalRent": 1624,
+     "medianPrice": 380000,
+     "grossYieldPct": 5.13,
+     "rentSample": 109,
+     "priceSample": 19
     },
     {
      "beds": 2,
-     "typicalRent": 1992,
-     "medianPrice": 531000,
-     "grossYieldPct": 4.5,
-     "rentSample": 120,
-     "priceSample": 161
+     "typicalRent": 1991,
+     "medianPrice": 533000,
+     "grossYieldPct": 4.48,
+     "rentSample": 121,
+     "priceSample": 162
     },
     {
      "beds": 3,
-     "typicalRent": 2385,
-     "medianPrice": 571500,
+     "typicalRent": 2382,
+     "medianPrice": 570000,
      "grossYieldPct": 5.01,
-     "rentSample": 254,
-     "priceSample": 402
+     "rentSample": 256,
+     "priceSample": 410
     },
     {
      "beds": 4,
      "typicalRent": 2775,
-     "medianPrice": 725000,
-     "grossYieldPct": 4.59,
-     "rentSample": 89,
-     "priceSample": 150
+     "medianPrice": 724000,
+     "grossYieldPct": 4.6,
+     "rentSample": 88,
+     "priceSample": 151
     },
     {
      "beds": 5,
@@ -2518,70 +2518,70 @@
      "soldToList": 97.7
     }
    ],
-   "sales90": 318,
-   "soldToListPct": 98.9,
-   "pctOverAsking": 18.2,
-   "soldCount12m": 1252,
+   "sales90": 298,
+   "soldToListPct": 98.8,
+   "pctOverAsking": 15.8,
+   "soldCount12m": 1246,
    "soldMedianDom": 18,
    "soldP25Dom": 9,
    "soldP75Dom": 34,
-   "trueDom": 80,
-   "medianNaiveDom": 42,
+   "trueDom": 85,
+   "medianNaiveDom": 47,
    "domBuckets": {
-    "d0_14": 45,
-    "d15_30": 46,
-    "d31_60": 71,
-    "d61_90": 88,
-    "d90plus": 180
+    "d0_14": 25,
+    "d15_30": 41,
+    "d31_60": 63,
+    "d61_90": 87,
+    "d90plus": 173
    },
-   "underAskShare": 0.717,
+   "underAskShare": 0.718,
    "askGapMedian": -2.1,
-   "activeCount": 430,
-   "cutCount": 174,
+   "activeCount": 389,
+   "cutCount": 155,
    "medianCutPct": 8.3,
    "medianCutAmt": 75000,
-   "monthsOfSupply": 3.8,
+   "monthsOfSupply": 3.4,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1899,
+     "typicalRent": 1900,
      "medianPrice": 420000,
      "grossYieldPct": 5.43,
-     "rentSample": 229,
-     "priceSample": 62
+     "rentSample": 231,
+     "priceSample": 61
     },
     {
      "beds": 2,
-     "typicalRent": 2397,
+     "typicalRent": 2389,
      "medianPrice": 560000,
-     "grossYieldPct": 5.14,
-     "rentSample": 159,
-     "priceSample": 221
+     "grossYieldPct": 5.12,
+     "rentSample": 157,
+     "priceSample": 220
     },
     {
      "beds": 3,
-     "typicalRent": 2890,
+     "typicalRent": 2888,
      "medianPrice": 715000,
      "grossYieldPct": 4.85,
-     "rentSample": 176,
-     "priceSample": 630
+     "rentSample": 175,
+     "priceSample": 632
     },
     {
      "beds": 4,
-     "typicalRent": 3381,
-     "medianPrice": 900000,
-     "grossYieldPct": 4.51,
-     "rentSample": 102,
-     "priceSample": 294
+     "typicalRent": 3378,
+     "medianPrice": 899950,
+     "grossYieldPct": 4.5,
+     "rentSample": 103,
+     "priceSample": 290
     },
     {
      "beds": 5,
      "typicalRent": 4225,
-     "medianPrice": 1127000,
-     "grossYieldPct": 4.5,
+     "medianPrice": 1154000,
+     "grossYieldPct": 4.39,
      "rentSample": 6,
-     "priceSample": 22
+     "priceSample": 21
     }
    ]
   },
@@ -2734,62 +2734,62 @@
      "soldToList": 94.9
     }
    ],
-   "sales90": 285,
-   "soldToListPct": 95.3,
-   "pctOverAsking": 7,
-   "soldCount12m": 1123,
+   "sales90": 274,
+   "soldToListPct": 95.2,
+   "pctOverAsking": 6.2,
+   "soldCount12m": 1134,
    "soldMedianDom": 35,
    "soldP25Dom": 17,
    "soldP75Dom": 69,
-   "trueDom": 113,
+   "trueDom": 115,
    "medianNaiveDom": 66,
    "domBuckets": {
-    "d0_14": 33,
-    "d15_30": 43,
-    "d31_60": 104,
-    "d61_90": 85,
-    "d90plus": 367
+    "d0_14": 30,
+    "d15_30": 42,
+    "d31_60": 90,
+    "d61_90": 92,
+    "d90plus": 346
    },
-   "underAskShare": 0.877,
+   "underAskShare": 0.879,
    "askGapMedian": -5,
-   "activeCount": 632,
-   "cutCount": 197,
+   "activeCount": 601,
+   "cutCount": 181,
    "medianCutPct": 10,
-   "medianCutAmt": 75100,
-   "monthsOfSupply": 5.6,
+   "medianCutAmt": 76000,
+   "monthsOfSupply": 5.3,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1901,
-     "medianPrice": 422400,
-     "grossYieldPct": 5.4,
-     "rentSample": 10,
-     "priceSample": 48
+     "typicalRent": 1708,
+     "medianPrice": 419900,
+     "grossYieldPct": 4.88,
+     "rentSample": 13,
+     "priceSample": 49
     },
     {
      "beds": 2,
-     "typicalRent": 2362,
-     "medianPrice": 574950,
-     "grossYieldPct": 4.93,
-     "rentSample": 54,
-     "priceSample": 354
+     "typicalRent": 2342,
+     "medianPrice": 574900,
+     "grossYieldPct": 4.89,
+     "rentSample": 53,
+     "priceSample": 357
     },
     {
      "beds": 3,
-     "typicalRent": 2521,
-     "medianPrice": 618950,
-     "grossYieldPct": 4.89,
-     "rentSample": 107,
-     "priceSample": 510
+     "typicalRent": 2518,
+     "medianPrice": 619900,
+     "grossYieldPct": 4.87,
+     "rentSample": 102,
+     "priceSample": 517
     },
     {
      "beds": 4,
-     "typicalRent": 2895,
+     "typicalRent": 2914,
      "medianPrice": 715000,
-     "grossYieldPct": 4.86,
-     "rentSample": 56,
-     "priceSample": 125
+     "grossYieldPct": 4.89,
+     "rentSample": 53,
+     "priceSample": 126
     }
    ]
   },
@@ -2938,74 +2938,74 @@
     {
      "month": "2026-11",
      "medianPrice": 850000,
-     "sales": 71,
-     "soldToList": 97.1
+     "sales": 72,
+     "soldToList": 97
     }
    ],
-   "sales90": 235,
-   "soldToListPct": 97.2,
-   "pctOverAsking": 16.2,
-   "soldCount12m": 836,
+   "sales90": 221,
+   "soldToListPct": 97,
+   "pctOverAsking": 15,
+   "soldCount12m": 833,
    "soldMedianDom": 21,
    "soldP25Dom": 12,
    "soldP75Dom": 39,
-   "trueDom": 75,
-   "medianNaiveDom": 44,
+   "trueDom": 80,
+   "medianNaiveDom": 49,
    "domBuckets": {
-    "d0_14": 23,
-    "d15_30": 29,
-    "d31_60": 60,
-    "d61_90": 41,
-    "d90plus": 111
+    "d0_14": 12,
+    "d15_30": 31,
+    "d31_60": 51,
+    "d61_90": 45,
+    "d90plus": 108
    },
    "underAskShare": 0.778,
    "askGapMedian": -3.2,
-   "activeCount": 264,
-   "cutCount": 85,
-   "medianCutPct": 8.3,
-   "medianCutAmt": 99888,
-   "monthsOfSupply": 3.2,
+   "activeCount": 247,
+   "cutCount": 79,
+   "medianCutPct": 8.6,
+   "medianCutAmt": 100000,
+   "monthsOfSupply": 3,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1952,
-     "medianPrice": 460000,
+     "typicalRent": 1945,
+     "medianPrice": 458500,
      "grossYieldPct": 5.09,
-     "rentSample": 238,
-     "priceSample": 21
+     "rentSample": 235,
+     "priceSample": 20
     },
     {
      "beds": 2,
-     "typicalRent": 2444,
+     "typicalRent": 2439,
      "medianPrice": 675000,
      "grossYieldPct": 4.34,
-     "rentSample": 169,
+     "rentSample": 168,
      "priceSample": 80
     },
     {
      "beds": 3,
-     "typicalRent": 3100,
+     "typicalRent": 3103,
      "medianPrice": 845000,
-     "grossYieldPct": 4.4,
-     "rentSample": 245,
-     "priceSample": 402
+     "grossYieldPct": 4.41,
+     "rentSample": 251,
+     "priceSample": 397
     },
     {
      "beds": 4,
-     "typicalRent": 3619,
+     "typicalRent": 3613,
      "medianPrice": 1140000,
-     "grossYieldPct": 3.81,
-     "rentSample": 139,
-     "priceSample": 309
+     "grossYieldPct": 3.8,
+     "rentSample": 136,
+     "priceSample": 311
     },
     {
      "beds": 5,
-     "typicalRent": 4082,
-     "medianPrice": 1550000,
-     "grossYieldPct": 3.16,
-     "rentSample": 11,
-     "priceSample": 21
+     "typicalRent": 4088,
+     "medianPrice": 1574000,
+     "grossYieldPct": 3.12,
+     "rentSample": 12,
+     "priceSample": 22
     }
    ]
   },
@@ -3158,62 +3158,62 @@
      "soldToList": 95.3
     }
    ],
-   "sales90": 207,
+   "sales90": 205,
    "soldToListPct": 95.2,
-   "pctOverAsking": 4.8,
-   "soldCount12m": 715,
-   "soldMedianDom": 27,
+   "pctOverAsking": 5.9,
+   "soldCount12m": 719,
+   "soldMedianDom": 28,
    "soldP25Dom": 14,
    "soldP75Dom": 54,
-   "trueDom": 100,
-   "medianNaiveDom": 60,
+   "trueDom": 107,
+   "medianNaiveDom": 67,
    "domBuckets": {
-    "d0_14": 16,
-    "d15_30": 36,
-    "d31_60": 66,
-    "d61_90": 61,
-    "d90plus": 211
+    "d0_14": 19,
+    "d15_30": 22,
+    "d31_60": 61,
+    "d61_90": 54,
+    "d90plus": 209
    },
-   "underAskShare": 0.88,
+   "underAskShare": 0.876,
    "askGapMedian": -4.2,
-   "activeCount": 390,
-   "cutCount": 126,
-   "medianCutPct": 9.1,
-   "medianCutAmt": 149500,
-   "monthsOfSupply": 5.7,
+   "activeCount": 365,
+   "cutCount": 118,
+   "medianCutPct": 9.4,
+   "medianCutAmt": 150000,
+   "monthsOfSupply": 5.3,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
      "typicalRent": 1966,
-     "medianPrice": 835000,
+     "medianPrice": 740000,
      "grossYieldPct": null,
      "rentSample": 16,
-     "priceSample": 3
+     "priceSample": 2
     },
     {
      "beds": 2,
      "typicalRent": 2166,
-     "medianPrice": 802500,
-     "grossYieldPct": 3.24,
+     "medianPrice": 785000,
+     "grossYieldPct": 3.31,
      "rentSample": 33,
      "priceSample": 46
     },
     {
      "beds": 3,
-     "typicalRent": 3128,
-     "medianPrice": 892750,
-     "grossYieldPct": 4.2,
-     "rentSample": 167,
-     "priceSample": 336
+     "typicalRent": 3166,
+     "medianPrice": 890000,
+     "grossYieldPct": 4.27,
+     "rentSample": 163,
+     "priceSample": 339
     },
     {
      "beds": 4,
-     "typicalRent": 3614,
+     "typicalRent": 3608,
      "medianPrice": 1200000,
      "grossYieldPct": 3.61,
-     "rentSample": 83,
-     "priceSample": 271
+     "rentSample": 84,
+     "priceSample": 273
     },
     {
      "beds": 5,
@@ -3369,34 +3369,34 @@
     },
     {
      "month": "2026-11",
-     "medianPrice": 470000,
-     "sales": 47,
+     "medianPrice": 469500,
+     "sales": 46,
      "soldToList": 95.7
     }
    ],
    "sales90": 190,
-   "soldToListPct": 96.3,
+   "soldToListPct": 96,
    "pctOverAsking": 6.8,
-   "soldCount12m": 691,
-   "soldMedianDom": 32,
+   "soldCount12m": 693,
+   "soldMedianDom": 33,
    "soldP25Dom": 14,
-   "soldP75Dom": 63,
-   "trueDom": 93,
-   "medianNaiveDom": 67,
+   "soldP75Dom": 64,
+   "trueDom": 98,
+   "medianNaiveDom": 70,
    "domBuckets": {
-    "d0_14": 22,
-    "d15_30": 24,
-    "d31_60": 52,
-    "d61_90": 56,
-    "d90plus": 162
+    "d0_14": 27,
+    "d15_30": 16,
+    "d31_60": 47,
+    "d61_90": 52,
+    "d90plus": 163
    },
-   "underAskShare": 0.916,
+   "underAskShare": 0.918,
    "askGapMedian": -4.4,
-   "activeCount": 317,
-   "cutCount": 93,
+   "activeCount": 306,
+   "cutCount": 87,
    "medianCutPct": 11.1,
    "medianCutAmt": 65000,
-   "monthsOfSupply": 4.9,
+   "monthsOfSupply": 4.7,
    "temperature": "cold",
    "rentalRows": [
     {
@@ -3409,26 +3409,26 @@
     },
     {
      "beds": 2,
-     "typicalRent": 1974,
-     "medianPrice": 505000,
-     "grossYieldPct": 4.69,
+     "typicalRent": 1952,
+     "medianPrice": 500000,
+     "grossYieldPct": 4.68,
      "rentSample": 69,
-     "priceSample": 162
+     "priceSample": 165
     },
     {
      "beds": 3,
-     "typicalRent": 2266,
-     "medianPrice": 511250,
-     "grossYieldPct": 5.32,
+     "typicalRent": 2268,
+     "medianPrice": 510000,
+     "grossYieldPct": 5.34,
      "rentSample": 150,
-     "priceSample": 392
+     "priceSample": 391
     },
     {
      "beds": 4,
-     "typicalRent": 2558,
-     "medianPrice": 585000,
-     "grossYieldPct": 5.25,
-     "rentSample": 78,
+     "typicalRent": 2557,
+     "medianPrice": 595000,
+     "grossYieldPct": 5.16,
+     "rentSample": 76,
      "priceSample": 89
     }
    ]
@@ -3582,60 +3582,60 @@
      "soldToList": 96.4
     }
    ],
-   "sales90": 184,
-   "soldToListPct": 96.6,
-   "pctOverAsking": 8.2,
-   "soldCount12m": 709,
-   "soldMedianDom": 31,
+   "sales90": 180,
+   "soldToListPct": 96.7,
+   "pctOverAsking": 7.8,
+   "soldCount12m": 712,
+   "soldMedianDom": 30,
    "soldP25Dom": 15,
    "soldP75Dom": 57,
    "trueDom": 86,
-   "medianNaiveDom": 54,
+   "medianNaiveDom": 58,
    "domBuckets": {
-    "d0_14": 29,
-    "d15_30": 29,
-    "d31_60": 53,
-    "d61_90": 39,
-    "d90plus": 135
+    "d0_14": 26,
+    "d15_30": 24,
+    "d31_60": 52,
+    "d61_90": 38,
+    "d90plus": 134
    },
-   "underAskShare": 0.832,
+   "underAskShare": 0.829,
    "askGapMedian": -3.4,
-   "activeCount": 285,
-   "cutCount": 80,
-   "medianCutPct": 8.3,
+   "activeCount": 274,
+   "cutCount": 74,
+   "medianCutPct": 7.8,
    "medianCutAmt": 50000,
-   "monthsOfSupply": 4.3,
+   "monthsOfSupply": 4.2,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1678,
+     "typicalRent": 1690,
      "medianPrice": 490088,
-     "grossYieldPct": 4.11,
-     "rentSample": 34,
+     "grossYieldPct": 4.14,
+     "rentSample": 35,
      "priceSample": 32
     },
     {
      "beds": 2,
      "typicalRent": 2297,
-     "medianPrice": 485900,
+     "medianPrice": 485800,
      "grossYieldPct": 5.67,
-     "rentSample": 67,
-     "priceSample": 198
+     "rentSample": 66,
+     "priceSample": 197
     },
     {
      "beds": 3,
-     "typicalRent": 2647,
-     "medianPrice": 500000,
-     "grossYieldPct": 6.35,
-     "rentSample": 95,
-     "priceSample": 368
+     "typicalRent": 2638,
+     "medianPrice": 497500,
+     "grossYieldPct": 6.36,
+     "rentSample": 96,
+     "priceSample": 374
     },
     {
      "beds": 4,
      "typicalRent": 3020,
-     "medianPrice": 610000,
-     "grossYieldPct": 5.94,
+     "medianPrice": 625000,
+     "grossYieldPct": 5.8,
      "rentSample": 20,
      "priceSample": 85
     }
@@ -3790,62 +3790,70 @@
      "soldToList": 95.3
     }
    ],
-   "sales90": 124,
+   "sales90": 128,
    "soldToListPct": 96.5,
-   "pctOverAsking": 10.5,
-   "soldCount12m": 612,
+   "pctOverAsking": 10.9,
+   "soldCount12m": 615,
    "soldMedianDom": 27,
    "soldP25Dom": 14,
    "soldP75Dom": 56,
-   "trueDom": 68,
-   "medianNaiveDom": 47,
+   "trueDom": 76,
+   "medianNaiveDom": 52,
    "domBuckets": {
-    "d0_14": 24,
-    "d15_30": 24,
-    "d31_60": 47,
-    "d61_90": 32,
-    "d90plus": 79
+    "d0_14": 16,
+    "d15_30": 21,
+    "d31_60": 42,
+    "d61_90": 35,
+    "d90plus": 82
    },
-   "underAskShare": 0.827,
+   "underAskShare": 0.826,
    "askGapMedian": -3.2,
-   "activeCount": 206,
-   "cutCount": 51,
-   "medianCutPct": 7.4,
-   "medianCutAmt": 47490,
-   "monthsOfSupply": 4.3,
+   "activeCount": 196,
+   "cutCount": 53,
+   "medianCutPct": 7.7,
+   "medianCutAmt": 49901,
+   "monthsOfSupply": 4.1,
    "temperature": "cold",
    "rentalRows": [
     {
      "beds": 1,
      "typicalRent": 1558,
-     "medianPrice": 441500,
-     "grossYieldPct": 4.23,
+     "medianPrice": 448000,
+     "grossYieldPct": 4.17,
      "rentSample": 16,
-     "priceSample": 10
+     "priceSample": 9
     },
     {
      "beds": 2,
-     "typicalRent": 1926,
-     "medianPrice": 529000,
-     "grossYieldPct": 4.37,
-     "rentSample": 44,
-     "priceSample": 116
+     "typicalRent": 1922,
+     "medianPrice": 530000,
+     "grossYieldPct": 4.35,
+     "rentSample": 42,
+     "priceSample": 118
     },
     {
      "beds": 3,
-     "typicalRent": 2514,
+     "typicalRent": 2495,
      "medianPrice": 545000,
-     "grossYieldPct": 5.54,
-     "rentSample": 70,
-     "priceSample": 357
+     "grossYieldPct": 5.49,
+     "rentSample": 69,
+     "priceSample": 359
     },
     {
      "beds": 4,
-     "typicalRent": 2821,
-     "medianPrice": 721250,
-     "grossYieldPct": 4.69,
-     "rentSample": 48,
-     "priceSample": 112
+     "typicalRent": 2820,
+     "medianPrice": 720000,
+     "grossYieldPct": 4.7,
+     "rentSample": 47,
+     "priceSample": 111
+    },
+    {
+     "beds": 5,
+     "typicalRent": 3000,
+     "medianPrice": 879900,
+     "grossYieldPct": 4.09,
+     "rentSample": 3,
+     "priceSample": 15
     }
    ]
   },
@@ -3998,69 +4006,69 @@
      "soldToList": 97.3
     }
    ],
-   "sales90": 137,
-   "soldToListPct": 97.9,
-   "pctOverAsking": 15.3,
-   "soldCount12m": 590,
+   "sales90": 127,
+   "soldToListPct": 97.4,
+   "pctOverAsking": 13.4,
+   "soldCount12m": 592,
    "soldMedianDom": 24,
    "soldP25Dom": 12,
-   "soldP75Dom": 47,
-   "trueDom": 94,
-   "medianNaiveDom": 52,
+   "soldP75Dom": 48,
+   "trueDom": 102,
+   "medianNaiveDom": 60,
    "domBuckets": {
-    "d0_14": 14,
-    "d15_30": 23,
-    "d31_60": 55,
-    "d61_90": 37,
-    "d90plus": 135
+    "d0_14": 11,
+    "d15_30": 17,
+    "d31_60": 41,
+    "d61_90": 42,
+    "d90plus": 132
    },
-   "underAskShare": 0.757,
-   "askGapMedian": -3.2,
-   "activeCount": 265,
-   "cutCount": 88,
-   "medianCutPct": 10.2,
-   "medianCutAmt": 129500,
-   "monthsOfSupply": 5.1,
+   "underAskShare": 0.761,
+   "askGapMedian": -3.3,
+   "activeCount": 244,
+   "cutCount": 78,
+   "medianCutPct": 10.3,
+   "medianCutAmt": 160000,
+   "monthsOfSupply": 4.7,
    "temperature": "balanced",
    "rentalRows": [
     {
      "beds": 1,
-     "typicalRent": 1981,
+     "typicalRent": 1993,
      "medianPrice": 448000,
-     "grossYieldPct": 5.31,
+     "grossYieldPct": 5.34,
      "rentSample": 47,
      "priceSample": 25
     },
     {
      "beds": 2,
-     "typicalRent": 2350,
+     "typicalRent": 2351,
      "medianPrice": 725000,
      "grossYieldPct": 3.89,
-     "rentSample": 95,
+     "rentSample": 97,
      "priceSample": 45
     },
     {
      "beds": 3,
-     "typicalRent": 3136,
-     "medianPrice": 916650,
-     "grossYieldPct": 4.11,
-     "rentSample": 188,
-     "priceSample": 250
+     "typicalRent": 3144,
+     "medianPrice": 914750,
+     "grossYieldPct": 4.12,
+     "rentSample": 183,
+     "priceSample": 254
     },
     {
      "beds": 4,
-     "typicalRent": 4095,
-     "medianPrice": 1400000,
+     "typicalRent": 4106,
+     "medianPrice": 1405000,
      "grossYieldPct": 3.51,
-     "rentSample": 121,
-     "priceSample": 241
+     "rentSample": 118,
+     "priceSample": 239
     },
     {
      "beds": 5,
-     "typicalRent": 4688,
+     "typicalRent": 4676,
      "medianPrice": 1735900,
-     "grossYieldPct": 3.24,
-     "rentSample": 16,
+     "grossYieldPct": 3.23,
+     "rentSample": 17,
      "priceSample": 26
     }
    ]
