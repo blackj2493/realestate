@@ -205,6 +205,10 @@ export type AnalyticsEvents = {
   'property_tax_next_step': { city: string; target: 'affordability' };
   'alert_created': { city: string; kind: 'price' | 'open_houses'; maxPrice?: number; source: 'affordability' | 'open_houses' };
 
+  // Search together (migration 187): an invite link made, an invite accepted.
+  'search_together_invited': Record<string, never>;
+  'search_together_joined': Record<string, never>;
+
   'save_hint_converted': Record<string, never>;
   'save_hint_dismissed': Record<string, never>;
 

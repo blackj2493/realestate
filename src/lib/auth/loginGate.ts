@@ -25,6 +25,8 @@ export type LoginGate =
   | { gate: "home_value" }
   | { gate: "reno" }
   | { gate: "compare" }
+  /** An invite to search together (/join/{token}). */
+  | { gate: "join" }
   /** Bare /login, /dashboard, or anything that names nothing in particular. */
   | { gate: "none" };
 
@@ -60,6 +62,7 @@ export function loginGateFromNext(next: string | null | undefined): LoginGate {
     return { gate: "address", listingKey: extractListingKey(segments[3]), city };
   }
 
+  if (first === "join" && segments.length === 2) return { gate: "join" };
   if (first === "analytics") return { gate: "analytics" };
   if (first === "dashboard") return { gate: "dashboard" };
   if (first === "hidden-equity" || first === "avm") return { gate: "home_value" };
@@ -120,6 +123,11 @@ export function loginCopy(gate: LoginGate, place: string | null): LoginCopy {
       return {
         heading: "Compare with sold data",
         subheading: "Create a free account to compare these homes side by side, with sold prices and value estimates.",
+      };
+    case "join":
+      return {
+        heading: "Search for a home together",
+        subheading: "Create a free account to accept the invite. You each see the homes the other saves.",
       };
     case "none":
       return {

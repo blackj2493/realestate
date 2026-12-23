@@ -9,7 +9,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.
 // /anon/ holds the cached anonymous copies (src/lib/cache/anonPageCache.ts). They are reached
 // only through a middleware rewrite and 404 when requested directly; listed here as well so
 // no crawler ever spends a request on them.
-const DISALLOW = ["/api/", "/dashboard", "/login", "/register", "/apply", "/share/", "/anon/"];
+const DISALLOW = ["/api/", "/dashboard", "/login", "/register", "/apply", "/share/", "/join/", "/anon/"];
 
 /**
  * Crawlers BLOCKED from the whole site (2026-12-21, Vercel cost). Each sent thousands of

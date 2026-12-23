@@ -130,7 +130,7 @@ export default function WahiAlternativePage() {
             <LinkCard href="/data/sold-prices" Icon={History} title="Sold prices" text="Median sold prices by city and neighbourhood. A free account shows the sale price of single homes." />
             <LinkCard href="/data/school-catchment-prices" Icon={GraduationCap} title="Schools" text="Filter the map by school and rating, or compare prices inside and outside a catchment." />
             <LinkCard href="/login?next=%2Fdashboard" Icon={Bell} title="Alerts" text="Save an area and get its new listings by email." />
-            <LinkCard href="/properties" Icon={Share2} title="Searching with someone" text="Pick homes on the map and send them as one link. The other person needs no account. A list that two people edit is not available." />
+            <LinkCard href="/login?next=%2Fdashboard" Icon={Share2} title="Searching with someone" text="Invite up to 3 people from your dashboard. You each see the homes the others save. You can also send homes as one link, with no account needed." />
             <PriceOpinionCard citySlug={null} />
           </div>
         </section>
