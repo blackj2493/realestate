@@ -13,10 +13,20 @@ name: Refresh Campaign History
 #
 #   DEADLINE — the script stops picking up work at 11:00 UTC so daily-metrics (11:35) never
 #   snapshots mid-run; whatever is left (oldest first went first) waits for the next night.
+#
+#   CATCH-UP — a second, scheduled run at 08:30 UTC (2026-12-23: the nightly run was cancelled
+#   at 06:45 UTC after 33k of 53k homes; nobody pressed Cancel, and GitHub shows no cause).
+#   The script only takes rows older than 20h, so after a complete nightly run it finds
+#   nothing and ends in about a minute; after an interrupted one it finishes the rest before
+#   the 11:00 deadline. The concurrency group QUEUES it behind a nightly run still in
+#   progress. It does not start after 10:00 UTC (a late start would push its deadline to the
+#   next day), and it emails only when it fails, so a normal day sends one email, not two.
 on:
   workflow_run:
     workflows: ['Daily Real Estate Sync']
     types: [completed]
+  schedule:
+    - cron: '30 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -51,10 +61,16 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           PROPTX_VOW_TOKEN: ${{ secrets.PROPTX_VOW_TOKEN }}
-        run: npx tsx scripts/worker/refreshCampaignHistory.ts --apply
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -ge 10 ]; then
+            echo "Catch-up started after 10:00 UTC: too late before the 11:00 deadline. The next night takes the rest."
+            exit 0
+          fi
+          npx tsx scripts/worker/refreshCampaignHistory.ts --apply
 
       - name: Notify operator
-        if: always()
+        # The scheduled catch-up emails only on failure (see CATCH-UP above).
+        if: always() && (github.event_name != 'schedule' || job.status != 'success')
         env:
           JOB_NAME: Refresh Campaign History
           JOB_STATUS: ${{ job.status }}
