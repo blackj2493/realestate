@@ -2,7 +2,7 @@ name: Build Monthly Report
 
 # Builds the next edition of the Ontario Housing Market Report (data/reports/{YYYY-MM}.json,
 # page /data/reports/{YYYY-MM}), registers it in src/lib/data/reportEditions.ts, pushes it to
-# the branch report/{YYYY-MM} and sends the findings and the PR link to Telegram. Nothing goes
+# the branch report/{YYYY-MM} and emails the findings and the PR link to the operator. Nothing goes
 # live until the founder opens the PR and merges it: the figures in an edition never change
 # once published, so a person reads them first. Read-only on the database.
 #
@@ -11,7 +11,12 @@ name: Build Monthly Report
 # merge before the pitches go out at the start of the next month.
 #
 # NO PR FROM HERE: the repo does not let GITHUB_TOKEN create pull requests (a security setting),
-# so the job pushes the branch and the Telegram message carries the "open a PR" link.
+# so the job pushes the branch and the email carries the "open a PR" link.
+#
+# EMAIL, NOT TELEGRAM: the repo has no TELEGRAM_* secrets. The 2026-12 run built and pushed the
+# edition, then failed on the Telegram call (404), and nobody saw the link for 3 days. The email
+# goes through scripts/worker/notifyRun.ts, the same alert as every other scheduled job, and it
+# also goes out when an earlier step fails.
 #
 # NEW-WORKFLOW GOTCHA: workflow_dispatch only activates once this file is on main. Test with
 # the Actions "Run workflow" button, or: gh workflow run build-monthly-report.yml
@@ -66,15 +71,31 @@ jobs:
           git commit -m "feat(data): Ontario Housing Market Report, $EDITION edition"
           git push origin "report/$EDITION"
 
-      - name: Send the findings to Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Write the email text
+        if: always()
         run: |
-          URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...report/${EDITION}?expand=1"
-          FINDINGS=$(sed '/^city /,$d' report-run.log | head -c 3300)
-          TEXT=$(printf 'Monthly report %s is built. Read the findings, then open the PR and merge it to publish:\n%s\n\n%s' "$EDITION" "$URL" "$FINDINGS")
-          curl -sS -f "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=${TEXT}" \
-            --data-urlencode "disable_web_page_preview=true" > /dev/null
+          if [ -n "${EDITION:-}" ] && git rev-parse --verify -q "report/$EDITION" > /dev/null; then
+            {
+              echo "Open the PR, read the findings, then merge it to publish:"
+              echo "https://github.com/${GITHUB_REPOSITORY}/compare/main...report/${EDITION}?expand=1"
+              echo
+              sed '/^city /,$d' report-run.log | head -c 3300
+            } > report-email.txt
+            echo "REPORT_JOB_NAME=Monthly report $EDITION is built" >> "$GITHUB_ENV"
+          else
+            tail -n 30 report-run.log > report-email.txt 2> /dev/null || true
+            echo "REPORT_JOB_NAME=Build Monthly Report" >> "$GITHUB_ENV"
+          fi
+
+      - name: Email the operator
+        if: always()
+        env:
+          JOB_NAME: ${{ env.REPORT_JOB_NAME }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUMMARY_FILE: report-email.txt
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTS_FROM_EMAIL: ${{ secrets.ALERTS_FROM_EMAIL }}
+          SYNC_ALERT_EMAIL: ${{ secrets.SYNC_ALERT_EMAIL }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+        run: npx tsx scripts/worker/notifyRun.ts
