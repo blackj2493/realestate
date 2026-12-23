@@ -18,6 +18,9 @@ import { ModuleHead, StatusLight, type StatusTone } from "@/components/daylight/
 import CardFacts from "./CardFacts";
 import { useCardFacts } from "@/lib/dashboard/useCardFacts";
 import type { PersonaType } from "@/lib/personas/personaConfig";
+import SearchTogether from "@/components/searchTogether/SearchTogether";
+import { useSearchGroup } from "@/lib/searchTogether/useSearchGroup";
+import { nameList } from "@/lib/searchTogether/model";
 
 function Thumb({ item }: { item: WatchItem }) {
   return (
@@ -155,6 +158,8 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
   const signedIn = useWatchlistStore((s) => s.signedIn);
   const { changes, rollup, loading } = useWatchlistSnapshot();
   const [expanded, setExpanded] = useState(false);
+  const together = useSearchGroup(signedIn);
+  const partnerSaves = new Map(together.homes.map((h) => [h.listing_key, h.savedBy]));
 
   const live = changes.filter(isLive);
   const closed = changes.filter((c) => !isLive(c));
@@ -173,7 +178,7 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
   // high-intent user has an obvious next step (mobile = primary funnel).
   if (changes.length === 0) {
     return (
-      <section className="space-y-3">
+      <section id="saved-homes" className="scroll-mt-20 space-y-3">
         <ModuleHead
           title="Watchlist"
           right={
@@ -200,12 +205,13 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
             Browse properties →
           </Link>
         </div>
+        <SearchTogether state={together} />
       </section>
     );
   }
 
   return (
-    <section className="space-y-3">
+    <section id="saved-homes" className="scroll-mt-20 space-y-3">
       <ModuleHead
         title="Watchlist"
         right={
@@ -273,6 +279,11 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
                   {/* Wraps, never truncates: on a 2-column phone grid "HOMEART REALTY SE…" hid
                       the name §6.3(c) requires us to show. */}
                   <p className="break-words text-xs text-foreground">{brokerage || "Brokerage unavailable"}</p>
+                  {partnerSaves.has(item.listing_key) && (
+                    <p className="text-xs font-medium text-cyan-700 dark:text-cyan-400">
+                      {nameList(partnerSaves.get(item.listing_key)!)} saved this too
+                    </p>
+                  )}
                   {(relist || !change.offMarket) && (
                     <CardFacts
                       facts={cardFacts.facts[linkKey]}
@@ -297,6 +308,8 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
       )}
 
       {closed.length > 0 && <ClosedHomes closed={closed} />}
+
+      <SearchTogether state={together} />
     </section>
   );
 }

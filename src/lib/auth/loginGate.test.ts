@@ -79,6 +79,7 @@ describe("loginCopy", () => {
       { gate: "home_value" },
       { gate: "reno" },
       { gate: "compare" },
+      { gate: "join" },
       { gate: "none" },
     ] as const;
     for (const g of gates) {
