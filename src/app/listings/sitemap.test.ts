@@ -4,6 +4,11 @@ vi.mock('@/lib/supabase/client', () => ({
   getServiceRoleClient: vi.fn(),
 }));
 
+// unstable_cache is a pass-through here, so every test reads the stub.
+vi.mock('next/cache', () => ({
+  unstable_cache: (fn: (...a: unknown[]) => unknown) => fn,
+}));
+
 import { getServiceRoleClient } from '@/lib/supabase/client';
 import {
   LISTING_SHARD_URLS,
