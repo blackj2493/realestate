@@ -160,6 +160,10 @@ export default function HomeValueView({
           </ul>
         </section>
 
+        <p className="mt-6 text-sm">
+          <Link href="/sale-proceeds" className="underline underline-offset-2 hover:text-foreground">Work out what you keep after the mortgage, commission and other selling costs</Link>
+        </p>
+
         {slug && <CityTopicLinks citySlug={slug} current="home-value" className="mt-6" />}
 
         <div className="mt-10">

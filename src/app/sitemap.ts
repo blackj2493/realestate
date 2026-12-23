@@ -133,6 +133,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // In no sitemap until 2026-11-09. Static text, so no lastmod (see withLastmod).
     { url: `${SITE_URL}/glossary`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/assistant-app`, changeFrequency: "monthly", priority: 0.5 },
+    // "How much will I keep when I sell my house" (2026-12). Static text.
+    { url: `${SITE_URL}/sale-proceeds`, changeFrequency: "monthly", priority: 0.7 },
     // Former Wahi and Houseful users (2026-12): both portals wound down in November 2026.
     { url: `${SITE_URL}/wahi-alternative`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/operated-by`, changeFrequency: "yearly", priority: 0.3 },
@@ -175,7 +177,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 }
 
 /** Pages whose text does not change with the nightly data, so a lastmod would be false. */
-const STATIC_PATHS = new Set(["/new-homes-hst", "/glossary", "/assistant-app", "/wahi-alternative", "/operated-by"]);
+const STATIC_PATHS = new Set(["/new-homes-hst", "/glossary", "/assistant-app", "/wahi-alternative", "/sale-proceeds", "/operated-by"]);
 
 /**
  * lastmod = the build/revalidate time for every data-driven URL. Their figures and listings

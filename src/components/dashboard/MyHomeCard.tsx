@@ -307,6 +307,9 @@ function HomeView({
             Free selling plan →
           </button>
         )}
+        <Link href="/sale-proceeds" className="font-bold text-cyan-700 hover:underline dark:text-cyan-400">
+          What you keep if you sell →
+        </Link>
       </div>
 
       {planOpen && <SellingPlanCard address={`${fullAddress(home)}, ${home.city}`} />}
