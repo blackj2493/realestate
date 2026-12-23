@@ -175,6 +175,53 @@ self.addEventListener("fetch", function (event) {
   event.respondWith(networkWithOfflineFallback(event.request));
 });
 
+// ── Push alerts for saved homes (src/lib/push, migration 188) ──────────────────────────────
+// The message is ready-made text from our own sender. Nothing is cached or fetched here.
+
+/** @returns {{ title: string, body: string, url: string }} always something: a push must show a notification. */
+function readPush(text) {
+  var d = {};
+  try {
+    d = JSON.parse(text) || {};
+  } catch (_) {
+    /* show the fallback */
+  }
+  return {
+    title: typeof d.title === "string" && d.title ? d.title : "News on a home you saved",
+    body: typeof d.body === "string" ? d.body : "",
+    url: sameSiteUrl(d.url),
+  };
+}
+
+/** Only a page of this site can open from a notification. */
+function sameSiteUrl(raw) {
+  try {
+    var u = new URL(raw, self.location.origin);
+    if (typeof raw === "string" && u.origin === self.location.origin) return u.href;
+  } catch (_) {
+    /* fall through */
+  }
+  return self.location.origin + "/dashboard";
+}
+
+self.addEventListener("push", function (event) {
+  var m = readPush(event.data ? event.data.text() : "");
+  event.waitUntil(
+    self.registration.showNotification(m.title, {
+      body: m.body,
+      icon: "/icons/icon-192.png",
+      tag: "saved-homes", // a new morning replaces an unread older one
+      renotify: true,
+      data: { url: m.url },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(sameSiteUrl(event.notification.data && event.notification.data.url)));
+});
+
 // Manual escape hatch only. Install already calls skipWaiting, so nothing in the app posts
 // this — it is kept for promoting a worker by hand from devtools.
 self.addEventListener("message", function (event) {
@@ -182,4 +229,4 @@ self.addEventListener("message", function (event) {
 });
 
 // Test seam (src/lib/pwa/sw.test.ts). Harmless in production.
-self.__pp = { classify: classify, CACHE_NAME: CACHE_NAME, OFFLINE_URL: OFFLINE_URL, KILL_SWITCH: KILL_SWITCH };
+self.__pp = { classify: classify, readPush: readPush, CACHE_NAME: CACHE_NAME, OFFLINE_URL: OFFLINE_URL, KILL_SWITCH: KILL_SWITCH };

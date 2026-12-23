@@ -14,6 +14,7 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { getServiceRoleClient } from "@/lib/supabase/client";
 import { isStreamLive } from "@/lib/email/streams";
 import { addressProfileHref } from "@/lib/search/searchTarget";
+import PushToggle from "@/components/push/PushToggle";
 import EmailPrefsClient from "@/components/account/EmailPrefsClient";
 import TrackedHomes, { type TrackedHome } from "@/components/account/TrackedHomes";
 
@@ -58,6 +59,9 @@ export default async function EmailPrefsPage() {
   return (
     <>
       <EmailPrefsClient />
+      <div className="mx-auto max-w-2xl px-4 pb-10">
+        <PushToggle signedIn />
+      </div>
       <TrackedHomes homes={homes} recapLive={recapLive} />
     </>
   );

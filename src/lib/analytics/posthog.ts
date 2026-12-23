@@ -208,6 +208,9 @@ export type AnalyticsEvents = {
   // Search together (migration 187): an invite link made, an invite accepted.
   'search_together_invited': Record<string, never>;
   'search_together_joined': Record<string, never>;
+  // Saved-home push alerts (migration 188), per device. Opens arrive as utm_source=push.
+  'push_alerts_on': { standalone: boolean };
+  'push_alerts_off': Record<string, never>;
 
   'save_hint_converted': Record<string, never>;
   'save_hint_dismissed': Record<string, never>;
@@ -215,10 +218,10 @@ export type AnalyticsEvents = {
   // Installable app (src/lib/pwa). `platform` is where the install would land;
   // `source` is which surface asked. Every event also carries the `pp_display_mode`
   // super property (standalone vs browser) set by ServiceWorkerRegister.
-  'pwa_install_prompted': { platform: string; source: 'nudge' | 'menu' };
+  'pwa_install_prompted': { platform: string; source: 'nudge' | 'menu' | 'push' };
   'pwa_install_outcome': {
     platform: string;
-    source: 'nudge' | 'menu';
+    source: 'nudge' | 'menu' | 'push';
     outcome: 'accepted' | 'dismissed' | 'snoozed';
   };
   'pwa_installed': { platform: string };
