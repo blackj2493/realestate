@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { getCompetitionBoard } from "@/lib/data/competitionBoard";
 import { TrackerShell } from "@/components/data/TrackerShell";
@@ -100,9 +101,9 @@ export default async function OverAskingPage() {
             ratio.
           </p>
           <p>
-            <strong>Who else measures this.</strong> Wahi has published a GTA overbid/underbid report
-            monthly since 2022, and it is the established source for the question in the Toronto area. It
-            works differently: it compares a neighbourhood&apos;s <em>median list price</em> against its{" "}
+            <strong>Who else measures this.</strong> Wahi published a monthly GTA overbid/underbid
+            report from 2022, and its website <Link href="/wahi-alternative" className="underline hover:text-foreground">closed to home search in November 2026</Link>. That report
+            worked differently: it compared a neighbourhood&apos;s <em>median list price</em> against its{" "}
             <em>median sold price</em> to label the neighbourhood overbid or underbid. This page measures
             the share of <em>individual</em> homes that closed above <em>their own</em> ask. The two can
             disagree honestly — a neighbourhood whose medians sit below asking can still have a third of

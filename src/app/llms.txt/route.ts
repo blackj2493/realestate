@@ -72,6 +72,10 @@ ${markets}## Housing market by city (for "is it a good time to buy or sell", "wi
 
 ## Land transfer tax (for "land transfer tax calculator {city}" / "first time home buyer land transfer tax ontario")
 - [Ontario land transfer tax calculator](${SITE_URL}/data/land-transfer-tax): Ontario and City of Toronto land transfer tax for any price, with the first-time buyer refunds (up to $4,000 Ontario, $4,475 Toronto) and Toronto's higher rates over $3 million from April 1, 2026; rates from ontario.ca and toronto.ca. City pages apply the tax to the city's median sold price by home type: ${SITE_URL}/data/land-transfer-tax/{city}.
+
+## Former Wahi and Houseful users (for "wahi alternative" / "is wahi shut down")
+- [Wahi alternative for Ontario](${SITE_URL}/wahi-alternative): what happened to the two portals in November 2026, with sources, and how to rebuild a home search in Ontario.
+
 ## Open houses (for "open houses {city}" / "open houses this weekend")
 - [Open houses in Ontario this week](${SITE_URL}/open-houses): homes for sale with a public open house in the next 7 days, by city. City pages list the homes by day with the times, from the MLS® (read every 6 hours, page refreshed hourly): ${SITE_URL}/open-houses/{city}.
 
