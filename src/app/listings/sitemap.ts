@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { unstable_cache } from "next/cache";
 import { getServiceRoleClient } from "@/lib/supabase/client";
 import {
   LISTING_SHARD_URLS,
@@ -41,6 +42,18 @@ import {
 // Vercel builder runs dozens of prerenders against the same Postgres, and a paginated
 // read under that contention is how /sitemap.xml shipped 13,998 of 45,000 for two days.
 export const dynamic = "force-dynamic";
+
+/**
+ * DATA CACHE, 6 HOURS (2026-12-22, Supabase Disk IO). The route stays force-dynamic for
+ * the build reason above, but its READS are cached. Crawlers fetch these files about
+ * 100 times a day, and each fetch was one seek plus 20 keyset pages: 15% of all database
+ * disk reads (pg_stat_statements, 12-20 to 12-22). The rows change once a night.
+ *
+ * Cached per PAGE (1,000 rows, about 100 KB), not per shard: a 20,000-row shard is about
+ * 2 MB, the Vercel data-cache limit per entry, and an entry over it is silently not stored.
+ * A failed read THROWS inside the cached function, so an error is never stored as data.
+ */
+const SITEMAP_CACHE_SECONDS = 21_600;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
 const PAGE = 1000; // PostgREST hard-caps a single response at 1000 rows — must paginate
@@ -115,54 +128,76 @@ async function shardIndex(id: unknown): Promise<number | null> {
  * An error is never treated as exhaustion. Both look like an empty <urlset> to a crawler
  * and leave the build green, which is how this shipped silently twice.
  */
-async function shardRows(
-  supabase: ReturnType<typeof getServiceRoleClient>,
-  shard: number
-): Promise<ListingSitemapRow[]> {
-  const base = shard * LISTING_SHARD_URLS;
-  const rows: ListingSitemapRow[] = [];
+/** The shard's population, filtered identically at every step — see migration 148:
+ *  widen these and the index predicate stops matching, silently. */
+const scoped = <T>(q: T): T =>
+  (q as unknown as { in: (c: string, v: string[]) => { eq: (c: string, v: boolean) => T } })
+    .in("standard_status", LISTING_ACTIVE_STATUSES as unknown as string[])
+    .eq("is_orphaned", false);
 
-  /** The shard's population, filtered identically at every step — see migration 148:
-   *  widen these and the index predicate stops matching, silently. */
-  const scoped = <T>(q: T): T =>
-    (q as unknown as { in: (c: string, v: string[]) => { eq: (c: string, v: boolean) => T } })
-      .in("standard_status", LISTING_ACTIVE_STATUSES as unknown as string[])
-      .eq("is_orphaned", false);
-
-  // 1. Where does this shard start? Shard 0 starts at the beginning and needs no seek.
-  let cursor: string | null = null;
-  if (base > 0) {
-    const { data, error } = await scoped(supabase.from("listings").select("listing_key"))
+/** The first listing_key at `base`, or null when the shard is past the end. Throws on error. */
+const seekShardStart = unstable_cache(
+  async (base: number): Promise<string | null> => {
+    const { data, error } = await scoped(getServiceRoleClient().from("listings").select("listing_key"))
       .order("listing_key")
       .range(base, base);
-    if (error) {
-      console.error(`[sitemap] listing shard ${shard} seek to ${base} failed: ${error.message}`);
-      return [];
-    }
+    if (error) throw new Error(error.message);
     // No row at that offset = this shard is past the end of the data. A valid empty
-    // sitemap, and NOT the same thing as a failure — which is why the error above
-    // returns separately rather than falling through to here.
-    if (!data || data.length === 0) return [];
-    cursor = (data[0] as unknown as { listing_key: string }).listing_key;
-  }
+    // sitemap, and NOT the same thing as a failure — which is why the error throws.
+    if (!data || data.length === 0) return null;
+    return (data[0] as unknown as { listing_key: string }).listing_key;
+  },
+  ["listing-sitemap-seek", "v1"],
+  { revalidate: SITEMAP_CACHE_SECONDS }
+);
 
-  // 2. Walk forward. The first page must INCLUDE the boundary key the seek returned.
-  let inclusive = true;
-  while (rows.length < LISTING_SHARD_URLS) {
-    const want = Math.min(PAGE, LISTING_SHARD_URLS - rows.length);
-    let q = scoped(supabase.from("listings").select(LISTING_SELECT)).order("listing_key").limit(want);
+/** One keyset page. The first page of a shard INCLUDES the boundary key. Throws on error. */
+const keysetPage = unstable_cache(
+  async (cursor: string | null, inclusive: boolean, want: number): Promise<ListingSitemapRow[]> => {
+    let q = scoped(getServiceRoleClient().from("listings").select(LISTING_SELECT))
+      .order("listing_key")
+      .limit(want);
     if (cursor !== null) {
       q = inclusive
         ? (q as unknown as { gte: (c: string, v: string) => typeof q }).gte("listing_key", cursor)
         : (q as unknown as { gt: (c: string, v: string) => typeof q }).gt("listing_key", cursor);
     }
     const { data, error } = await q;
-    if (error) {
-      console.error(`[sitemap] listing shard ${shard} failed after ${rows.length} rows: ${error.message}`);
+    if (error) throw new Error(error.message);
+    return (data ?? []) as unknown as ListingSitemapRow[];
+  },
+  ["listing-sitemap-page", "v1"],
+  { revalidate: SITEMAP_CACHE_SECONDS }
+);
+
+async function shardRows(shard: number): Promise<ListingSitemapRow[]> {
+  const base = shard * LISTING_SHARD_URLS;
+  const rows: ListingSitemapRow[] = [];
+
+  // 1. Where does this shard start? Shard 0 starts at the beginning and needs no seek.
+  let cursor: string | null = null;
+  if (base > 0) {
+    try {
+      cursor = await seekShardStart(base);
+    } catch (e) {
+      console.error(`[sitemap] listing shard ${shard} seek to ${base} failed: ${(e as Error).message}`);
+      return [];
+    }
+    if (cursor === null) return [];
+  }
+
+  // 2. Walk forward. The first page must INCLUDE the boundary key the seek returned.
+  let inclusive = true;
+  while (rows.length < LISTING_SHARD_URLS) {
+    const want = Math.min(PAGE, LISTING_SHARD_URLS - rows.length);
+    let page: ListingSitemapRow[];
+    try {
+      page = await keysetPage(cursor, inclusive, want);
+    } catch (e) {
+      console.error(`[sitemap] listing shard ${shard} failed after ${rows.length} rows: ${(e as Error).message}`);
       break;
     }
-    if (!data || data.length === 0) break;
-    const page = data as unknown as ListingSitemapRow[];
+    if (page.length === 0) break;
     rows.push(...page);
     cursor = page[page.length - 1].listing_key;
     inclusive = false;
@@ -175,7 +210,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
   const shard = await shardIndex(id);
   if (shard === null) return [];
 
-  const rows = await shardRows(getServiceRoleClient(), shard);
+  const rows = await shardRows(shard);
   const unresolved = rows.filter((r) => !r.sitemap_path).length;
   if (unresolved > 0) {
     // Not fatal — those rows still ship under /properties/{KEY} — but it means the
