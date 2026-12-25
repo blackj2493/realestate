@@ -33,7 +33,7 @@ export interface BeforeInstallPromptEvent extends Event {
 }
 
 /** Where an install action was started from (analytics). */
-export type InstallSource = "nudge" | "menu";
+export type InstallSource = "nudge" | "menu" | "push";
 
 /** Which how-to sheet: iOS (Share → Add to Home Screen) or Android (⋮ → Add to Home screen). */
 export type StepsSheet = "ios" | "android";

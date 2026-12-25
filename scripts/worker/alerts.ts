@@ -108,6 +108,7 @@ import {
 import { EMAIL_METRICS, recordEmailSendMetrics } from '@/lib/ops/emailSendMetrics';
 import { runPriceAlertsPhase } from './priceAlertPhase';
 import { runOpenHouseAlertsPhase } from './openHouseAlertPhase';
+import { enqueuePushes } from './pushEnqueue';
 
 const TYPESENSE_HOST = '9uyapwh6e5qmvl34p-1.a1.typesense.net';
 const TYPESENSE_PORT = 443;
@@ -1362,6 +1363,9 @@ async function main() {
       rowPatches.push({ id: w.id, user_id: w.user_id, alerted: false, patch: { terminal_since: runStartIso } });
     }
   }
+
+  // Phones hear about saved homes in the morning, not now (scripts/worker/pushSend.ts).
+  await enqueuePushes(supabase, dropsByUser, statusByUser);
 
   // ── Bubbles phase (new-listing alerts) ─────────────────────────────────────
   const bubbleMatchesByUser = new Map<string, BubbleMatches[]>();

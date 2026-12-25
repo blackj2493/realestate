@@ -1,0 +1,34 @@
+name: Morning Push
+
+# Saved-home alerts to phones: one notification per person, after 08:00 Toronto. The nightly digest
+# run queues the events (push_outbox, migration 188); this only delivers them. Apart from the
+# digest because that one finishes at about 02:00, and a phone must not ring then.
+#
+# Triggered by pg_cron (dispatch-morning-push, 13:30 UTC). The worker itself refuses to send outside
+# 08:00-21:00 Toronto, so a late start cannot wake anybody. Safe to re-run: a sent event is marked.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: morning-push
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Send
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: npx tsx scripts/worker/pushSend.ts

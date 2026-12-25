@@ -14,6 +14,7 @@ type Req = { url: string; method: string; mode?: string; destination?: string };
 type Kind = "static" | "navigate" | "network";
 interface WorkerApi {
   classify: (req: Req) => Kind;
+  readPush: (text: string) => { title: string; body: string; url: string };
   CACHE_NAME: string;
   OFFLINE_URL: string;
   KILL_SWITCH: boolean;
@@ -45,7 +46,7 @@ describe("public/sw.js", () => {
   const { classify } = api;
 
   it("registers the lifecycle handlers and ships with the kill switch OFF", () => {
-    for (const ev of ["install", "activate", "fetch", "message"]) expect(listeners[ev]).toBeTypeOf("function");
+    for (const ev of ["install", "activate", "fetch", "message", "push", "notificationclick"]) expect(listeners[ev]).toBeTypeOf("function");
     expect(api.KILL_SWITCH).toBe(false);
   });
 
@@ -100,6 +101,18 @@ describe("public/sw.js", () => {
     expect(classify(get("/demos/rail-draw.mp4"))).toBe("network");
     expect(classify(get("/_next/image?url=x"))).toBe("network");
     expect(classify(get("/_next/data/build/dashboard.json"))).toBe("network");
+  });
+
+  it("shows a notification for any push, and opens only our own pages", () => {
+    const { readPush } = api;
+    expect(readPush(JSON.stringify({ title: "T", body: "B", url: "/properties/W1" }))).toEqual({
+      title: "T", body: "B", url: `${ORIGIN}/properties/W1`,
+    });
+    for (const bad of ["", "not json", "null", JSON.stringify({ url: "https://evil.example/x" }), JSON.stringify({ url: "//evil.example" }), JSON.stringify({ url: "javascript:alert(1)" })]) {
+      const m = readPush(bad);
+      expect(m.title).toBeTruthy();
+      expect(m.url).toBe(`${ORIGIN}/dashboard`);
+    }
   });
 
   it("treats an unparseable URL as network", () => {

@@ -18,6 +18,7 @@ import { ModuleHead, StatusLight, type StatusTone } from "@/components/daylight/
 import CardFacts from "./CardFacts";
 import { useCardFacts } from "@/lib/dashboard/useCardFacts";
 import type { PersonaType } from "@/lib/personas/personaConfig";
+import PushToggle from "@/components/push/PushToggle";
 import SearchTogether from "@/components/searchTogether/SearchTogether";
 import { useSearchGroup } from "@/lib/searchTogether/useSearchGroup";
 import { nameList } from "@/lib/searchTogether/model";
@@ -308,6 +309,8 @@ export default function WatchlistSection({ persona }: { persona: PersonaType }) 
       )}
 
       {closed.length > 0 && <ClosedHomes closed={closed} />}
+
+      <PushToggle signedIn={signedIn} />
 
       <SearchTogether state={together} />
     </section>
