@@ -538,8 +538,18 @@ export function checkEstimateFreshness(input: {
  * Vercel Resend credential is dead) is what turns that silence into a same-day signal.
  *
  * A `missing_key` is the loudest tell — the web runtime has no key at all.
+ *
+ * Rows for our own test accounts are ignored: `.test` cannot receive mail, so sendEmail.ts
+ * blocks and records every one, and an end-to-end test run on 2026-12-23 raised this alarm
+ * with a healthy key. Only that exact domain is exempt; any other undeliverable address
+ * still means a recipient query needs fixing.
  */
-export function checkEmailFailures(failures: { kind: string; reason: string }[]): Problem[] {
+const QA_EMAIL_DOMAIN = "pureproperty-qa.test";
+
+export function checkEmailFailures(
+  recorded: { kind: string; reason: string; recipientDomain?: string | null }[]
+): Problem[] {
+  const failures = recorded.filter((f) => f.recipientDomain?.toLowerCase() !== QA_EMAIL_DOMAIN);
   if (failures.length === 0) return [];
   const byKind = new Map<string, number>();
   let missingKey = 0;

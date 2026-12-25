@@ -374,6 +374,21 @@ describe("regression: silent email-send failure (the 2026-07 welcome-email incid
     expect(p[0].detail).toContain("welcome×2");
     expect(p[0].detail).toContain("confirmation:listing-alerts×1");
   });
+
+  it("ignores our own test accounts, and only those", () => {
+    const reason = "undeliverable:reserved_tld";
+    const qa = { kind: "welcome", reason, recipientDomain: "pureproperty-qa.test" };
+    expect(checkEmailFailures([qa, qa, qa, qa])).toEqual([]);
+
+    const p = checkEmailFailures([
+      qa,
+      { kind: "welcome", reason, recipientDomain: "other.test" },
+      { kind: "welcome", reason: "missing_key", recipientDomain: "gmail.com" },
+      { kind: "welcome", reason: "missing_key", recipientDomain: null },
+    ]);
+    expect(p[0].severity).toBe("error");
+    expect(p[0].detail).toContain("welcome×3");
+  });
 });
 
 describe("the nightly email run going quiet (the never-attempted send)", () => {
