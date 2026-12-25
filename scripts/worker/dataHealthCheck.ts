@@ -337,7 +337,7 @@ async function checkEmailHealth(): Promise<void> {
   const sinceIso = new Date(Date.now() - EMAIL_FAIL_LOOKBACK_HOURS * 3_600_000).toISOString();
   const { data, error } = await sb
     .from('email_send_failures')
-    .select('kind, reason, occurred_at')
+    .select('kind, reason, recipient_domain, occurred_at')
     .gte('occurred_at', sinceIso)
     .limit(500);
   if (error) {
@@ -345,8 +345,8 @@ async function checkEmailHealth(): Promise<void> {
     return;
   }
   const rows = (data ?? []).map((r) => {
-    const row = r as { kind: string; reason: string };
-    return { kind: row.kind, reason: row.reason };
+    const row = r as { kind: string; reason: string; recipient_domain: string | null };
+    return { kind: row.kind, reason: row.reason, recipientDomain: row.recipient_domain };
   });
   problems.push(...checkEmailFailures(rows));
 
