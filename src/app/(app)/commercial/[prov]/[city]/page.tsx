@@ -31,6 +31,8 @@ import {
   cityFilterClause,
   COMMERCIAL_ACTIVE_FILTER,
 } from "@/lib/listings/cityHubs";
+import { countLabel, loadSection, sectionCounts, SECTION_SIZE, type SectionData } from "@/lib/listings/commercialTypes";
+import { formatPrice } from "@/lib/utils";
 import { ogImageUrl } from "@/lib/og/ogImageUrl";
 import { metaDescription } from "@/lib/seo/metaDescription";
 
@@ -38,39 +40,43 @@ export const revalidate = 3600; // hourly — public category page, no auth gati
 export const dynamicParams = true;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pureproperty.ca").replace(/\/$/, "");
-const PER_PAGE = 48; // well under the §4 cap of 100
+const MIN_REAL_SQFT = 50;
 const MIN_INDEXABLE = 3; // fewer than this → noindex (thin-content / doorway guard)
 
 /**
- * Resolve a hub SLUG → its commercial listings + PropertySubType breakdown, grouping
- * all TRREB City values that normalize to it. Shared by generateMetadata + the page
- * (React-cache deduped). The subtype facet rides the same query for free.
+ * Resolve a hub SLUG → its commercial count + PropertySubType breakdown, grouping all TRREB
+ * City values that normalize to it. Shared by generateMetadata + the page (React-cache
+ * deduped). The listings load per type section (commercialTypes.ts), in the page only.
  */
 const getCommercialCityHub = cache(async (slug: string) => {
+  const empty = { filter: "", totalFound: 0, subTypes: {} as Record<string, number> };
   const { cities } = await citiesForHubSlug(slug, COMMERCIAL_ACTIVE_FILTER);
-  if (cities.length === 0) {
-    return { listings: [] as ListingDocument[], totalFound: 0, subTypes: {} as Record<string, number> };
-  }
+  if (cities.length === 0) return empty;
+  const filter = `${cityFilterClause(cities)} && ${COMMERCIAL_ACTIVE_FILTER}`;
   try {
     const res = await searchListings({
       query: "*",
-      rawFilterBy: `${cityFilterClause(cities)} && ${COMMERCIAL_ACTIVE_FILTER}`,
-      perPage: PER_PAGE,
-      sortBy: "ListPrice",
-      sortOrder: "desc",
+      rawFilterBy: filter,
+      countOnly: true,
       facetBy: "PropertySubType",
       maxFacetValues: 20,
     });
     return {
-      listings: res.listings,
+      filter,
       totalFound: res.totalFound,
       subTypes: (res.facetDistribution?.PropertySubType ?? {}) as Record<string, number>,
     };
   } catch (err) {
     console.error(`[CommercialCityHub] listing query failed for "${slug}":`, err);
-    return { listings: [] as ListingDocument[], totalFound: 0, subTypes: {} as Record<string, number> };
+    return empty;
   }
 });
+
+/** The feed files some areas in acres ("1.4"), which the card would print as "1.4 sqft". */
+function commercialCard(doc: ListingDocument) {
+  const card = toCardData(doc);
+  return (card.squareFeet ?? 0) < MIN_REAL_SQFT ? { ...card, squareFeet: undefined } : card;
+}
 
 export async function generateMetadata({
   params,
@@ -79,16 +85,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { prov, city } = await params;
   const cityName = deslugCity(city);
-  const { totalFound } = await getCommercialCityHub(city);
+  const { totalFound, subTypes } = await getCommercialCityHub(city);
   const canonical = `${SITE_URL}/commercial/${prov.toLowerCase()}/${city}`;
   const provLabel = prov.toUpperCase();
 
   // GSC 2026-12-03: these hubs sit at position 6-10 with CTR under 1%; searchers type
   // "commercial real estate {city}" and "business for sale {city}", not "commercial properties".
   const title = `Commercial Real Estate for Sale in ${cityName}, ${provLabel} | PureProperty`;
+  // The two or three biggest sections, in the words people search ("12 offices").
+  const mix = sectionCounts(subTypes)
+    .slice(0, 3)
+    .map(({ section, count }) => countLabel(section, count))
+    .join(", ");
   const description =
     totalFound > 0
-      ? `Browse ${totalFound} active commercial listings for sale in ${cityName} — retail, office, industrial and businesses — with prices, areas and brokerage details on PureProperty.`
+      ? `${totalFound.toLocaleString("en-CA")} commercial listings for sale in ${cityName}, ${provLabel}: ${mix} and more. Asking prices by type, updated daily.`
       : `Active commercial real estate listings for sale in ${cityName}, ${provLabel}.`;
 
   return {
@@ -122,15 +133,19 @@ export default async function CommercialCityHubPage({
 }) {
   const { prov, city } = await params;
   const cityName = deslugCity(city);
-  const { listings, totalFound, subTypes } = await getCommercialCityHub(city);
+  const { filter, totalFound, subTypes } = await getCommercialCityHub(city);
+  const counts = sectionCounts(subTypes);
+  const loaded = await Promise.all(
+    counts.map(({ section, count }) =>
+      loadSection(filter, section, count).catch((err): SectionData => {
+        console.error(`[CommercialCityHub] ${section.id} failed for "${city}":`, err);
+        return { section, count, listings: [], median: null };
+      }),
+    ),
+  );
+  const sections = loaded.filter((s) => s.listings.length > 0);
   const canonical = `${SITE_URL}/commercial/${prov.toLowerCase()}/${city}`;
   const provLabel = prov.toUpperCase();
-
-  // Busiest-first subtype breakdown (informational chips — the terminal's Commercial
-  // toggle is the interactive drill-down; these convey the mix at a glance).
-  const subTypeChips = Object.entries(subTypes)
-    .filter(([, count]) => count > 0)
-    .sort((a, b) => b[1] - a[1]);
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -167,18 +182,19 @@ export default async function CommercialCityHubPage({
               ? `${totalFound.toLocaleString()} active commercial ${totalFound === 1 ? "listing" : "listings"} for sale`
               : `No active commercial listings for sale in ${cityName} right now.`}
           </p>
-          {subTypeChips.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {subTypeChips.map(([name, count]) => (
-                <span
-                  key={name}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/40 px-3 py-1 text-xs text-slate-300"
+          {sections.length > 1 && (
+            <nav aria-label="Property types" className="mt-3 flex flex-wrap gap-2">
+              {sections.map(({ section, count }) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/40 px-3 py-1.5 text-xs text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300"
                 >
-                  {name}
-                  <span className="text-slate-500">{count}</span>
-                </span>
+                  {section.heading}
+                  <span className="text-slate-400">{count.toLocaleString("en-CA")}</span>
+                </a>
               ))}
-            </div>
+            </nav>
           )}
           {/* Cross-link into the residential tree (the two hub trees partition the
               inventory; interlinking keeps both crawlable from either side). */}
@@ -192,10 +208,24 @@ export default async function CommercialCityHubPage({
           </div>
         </header>
 
-        {listings.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {listings.map((doc) => (
-              <PropertyCard key={doc.id} property={toCardData(doc)} showSaveButton={false} />
+        {sections.length > 0 ? (
+          <div className="space-y-12">
+            {sections.map(({ section, count, listings, median }) => (
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`} className="scroll-mt-24">
+                <h2 id={`${section.id}-h`} className="text-xl font-bold text-slate-100">
+                  {section.heading} for sale in {cityName}
+                </h2>
+                <p className="mb-4 mt-1 text-sm text-slate-400">
+                  {countLabel(section, count)} for sale.
+                  {median !== null && <> Median asking price: {formatPrice(median)}.</>}
+                  {count > SECTION_SIZE && <> The {SECTION_SIZE} newest are below.</>}
+                </p>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {listings.map((doc) => (
+                    <PropertyCard key={doc.id} property={commercialCard(doc)} showSaveButton={false} />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         ) : (
@@ -216,12 +246,16 @@ export default async function CommercialCityHubPage({
                 a: `There are currently ${totalFound.toLocaleString()} active commercial listings for sale in ${cityName}, ${provLabel} on PureProperty — retail, office, industrial, investment properties and businesses — refreshed daily from the MLS®.`,
               },
               {
-                q: `What types of commercial property are available in ${cityName}?`,
-                a: `Active ${cityName} commercial inventory spans ${subTypeChips
-                  .slice(0, 4)
-                  .map(([name]) => name)
-                  .join(", ")} and more, each listing showing total area, zoning or property use, and the listing brokerage.`,
+                q: `What types of commercial property are for sale in ${cityName}?`,
+                a: `${cityName} has ${new Intl.ListFormat("en-CA").format(counts.map(({ section, count }) => countLabel(section, count)))} for sale.`,
               },
+              ...sections
+                .filter((s) => s.median !== null)
+                .slice(0, 3)
+                .map(({ section, median }) => ({
+                  q: `What is the asking price for ${section.many} in ${cityName}?`,
+                  a: `The median asking price for ${section.many} for sale in ${cityName} is ${formatPrice(median as number)}. Half ask more and half ask less. Listings with no real price are left out.`,
+                })),
             ]}
           />
         )}
