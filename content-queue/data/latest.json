@@ -1,6 +1,6 @@
 {
-  "generatedForDateUtc": "2026-12-27",
-  "dataAsOf": "2026-12-27T03:45:10.662+00:00",
+  "generatedForDateUtc": "2026-12-28",
+  "dataAsOf": "2026-12-28T03:51:58.181+00:00",
   "source": "region_metrics nightly precompute (computeMarketBoardUncached)",
   "compliancePosture": "Aggregate region-level statistics only; no individual sold prices; every figure n>=5. Cite figures verbatim.",
   "angles": [
@@ -16,10 +16,10 @@
     },
     {
       "kind": "days_on_market",
-      "region": "Milton",
-      "headline": "The typical active Milton listing has now sat 94 days",
+      "region": "Oakville",
+      "headline": "The typical active Oakville listing has now sat 94 days",
       "figure": "94 days",
-      "sampleN": 330,
+      "sampleN": 764,
       "sourceUrl": "https://www.pureproperty.ca/data/days-on-market",
       "whySurprising": "Longest median true days-on-market of the markets tracked today."
     },
@@ -37,7 +37,7 @@
       "region": "Ottawa",
       "headline": "A 1-bed in Ottawa grosses about 7.0% rental yield",
       "figure": "7.0% gross yield",
-      "sampleN": 2866,
+      "sampleN": 2857,
       "sourceUrl": "https://www.pureproperty.ca/data/rent-vs-buy",
       "whySurprising": "Best gross rental yield of the markets tracked today (1-bed)."
     }
