@@ -31,6 +31,19 @@ export { SLOWED_CRAWLERS };
 export const CRAWL_DELAY_SECONDS = 2;
 
 /**
+ * Anthropic's two crawlers get their own, longer delays (2027-01-01, Vercel cost). In one day
+ * Claude-SearchBot made 84K requests (1 a second) and ClaudeBot 42K (exactly its 2 s delay):
+ * about 70% of all requests. Almost every one is a different listing or address page, so each
+ * one writes a new cached copy, and ISR writes were the largest item on the Vercel bill.
+ *
+ * Slowed, NOT blocked: Claude-SearchBot feeds Claude's search answers, so it stays at the
+ * faster of the two. Anthropic documents Crawl-delay support, with ClaudeBot as its example;
+ * check in Vercel > Firewall > Bot Management that Claude-SearchBot follows it too.
+ * Claude-User (a person asked Claude to open a page) has no delay.
+ */
+export const CLAUDE_CRAWL_DELAYS: Record<string, number> = { "Claude-SearchBot": 5, ClaudeBot: 10 };
+
+/**
  * Hourly, because the number of listing shards named below follows the live listing count
  * (see listingShardsToDeclare). A failed count names every shard.
  */
@@ -41,7 +54,14 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
-      { userAgent: SLOWED_CRAWLERS, allow: "/", disallow: DISALLOW, crawlDelay: CRAWL_DELAY_SECONDS },
+      // Each bot appears in ONE group only: two groups for one bot would give it two delays.
+      {
+        userAgent: SLOWED_CRAWLERS.filter((ua) => !(ua in CLAUDE_CRAWL_DELAYS)),
+        allow: "/",
+        disallow: DISALLOW,
+        crawlDelay: CRAWL_DELAY_SECONDS,
+      },
+      ...Object.entries(CLAUDE_CRAWL_DELAYS).map(([userAgent, crawlDelay]) => ({ userAgent, allow: "/", disallow: DISALLOW, crawlDelay })),
       { userAgent: BLOCKED_CRAWLERS, disallow: "/" },
     ],
     // The /address tree is sharded (generateSitemaps in app/addresses/sitemap.ts) —

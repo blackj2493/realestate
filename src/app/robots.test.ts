@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const countMock = vi.fn<() => Promise<number | null>>();
 vi.mock("@/lib/listings/listingSitemapCount", () => ({ countListingSitemapRows: () => countMock() }));
 
-import robots, { SLOWED_CRAWLERS, BLOCKED_CRAWLERS } from "./robots";
+import robots, { CLAUDE_CRAWL_DELAYS, SLOWED_CRAWLERS, BLOCKED_CRAWLERS } from "./robots";
 import { ADDRESS_SITEMAP_SHARDS } from "@/lib/sold/addressSitemapShards";
 import { LISTING_SITEMAP_SHARDS } from "@/lib/listings/listingSitemapShards";
 
@@ -49,16 +49,28 @@ describe("robots.txt", () => {
   it("slows the bulk AI-training crawlers but keeps the same disallow list", async () => {
     const rules = (await robots()).rules as { userAgent: string | string[]; disallow?: string[]; crawlDelay?: number }[];
     const star = rules.find((r) => r.userAgent === "*")!;
-    const slowed = rules.find((r) => Array.isArray(r.userAgent) && r.userAgent.includes("ClaudeBot"))!;
-    expect(slowed.crawlDelay).toBeGreaterThan(0);
-    // A named group replaces "*" for that bot: a missing entry would open /api/ to it.
-    expect(slowed.disallow).toEqual(star.disallow);
+    for (const ua of [...SLOWED_CRAWLERS, ...Object.keys(CLAUDE_CRAWL_DELAYS)]) {
+      const groups = rules.filter((r) => [r.userAgent].flat().includes(ua));
+      expect(groups, ua).toHaveLength(1);
+      expect(groups[0].crawlDelay).toBeGreaterThan(0);
+      // A named group replaces "*" for that bot: a missing entry would open /api/ to it.
+      expect(groups[0].disallow).toEqual(star.disallow);
+    }
     expect(star.crawlDelay).toBeUndefined();
   });
 
-  it("leaves the AI search/assistant agents at full speed (they drive citations)", () => {
-    for (const ua of ["Claude-SearchBot", "Claude-User", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Googlebot"]) {
+  it("slows Claude-SearchBot without blocking it, and less than the training crawler", async () => {
+    const rules = (await robots()).rules as { userAgent: string | string[]; allow?: string; crawlDelay?: number }[];
+    const search = rules.find((r) => r.userAgent === "Claude-SearchBot")!;
+    const training = rules.find((r) => r.userAgent === "ClaudeBot")!;
+    expect(search).toMatchObject({ allow: "/", crawlDelay: 5 });
+    expect(training.crawlDelay).toBe(10);
+  });
+
+  it("leaves the other AI search/assistant agents at full speed (they drive citations)", () => {
+    for (const ua of ["Claude-User", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Googlebot"]) {
       expect(SLOWED_CRAWLERS).not.toContain(ua);
+      expect(CLAUDE_CRAWL_DELAYS).not.toHaveProperty(ua);
     }
   });
 
