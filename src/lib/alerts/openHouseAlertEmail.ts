@@ -7,22 +7,17 @@
  */
 import { shell, footer, button, esc, money, listingUrl, MONO, SITE } from "./emailShell";
 import type { OpenHouseDay } from "./openHouseAlert";
+import { photoCardHtml } from "./priceAlertEmail";
 import { dayLabel, timeLabel } from "@/lib/openHouses/format";
 import { openHousesPath } from "@/lib/openHouses/paths";
 
 const homes = (n: number) => `${n.toLocaleString("en-CA")} ${n === 1 ? "home" : "homes"}`;
 
+// The same photo card as the price alert, with the open house time above the price. The address
+// already ends with the city, so the card's own city line is left out.
 function itemHtml({ home, slot }: OpenHouseDay["items"][number]): string {
   const when = `${timeLabel(slot) || "Time to be confirmed"}${slot.virtual ? " · virtual" : ""}`;
-  return `
-    <tr><td style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
-      <div style="font-family:${MONO};color:#0f766e;font-size:12px;font-weight:600;">${esc(when)}</div>
-      <a href="${listingUrl(home.listing_key)}" style="color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;">${esc(home.address || "Home for sale")}</a>
-      <div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(home.brokerage || "Brokerage unavailable")}</div>
-      <div style="margin-top:4px;font-size:13px;color:#0f172a;font-family:${MONO};">
-        ${home.price != null ? `<strong>${money(home.price)}</strong>` : ""}${home.beds != null ? ` · ${home.beds} bd` : ""}${home.baths != null ? ` · ${home.baths} ba` : ""}
-      </div>
-    </td></tr>`;
+  return photoCardHtml({ ...home, address: home.address || "Home for sale", city: null }, when);
 }
 
 /** The Thursday email. Subject in ticker format: "23 open houses · Mississauga · Thu to Sun". */
@@ -40,15 +35,15 @@ export function renderOpenHouseAlertEmail(input: {
   const daysHtml = days
     .map(
       (d) => `
-      <h2 style="font-size:12px;color:#334155;text-transform:uppercase;letter-spacing:.10em;margin:22px 0 2px;">${esc(dayLabel(d.date))}</h2>
-      <table style="width:100%;border-collapse:collapse;">${d.items.map(itemHtml).join("")}</table>`,
+      <h2 style="font-size:12px;color:#334155;text-transform:uppercase;letter-spacing:.10em;margin:22px 0 10px;">${esc(dayLabel(d.date))}</h2>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">${d.items.map(itemHtml).join("")}</table>`,
     )
     .join("");
   const body = `
       <h1 style="font-size:18px;color:#0f172a;margin:0 0 4px;">Open houses in ${esc(city)}, Thursday to Sunday</h1>
       <p style="color:#64748b;font-size:13px;margin:0;">${esc(homes(total))} for sale have a public open house. No booking needed.${shown < total ? ` The first ${shown} are below.` : ""}</p>
       ${daysHtml}
-      <div style="margin-top:18px;">${button(shown < total ? `See all ${total.toLocaleString("en-CA")} with photos&nbsp;&rarr;` : "See them with photos&nbsp;&rarr;", pageUrl)}</div>
+      <div style="margin-top:18px;">${button(shown < total ? `See all ${total.toLocaleString("en-CA")}&nbsp;&rarr;` : "See them on PureProperty&nbsp;&rarr;", pageUrl)}</div>
       <p style="color:#64748b;font-size:12px;margin:12px 0 0;">Agents sometimes move or cancel an open house. Check the listing before you go.</p>
       ${footer({
         intro: `You're getting this because you asked PureProperty.ca to email you ${esc(city)} open houses every Thursday.`,
@@ -67,7 +62,7 @@ export function renderOpenHouseAlertEmail(input: {
       ),
     ]),
     "",
-    `See them with photos: ${pageUrl}`,
+    `See them on PureProperty: ${pageUrl}`,
     "Agents sometimes move or cancel an open house. Check the listing before you go.",
     "",
     `Unsubscribe: ${unsubscribeUrl}`,

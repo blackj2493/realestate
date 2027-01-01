@@ -105,9 +105,9 @@ export async function runOpenHouseAlertsPhase(
         const res = await ts.collections('properties').documents().search({
           q: '*',
           query_by: 'City',
-          filter_by: `id:[${keys.join(',')}] && TransactionType:=\`For Sale\``,
+          filter_by: `id:[${keys.join(',')}] && TransactionType:=\`For Sale\` && PropertyType:!=Commercial`,
           per_page: keys.length,
-          include_fields: 'id,UnparsedAddress,ListPrice,BedroomsAboveGrade,BedroomsTotal,BathroomsTotalInteger,ListOfficeName',
+          include_fields: 'id,UnparsedAddress,ListPrice,BedroomsAboveGrade,BedroomsTotal,BathroomsTotalInteger,ListOfficeName,primaryImageUrl',
         });
         for (const h of res.hits ?? []) {
           const d = h.document as Record<string, unknown>;
@@ -118,6 +118,7 @@ export async function runOpenHouseAlertsPhase(
             beds: num(d.BedroomsAboveGrade) ?? num(d.BedroomsTotal),
             baths: num(d.BathroomsTotalInteger),
             brokerage: (d.ListOfficeName as string) || null,
+            thumb: (d.primaryImageUrl as string) || null,
           });
         }
       } catch (e) {

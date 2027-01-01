@@ -25,19 +25,20 @@ function fakes(alerts: Alert[], openHouses: Record<string, unknown>[], live: str
       }),
     }),
   };
+  const search = vi.fn<(q: Record<string, unknown>) => Promise<unknown>>(async () => ({
+    hits: live.map((id) => ({ document: { id, UnparsedAddress: `${id} Main St`, ListPrice: 700000, ListOfficeName: 'Acme', primaryImageUrl: `https://cdn/${id}.jpg` } })),
+  }));
   const ts = {
     collections: () => ({
       documents: () => ({
-        search: async () => ({
-          hits: live.map((id) => ({ document: { id, UnparsedAddress: `${id} Main St`, ListPrice: 700000, ListOfficeName: 'Acme' } })),
-        }),
+        search,
       }),
     }),
   };
   const send = vi.fn<(input: Record<string, unknown>) => Promise<{ status: string; error?: string }>>(async () =>
     sendStatus === 'sent' ? { status: 'sent' } : { status: sendStatus, error: 'no' },
   );
-  return { supabase, ts, pacer: { send, stats: () => ({}) }, updates, send };
+  return { supabase, ts, pacer: { send, stats: () => ({}) }, updates, send, search };
 }
 
 const run = (f: ReturnType<typeof fakes>, now = THURSDAY) =>
@@ -61,6 +62,13 @@ describe('runOpenHouseAlertsPhase', () => {
     expect(r.emailed).toBe(1);
     expect(f.send.mock.calls[0][0]).toMatchObject({ kind: 'open-house-alert', subject: '2 open houses · Mississauga · Thu to Sun' });
     expect(f.updates).toEqual([{ id: 1, patch: { last_sent_on: '2026-12-03' } }]);
+  });
+
+  it('asks for homes only, not commercial units, and puts the photo in the email', async () => {
+    const f = fakes([alert()], [oh('W1')], ['W1']);
+    await run(f);
+    expect(f.search.mock.calls[0][0].filter_by).toContain('PropertyType:!=Commercial');
+    expect(f.send.mock.calls[0][0].html).toContain('src="https://cdn/W1.jpg"');
   });
 
   it('a second run that night does not send again', async () => {

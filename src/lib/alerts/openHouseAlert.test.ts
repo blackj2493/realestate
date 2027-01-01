@@ -92,6 +92,19 @@ describe("open house emails", () => {
     expect(e.text).not.toMatch(/!/);
   });
 
+  it("shows each home as a photo card, and a grey box when there is no photo", () => {
+    const slot = days[0].items[0].slot;
+    const two = [{ date: "2026-12-05", items: [
+      { home: { ...home("W1"), thumb: "https://media.proptx.ca/w1.jpg" }, slot },
+      { home: home("W2"), slot },
+    ] }];
+    const e = renderOpenHouseAlertEmail({ city: "Mississauga", slug: "mississauga", days: two, total: 2, shown: 2, unsubscribeUrl: "https://u" });
+    expect(e.html).toContain('src="https://media.proptx.ca/w1.jpg"');
+    expect(e.html.match(/<img /g)).toHaveLength(1);
+    expect(e.html).toContain("$650,000");
+    expect(e.html).toContain("3 bd · 2 ba");
+  });
+
   it("confirmation says when it comes", () => {
     const c = renderOpenHouseAlertConfirmation({ city: "Ajax", slug: "ajax", unsubscribeUrl: "https://u" });
     expect(c.subject).toBe("Alert on · Ajax open houses · every Thursday");

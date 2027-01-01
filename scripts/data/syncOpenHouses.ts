@@ -6,6 +6,9 @@
  *   npx tsx scripts/data/syncOpenHouses.ts           # fetch and print counts only
  *   npx tsx scripts/data/syncOpenHouses.ts --write   # also upsert and prune
  *
+ * COMMERCIAL listings are left out: every reader of this table calls its rows "homes", and a
+ * commercial price can be per square foot ($799 for an office in the 2026-12-31 email).
+ *
  * Run every 6 hours by sync-open-houses.yml. IDX token: open houses on active listings are public.
  *
  * PRUNE. A future open house that is no longer in the feed was cancelled or its listing ended:
@@ -58,7 +61,7 @@ async function main() {
   const from = torontoDate(new Date(Date.now() - 864e5));
   const feed = (await fetchAll(token, from)).filter((r) => r.OpenHouseKey && r.ListingKey && /^\d{4}-\d{2}-\d{2}$/.test(r.OpenHouseDate ?? ""));
   const byKey = new Map(feed.map((r) => [r.OpenHouseKey, r]));
-  const rows = [...byKey.values()];
+  let rows = [...byKey.values()];
   console.log(`feed: ${rows.length} open houses from ${from} (${rows.filter((r) => r.OpenHouseDate >= today).length} from today)`);
 
   const client = new Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
@@ -67,17 +70,22 @@ async function main() {
     const keys = [...new Set(rows.map((r) => r.ListingKey))];
     const cities = new Map<string, string>();
     const txType = new Map<string, string>();
+    const commercial = new Set<string>();
     for (let i = 0; i < keys.length; i += 1000) {
-      const res = await client.query<{ listing_key: string; city: string | null; tx: string | null }>(
-        "select listing_key, city, full_payload->>'TransactionType' tx from public.listings where listing_key = any($1::text[])",
+      const res = await client.query<{ listing_key: string; city: string | null; tx: string | null; pt: string | null }>(
+        "select listing_key, city, full_payload->>'TransactionType' tx, full_payload->>'PropertyType' pt from public.listings where listing_key = any($1::text[])",
         [keys.slice(i, i + 1000)],
       );
       for (const r of res.rows) {
         if (r.city) cities.set(r.listing_key, r.city);
         if (r.tx) txType.set(r.listing_key, r.tx);
+        if (r.pt === "Commercial") commercial.add(r.listing_key);
       }
     }
     console.log(`cities found for ${cities.size} of ${keys.length} listings`);
+    // Left out of the upsert, so the prune below also removes the ones stored by earlier runs.
+    rows = rows.filter((r) => !commercial.has(r.ListingKey));
+    console.log(`left out ${commercial.size} commercial listings; ${rows.length} open houses kept`);
     if (!WRITE) return;
 
     const before = Number((await client.query("select count(*) n from public.open_houses where open_date >= $1", [today])).rows[0].n);

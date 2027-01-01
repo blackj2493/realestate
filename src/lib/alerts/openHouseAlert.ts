@@ -78,6 +78,8 @@ export interface OpenHouseHome {
   beds: number | null;
   baths: number | null;
   brokerage: string | null;
+  /** Listing photo (PropTx MediaURL); null or absent when the feed has none. */
+  thumb?: string | null;
 }
 
 export interface OpenHouseDay {
