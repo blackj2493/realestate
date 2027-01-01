@@ -90,7 +90,7 @@ export const getCityOpenHouses = cache(async (cities: string[]): Promise<{ listi
   try {
     const res = await searchListings({
       query: "*",
-      rawFilterBy: `id:[${keys.join(",")}] && TransactionType:=\`For Sale\``,
+      rawFilterBy: `id:[${keys.join(",")}] && TransactionType:=\`For Sale\` && PropertyType:!=Commercial`,
       perPage: keys.length,
     });
     const docs = new Map(res.listings.map((d) => [d.id, d]));

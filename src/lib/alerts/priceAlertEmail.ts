@@ -39,8 +39,11 @@ function photoCell(m: SimilarMatch): string {
         </td>`;
 }
 
-/** One property card: photo on the left; price, beds/baths, address, city and brokerage on the right. */
-function cardHtml(m: SimilarMatch): string {
+/**
+ * One property card: photo on the left; price, beds/baths, address, city and brokerage on the
+ * right. `topLine` is an optional line above the price (the open house email puts the time there).
+ */
+export function photoCardHtml(m: SimilarMatch, topLine?: string): string {
   const facts = [m.beds != null ? `${m.beds} bd` : "", m.baths != null ? `${m.baths} ba` : ""].filter(Boolean).join(" · ");
   return `
     <tr><td style="padding:0 0 10px;">
@@ -48,10 +51,11 @@ function cardHtml(m: SimilarMatch): string {
         <tr>
           ${photoCell(m)}
           <td valign="top" style="padding:10px 12px;">
+            ${topLine ? `<div style="font-family:${MONO};color:#0f766e;font-size:12px;font-weight:600;margin-bottom:4px;">${esc(topLine)}</div>` : ""}
             ${m.price != null ? `<div style="font-family:${MONO};font-size:16px;font-weight:700;color:#0f172a;">${money(m.price)}</div>` : ""}
             ${facts ? `<div style="font-family:${MONO};font-size:12px;color:#475569;margin-top:2px;">${facts}</div>` : ""}
             <a href="${listingUrl(m.listing_key)}" style="display:block;color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;margin-top:6px;">${esc(m.address || "New listing")}</a>
-            <div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(m.city || "")}</div>
+            ${m.city ? `<div style="color:#64748b;font-size:12px;margin-top:2px;">${esc(m.city)}</div>` : ""}
             ${brokerageLine(m.brokerage)}
           </td>
         </tr>
@@ -69,7 +73,7 @@ export function renderPriceAlertEmail(input: PriceAlertEmailInput): { subject: s
   const body = `
       <h1 style="font-size:18px;color:#0f172a;margin:0 0 4px;">New homes ${esc(under)} in ${esc(city)}</h1>
       <p style="color:#64748b;font-size:13px;margin:0;">${esc(plural(total, "home", "homes"))} for sale came on the market since the last email.</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:14px;">${matches.map(cardHtml).join("")}</table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:14px;">${matches.map((m) => photoCardHtml(m)).join("")}</table>
       <div style="margin-top:18px;">${button(more ? `See all ${total.toLocaleString("en-CA")}&nbsp;&rarr;` : `See every home ${esc(under)} in ${esc(city)}&nbsp;&rarr;`, searchUrl)}</div>
       ${footer({
         intro: `You're getting this because you asked PureProperty.ca to email you new homes ${esc(under)} in ${esc(city)}.`,
